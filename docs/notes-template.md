@@ -43,7 +43,7 @@ Done when: <one sentence, written before you start>
 ## Practice
 
 Practice: 8 of 10 (1 B, 2 D, 3 A, …)
-Missed: 4 (Paper N, Domain 2, re-read the VLAN docs), 9 (Paper S, Domain 2, re-read chapter 28)
+Missed: 4 (Paper N, Domain 2, re-read Key concepts), 9 (Paper S, Domain 2, re-read OWASP LLM01:2025 Prompt Injection)
 
 ## Reflection
 
@@ -56,7 +56,7 @@ Steps 34 to 36 keep a short `NOTES.md` (route, hours, your verdict and the refle
 
 **Why the Decisions table first?** Your design call is written and committed before you ask your agent about it. A change of mind is a new dated row, never a rewrite ([design calls](design-calls.md)).
 
-**Why the Practice lines?** The practice questions aren't graded, but the record of what you missed, by PCCD-F paper and domain, is where step 34's revision plan starts. The [practice-questions skill](practice-questions.md) gives you both lines at the end of a step's questions.
+**Why the Practice lines?** The practice questions aren't graded, but the record of what you missed, by PCCD-F paper and domain, is where step 35's revision plan starts. The [step's practice page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/) and the [practice-questions skill](practice-questions.md) both give you these lines at the end of a step's questions.
 
 **Never put a secret, a password, a token or anything from a real system in your notes.**
 

@@ -193,122 +193,197 @@ Be my teacher for this step. Give me one email at a time in words, never a worki
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-21.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** What does a DMARC policy of `reject` tell receiving mail servers?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Deliver all mail but add a warning mark to the subject line.
-- B. Encrypt all mail to the domain.
-- C. Refuse mail claiming to be from the domain that fails SPF and DKIM.
-- D. Forward failing mail to the admin.
+#### Case 1: Mail from the furniture maker
 
-*Choose one.*
+> Lindholt Furniture in Kolding sends all its mail with addresses at lindholt.example. Its DMARC policy is still "none", and reports come in every day. The team wants to move to "reject". Its own mail server signs with key k1, and the news service holds key k2. An AI worker has summed up one week of reports from the receiving servers. SPF and DKIM passed for the domains shown.
+>
+> ```text
+> source              mails   SPF passed for         DKIM passed for
+> own mail server      9,000  lindholt.example       lindholt.example
+> news service        20,000  bounce.newsly.example  lindholt.example
+> invoice service      1,200  payrun.example         payrun.example
+> scanner, 2nd floor      40  lindholt.example       (not signed)
+> 203.0.113.50           700  (failed)               (not signed)
+> ```
+>
+> **Constraints**
+>
+> 1. Invoices, newsletters and scans must go on reaching people. Lindholt knows of no other senders.
+> 2. The invoice service uses its own domain in the return address, which is the one that SPF checks. It signs with its own key only, but it can change the return address to one at the customer's domain.
+> 3. Lindholt can change its own DNS records and its own mail server, and nothing at the companies that receive its mail.
 
-**2.** A secret was committed to a repo and then removed in the next commit. What should you assume?
+**1.** Which wanted mail would be refused if the policy moved to "reject" today? *Choose one.*
 
-- A. It is safe, since it was removed.
-- B. It is safe if the repo is private.
-- C. It only matters if someone starred the repo.
-- D. It is leaked; rotate it, because it stays in the history.
+- **A.** Only the invoices
+- **B.** Invoices and newsletters
+- **C.** All three of them
+- **D.** Invoices and scans
 
-*Choose one.*
+**2.** What should the team do about the invoice service, so that its mails pass DMARC? *Choose one.*
 
-**3.** Why give a cloud key least privilege?
+- **A.** Leave the service as it is, and set the policy to "quarantine" for a time
+- **B.** Give it a DKIM key for lindholt.example, and publish the key in DNS
+- **C.** Keep its return address, and add its servers to the SPF record
+- **D.** Change its return address, and add its servers to the SPF record
 
-- A. If it leaks, the damage is limited to the one job it could do.
-- B. It makes the key shorter.
-- C. It stops the key from ever expiring, so jobs don't fail at night.
-- D. It encrypts the bucket.
+**3.** Months later the policy is "reject". A customer sends Lindholt a false invoice that came through. Its headers say:
 
-*Choose one.*
+```text
+From:   Lindholt Furniture <pay@lindholt.example>
+Sent by 198.51.100.23
+SPF:    fail for lindholt.example
+DKIM:   pass for lindholt.example, key k2
+DMARC:  pass
+```
 
-**4.** Why run phishing simulations only against made-up staff on the lab mail server?
+What should Lindholt change to stop more mails like this one? *Choose one.*
 
-- A. Sending lures to real people, even staff, without consent causes harm and may break the rules.
-- B. The lab server is faster.
-- C. GoPhish only works in a lab.
-- D. Real staff would report it to IT, which spoils the result and wastes the security team's time.
+- **A.** The DKIM key that the news service signs with
+- **B.** The DKIM key that its own mail server signs with
+- **C.** The list of servers in its own SPF record in DNS
+- **D.** The DMARC policy that it publishes in its own DNS
 
-*Choose one.*
+#### Case 2: Rain gauges and one key
 
-**5.** OSV-Scanner reports a vulnerable dependency. What is the fix?
+> Campo Claro in Tacuarembo sells rain forecasts to farmers. Its AI service reads new gauge data every minute and writes one file with the forecasts for all farms. On the first day of every quarter, it also reads all these files again and puts a copy of them into an archive. One cloud key does all this.
+>
+> On 20 May, a scan found this key in the team's private code repository, in a settings file that came in on 18 May. The file also lists the phone numbers of 300 farmers. The cloud log shows no use of the key from any address but the service's own.
+>
+> **Constraints**
+>
+> 1. Two keys can be valid at the same time. A new key works within ten minutes.
+> 2. A gap of more than three minutes in the gauge data stops the frost alarm for the farmers.
+> 3. Fourteen people have copies of the repository, with work of their own in them. With two days' notice, they can all start again from a clean copy.
+> 4. A key may do what its job needs, and nothing more.
 
-- A. Hide the warning.
-- B. Rename the package.
-- C. Add it to an allowlist so the scanner stops reporting it
-- D. Upgrade to a fixed version (or remove it) and re-scan.
+**4.** It is ten in the morning. In which order should the team act? *Choose one.*
 
-*Choose one.*
+- **A.** Revoke the old key first, then put a new key into the service
+- **B.** New key into the service first, then revoke the old key
+- **C.** New key into the service first, then let the old one end on Friday
+- **D.** Clean the repository first, then change the key at the weekend
 
-**6.** What is the main risk of a convincing AI-written lure to a teller?
+**5.** The old key is revoked now. The scanner still reports the commit of 18 May. What should the team do about that commit? *Choose one.*
 
-- A. The email server crashes.
-- B. A person is tricked into giving access or moving money.
-- C. The network slows down.
-- D. The lure installs itself automatically when the message arrives.
+- **A.** Delete the file in a new commit, and close the finding
+- **B.** Rewrite the history without it, and renew all the copies
+- **C.** Leave it there, and note the finding as revoked
+- **D.** Leave it there, and let fewer people see the repository
 
-*Choose one.*
+**6.** An AI agent proposes rights for the new key. It has read the log of the old key's use, from 20 April to 20 May:
 
-**7.** Which belongs in a software supply-chain defence?
+```text
+gauges      read     43,200 times
+forecasts   write    43,200 times
+forecasts   read     0 times
+archive     write    0 times
+```
 
-- A. Rotating staff passwords on a schedule across the company
-- B. Segmenting the network.
-- C. Scanning dependencies and container images for known flaws.
-- D. Encrypting laptops.
+Which rights should the new key get? *Choose one.*
 
-*Choose one.*
+- **A.** Read gauges, read and write forecasts, write archive
+- **B.** Read gauges, write forecasts, and write archive
+- **C.** Read gauges, write forecasts, and nothing else
+- **D.** Read and write gauges, forecasts and archive
 
-**8.** DKIM does what to an email?
+#### Single questions
 
-- A. Encrypts its contents end to end, so only the receiver can read it.
-- B. Deletes it if it looks like spam.
-- C. Rewrites its links to be safe.
-- D. Signs it so the receiver can verify it really came from the domain.
+**7.** A travel agency in Muscat gets 10,000 real mails and about 10 lures a day. A triage tool gives each mail a score. A mail above the cut-off goes to a person. The staff can check 45 mails a day. A test gave these results:
 
-*Choose one.*
+```text
+cut-off   real mails above it   lures above it
+0.9       0.1 percent           60 percent
+0.7       0.3 percent           90 percent
+0.5       1 percent             95 percent
+0.3       5 percent             100 percent
+```
 
-**9.** A triage tool blocks a real customer email by mistake. Why does the threshold matter?
+Which cut-off should the agency use? *Choose one.*
 
-- A. Blocking is always the correct choice, since one missed lure costs more than any lost mail.
-- B. Blocking real mail and letting lures through are both costs to balance.
-- C. Real email can't be blocked.
-- D. The threshold has no effect.
+- **A.** 0.5
+- **B.** 0.9
+- **C.** 0.3
+- **D.** 0.7
 
-*Choose one.*
+**8.** A radio station in Salto scans the container image of its AI news writer. The scan finds a flaw in "libxfer". A developer updates every package in the app's own package file, builds the image and scans it once more:
 
-**10.** Why start DMARC in monitor mode before moving to reject?
+```text
+LAYER                  PACKAGE   INSTALLED   FIXED IN   SEVERITY
+base image (system)    libxfer   2.1         2.4        high
+app packages           0 findings
+```
 
-- A. To make it work faster.
-- B. Because reject isn't allowed for banks until the regulator approves the record.
-- C. To find legitimate senders that would be blocked before you turn on reject.
-- D. To encrypt the reports.
+What should the developer do next? *Choose one.*
 
-*Choose one.*
+- **A.** Accept the finding, as the app is clean
+- **B.** Add "libxfer" 2.4 to the app's package file
+- **C.** Build the image on a newer base image
+- **D.** Update the scanner's list of known flaws
+
+**9.** A phone shop chain in Barka has an AI assistant that reads files from customers. New package versions wait seven days, unless they close a hole that is already used in attacks. This morning brings:
+
+```text
+package     docparse (reads the customers' files)
+flaw        opens files outside its own folder
+affected    3.3.0 to 3.3.4
+fixed in    3.3.5, released yesterday
+note        already used in attacks
+installed   3.2.0
+```
+
+What should the team do today? *Choose one.*
+
+- **A.** Stay on 3.2.0, and switch off uploads for seven days
+- **B.** Stay on 3.2.0, and note why the flaw is not in it
+- **C.** Move to 3.3.4 now, and to 3.3.5 after seven days
+- **D.** Move to 3.3.5 now, under the exception for attacks
+
+**10.** A hotel in Punta del Este ran two phishing exercises, which staff and managers had agreed to. In a real attack, the security team would delete a mail from every mailbox ten minutes after the first report.
+
+```text
+                              March    October
+mails sent                    200      200
+first report after            55 min   2 min
+clicks in the first 12 min    6        9
+clicks in the first 65 min    17       22
+clicks in all                 18       26
+```
+
+What should the team tell the managers? *Choose one.*
+
+- **A.** Both went the same: about one person in ten clicked
+- **B.** October went worse: 26 clicks in all, and only 18 in March
+- **C.** October went better: 9 clicks in a real attack, not 17
+- **D.** March went better: 6 people clicked at once, not 9
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** Reject stops spoofed mail being delivered at all. A is wrong: that's closer to 'none' or 'quarantine'. B is wrong: DMARC isn't encryption. D is wrong: that's a reporting option, not the policy's effect. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [DMARC.org overview](https://dmarc.org/overview/).
+**1. A.** DMARC needs one pass, from SPF or DKIM, for the domain in the sender's address. The newsletters have it from DKIM and the scans from SPF. The invoices have it from neither. (B) looks only at SPF for the newsletters. Their DKIM signature is for lindholt.example, and one pass is enough. (C) asks for both checks to pass. DMARC asks for one. (D) takes a missing signature for a failure. SPF passed for the scans, for the right domain. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [RFC 9989: DMARC](https://www.rfc-editor.org/rfc/rfc9989.html)
 
-2. **D.** Git history keeps it; treat any committed secret as exposed. A is wrong: removal doesn't erase history. B is wrong: private repos get shared and cloned. C is wrong: stars are irrelevant. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [gitleaks](https://github.com/gitleaks/gitleaks).
+**2. D.** With a return address at lindholt.example, SPF checks Lindholt's own record. Once the service's servers are in it, SPF passes for the domain in the sender's address (constraint 2). (A) sends the invoices to the spam folder. It doesn't make them pass. (B) is often the best way, and right for a service that can sign for its customers. This one signs with its own key only. (C) is the usual fix for a new sender. But SPF would go on checking payrun.example, so Lindholt's record would never be read. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [RFC 9989: DMARC](https://www.rfc-editor.org/rfc/rfc9989.html)
 
-3. **A.** A narrow key limits blast radius. B is wrong: length is unrelated. C is wrong: expiry is separate. D is wrong: scope isn't encryption. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**3. A.** The mail passed because of a valid signature with key k2, which only the news service should have. A new key there, and k2 taken out of DNS, ends that. (B) is right when the signature names k1. This one names k2. (C) is right when a stranger's server passes SPF. Here SPF failed, and DKIM alone gave the pass. (D) can't be stricter than "reject", and "reject" acts only on mail that fails. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [RFC 6376: DKIM signatures](https://www.rfc-editor.org/rfc/rfc6376.html)
 
-4. **A.** No real person receives a lure in this bootcamp. B is wrong: speed isn't it. C is wrong: GoPhish works anywhere; the rail is yours. D is wrong: the rule is about harm, not detection. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [GoPhish user guide](https://docs.getgophish.com/user-guide).
+**4. B.** Nobody else has used the key, and a gap of ten minutes would stop the frost alarm (constraints 1 and 2). Both keys can be valid for the short time in between. (A) is right when a stranger is already using the key. The log shows no such use, and the farmers would lose the alarm. (C) starts well, but until Friday the leaked key goes on working for anyone who has it. (D) leaves a leaked key valid for days. Anyone with a copy could use it until then. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
 
-5. **D.** Supply-chain findings are fixed by updating and re-scanning. A is wrong: hiding doesn't fix. B is wrong: renaming changes nothing. C is wrong: allowlisting a known-vulnerable package keeps the risk. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OSV-Scanner](https://google.github.io/osv-scanner/).
+**5. B.** The key is dead, but the farmers' phone numbers can't be revoked. They stay in the history and in fourteen copies until both are replaced (constraint 3). (A) takes the file out of today's version only. The commit of 18 May still holds it. (C) is the right end for a revoked key, and saves everybody work. But the same file still shows the phone numbers. (D) makes the circle smaller, but the numbers stay in the history and in the copies. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [GitHub: removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
 
-6. **B.** Phishing works on people; the human is the target. A is wrong: lures don't crash servers. C is wrong: not a performance issue. D is wrong: a lure needs a person to act. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [DMARC.org overview](https://dmarc.org/overview/).
+**6. A.** The log covers a month without the first day of a quarter. On that day the service reads the forecast files and writes to the archive, so it needs both rights. (B) remembers the archive, but on that day the service must first read the forecast files. (C) fits the log exactly, and is right if the log shows the whole job. The next quarterly copy would fail. (D) makes everything work, but the service never changes gauge data and never reads the archive (constraint 4). *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-7. **C.** The supply chain is the code you pull in. A is wrong: that's authentication. B is wrong: that's the network. D is wrong: that's endpoints. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Trivy documentation](https://trivy.dev/latest/docs/).
+**7. D.** At 0.7, about 30 real mails and 9 lures go to a person each day. That is 39, and it is the most lures that 45 checks allow. (A) sends about 100 real mails and 9 or 10 lures, more than twice what the staff can check. (B) leaves the staff with only 16 mails a day, but four of the ten lures get through. (C) looks safest, but about 510 mails a day would wait for a check. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-8. **D.** A cryptographic signature proves the sender domain. A is wrong: DKIM signs, it doesn't encrypt the body. B is wrong: that's a filter's job. C is wrong: that's a link-rewriting gateway. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [DMARC.org overview](https://dmarc.org/overview/).
+**8. C.** The old library comes with the base image. The app's package file has no say in what that layer holds. (A) is right for a flaw that has no fix, with a reason and a date. This one has a fix. (B) is right for a finding among the app's own packages. Here 2.1 would stay in the base image beside it. (D) is right when the list is out of date. This finding is exact: version 2.1 is installed, and 2.4 has the fix. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Trivy: vulnerability scanning](https://trivy.dev/docs/latest/scanner/vulnerability/)
 
-9. **B.** False positives and false negatives both have a price. A is wrong: over-blocking harms the business. C is wrong: it clearly can be blocked, that's the problem. D is wrong: the threshold sets the balance. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**9. B.** The flaw came in with 3.3.0, and the team still runs 3.2.0. So there is no hole to close, and the seven days hold. (A) protects against a flaw that isn't there, and customers couldn't send files for a week. (C) brings in the flaw, because 3.3.4 is one of the affected versions. (D) is right for a team on 3.3.0 to 3.3.4. Here it takes a day-old version for no gain. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [OSV schema: affected versions](https://ossf.github.io/osv-schema/)
 
-10. **C.** Monitor mode shows what reject would break, so you fix it first. A is wrong: speed isn't it. B is wrong: reject is allowed and recommended once ready. D is wrong: reports aren't encrypted by the mode. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [DMARC.org overview](https://dmarc.org/overview/).
+**10. C.** In March the mail would have stayed for 65 minutes, with 17 clicks. In October it would have been gone after 12 minutes, with 9. (A) looks at the totals only. What counts is how long the mail can do harm. (B) is right when nobody reports, and the mail stays where it is. In October a report came after two minutes. (D) compares the first 12 minutes of both. In March the mail would have stayed much longer. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

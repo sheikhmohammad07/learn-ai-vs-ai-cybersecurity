@@ -59,7 +59,7 @@
 
 > 🏦 **Valmora's ask:** A customer at another bank read an OTP to a "support agent" who called about a blocked card, and lost her savings. Farah wants Valmora's OTP to be useless to anyone who gets it by tricking a customer.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-28.html) and `NOTES.md`.
 
 ### In class
 
@@ -131,7 +131,7 @@ An OTP issued for one payee and amount is refused for any other; codes expire wi
 
 > 🏦 **Valmora's ask:** Farah reads the Bank of Khyber report every morning. She wants Valmora to notice a takeover in minutes, hold the money before it leaves, and find the mule accounts it was heading for.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-29.html) and `NOTES.md`.
 
 ### In class
 
@@ -209,7 +209,7 @@ Replaying the synthetic takeover, Sentinel raises a case within minutes, the ris
 
 > 🏦 **Valmora's ask:** Farah trusts her team, and she also knows trust isn't a control. She wants every powerful action to need two people, emergencies to leave a trail, and an alert the moment someone tries to act alone.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-30.html) and `NOTES.md`.
 
 ### In class
 

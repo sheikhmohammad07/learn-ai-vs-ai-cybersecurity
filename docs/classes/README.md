@@ -1,6 +1,6 @@
 # Your class, week by week
 
-Each class has a workspace: the reading, the job, a plan for the 3 hours, every instruction and prompt for its steps copied word for word, and the home work. The step README is always the source; if a workspace and a step ever differ, follow the step.
+Each class has a workspace: the reading, the job, a plan for the 3 hours, every instruction and prompt for its steps copied word for word, and the home work. Each step's practice questions have [their own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/), linked in the workspace. The step README is always the source; if a workspace and a step ever differ, follow the step.
 
 **The numbers here follow the 15-class pace.** At the [26-class beginner pace](../semester-edition.md#the-beginner-pace-26-classes), which we recommend for most learners, find your class in that table and open the workspace it names.
 

@@ -191,122 +191,183 @@ Be my teacher for this step. Pick one of my detection rules. Ask me what it catc
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-22.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why is a detection rule that fires 1,953 times a day a problem, even if it catches the real attack?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. It uses too much disk space for the logs, so older evidence is deleted sooner.
-- B. People stop reading its alerts, so the real one is missed in the noise.
-- C. It slows the network.
-- D. It is against the rules to have many alerts.
+#### Case 1: Alerts at the container yard
 
-*Choose one.*
+> Dhofar Quay in Salalah moves containers with 14 cranes. Its security team wrote four detection rules and replays eight recorded attacks past them. The table shows a normal week. Rule A has been tuned twice, and can't be made quieter without missing both its attacks. Rule B's seven alerts come from one old macro in the pay office. After every update of the agents, the lab records the eight attacks again.
+>
+> Of rule C's alerts, 120 come from the account that looks after the cranes. It signs in once the last ship has left, at any time from 22:00 to 05:00, from server m1 or its spare, m2. In attack 6, a thief uses this account from an office PC. In attack 7, a thief uses an office account from m2. Attack 5 locks the crane server's files ten minutes after its first event.
+>
+> ```text
+> rule                          alerts a week   attacks caught
+> A  new port opened            210             1, 4
+> B  shell from a document      7               2, 3, 5
+> C  sign-in at an odd hour     140             6, 7
+> D  many hosts in a minute     14              1, 4, 8
+> ```
+>
+> **Constraints**
+>
+> 1. The team can read 20 alerts a day.
+> 2. Each of the eight attacks must still be caught, in time to act.
 
-**2.** What makes replaying recorded attacks a good way to test a detection?
+**1.** What should the team do with rule A? *Choose one.*
 
-- A. It measures the rule against real attack data safely and repeatably.
-- B. It generates fresh live attacks against production each time it runs.
-- C. It needs no rules at all.
-- D. It only works on the internet.
+- **A.** Tune it again, down to one alert a day
+- **B.** Send its alerts to a list that is read weekly
+- **C.** Drop it, and keep its file in the history
+- **D.** Keep it, since it catches two of the attacks
 
-*Choose one.*
+**2.** Rule C should stop firing on the crane account's normal work. What should it leave out? *Choose one.*
 
-**3.** Why benchmark Sentinel against rules alone?
+- **A.** This account, from every computer, at any hour
+- **B.** This account, from m1 or m2, but only at 22:00
+- **C.** This account, from m1 or m2, at any hour
+- **D.** Every account from m1 or m2, at any hour
 
-- A. To prove that AI is always better than rules, so the rules can go.
-- B. To replace all the rules.
-- C. To raise the model's cost.
-- D. To find honestly where AI adds value and where it doesn't.
+**3.** On 3 June, the agents are updated, and the pay office moves to a new program. Since then, rule B has raised no alert at all. On 24 June, the replay shows that it catches attacks 2, 3 and 5. What should the team do with rule B? *Choose one.*
 
-*Choose one.*
+- **A.** Leave it as it is, and go on with the replays
+- **B.** Rewrite it to fit the logs of the new agents
+- **C.** Drop it, as it has found nothing for three weeks
+- **D.** Widen it until it fires about once a day again
 
-**4.** A rule catches the real scan but also fires on normal backups. What should you do first?
+**4.** A year later, the team has to manage with three cases a day. A new macro makes rule B fire once a day again. The team compares its rules with an AI worker, on the same attacks and the same week:
 
-- A. Delete the rule.
-- B. Tune it to exclude the known-normal backups without losing the catch.
-- C. Ignore the false alarms, since the analysts already know the backups cause them.
-- D. Stop the backups.
+```text
+                          rules alone   AI worker
+attacks caught            8 of 8        8 of 8
+false cases a day         6             1
+time to open a case       1 min         14 min
+```
 
-*Choose one.*
+How should cases be opened? *Choose one.*
 
-**5.** What does it mean to keep detections as code?
+- **A.** The AI worker opens cases for B, the rules the rest
+- **B.** Rule B opens its own cases, the AI worker the rest
+- **C.** The AI worker opens them all, with the rules as its input
+- **D.** The rules open them all, and the AI worker adds a summary
 
-- A. Rules are typed into the SIEM by hand each time.
-- B. Rules are kept secret from the team.
-- C. Rules are written only in the model's prompt.
-- D. Rules live in version-controlled files, tested like software.
+#### Single questions
 
-*Choose one.*
+**5.** A sugar mill in Mercedes sees four strange sources in its logs. No security test is planned this month. Its plan against AI-driven attacks begins with cutting off the source. The table shows:
 
-**6.** A false positive and a false negative, which is which?
+```text
+source     techniques  hosts  time    changes a failed request  says it is
+10.6.0.18  8           35     4 days  after hours               a browser
+10.6.0.31  9           40     6 min   after 2 seconds           an approved scan
+10.6.0.52  1           1      9 min   never                     "AI-agent/1.0"
+10.6.0.77  1           200    5 min   never                     a browser
+```
 
-- A. False positive: a false alarm. False negative: a missed real attack.
-- B. False positive: a missed attack. False negative: a false alarm.
-- C. Both mean the rule didn't fire.
-- D. Both mean the rule fired.
+For which source does this plan fit best? *Choose one.*
 
-*Choose one.*
+- **A.** 10.6.0.31
+- **B.** 10.6.0.52
+- **C.** 10.6.0.77
+- **D.** 10.6.0.18
 
-**7.** The benchmark shows plain rules beat Sentinel on a simple port scan. How should you report it?
+**6.** At a brewery in Odense, a rule must catch port scans and stay quiet in normal work. An alert is raised once for each source. The team measures how many ports one source touches in ten minutes:
 
-- A. Hide it to protect the thesis.
-- B. Retune the test until Sentinel wins, since the thesis says it should.
-- C. State it plainly and explain why rules suffice for that case.
-- D. Remove the port-scan test.
+```text
+normal PCs               up to 12
+backup server, nightly   about 300
+recorded scan 1          1,900
+recorded scan 2          240
+Both scans came from normal PCs.
+```
 
-*Choose one.*
+Which rule should the team use? *Choose one.*
 
-**8.** The rules for AI agents key on behaviour, not on one tool's name. Why?
+- **A.** Over 10 ports, leaving out the backup server
+- **B.** Over 100 ports, for every machine
+- **C.** Over 500 ports, for every machine
+- **D.** Over 100 ports, leaving out the backup server
 
-- A. The agent can switch tools while the behaviour stays the same.
-- B. Tool names are never written to logs by any endpoint or network sensor.
-- C. MITRE ATT&CK forbids naming a specific tool in any detection rule.
-- D. Behaviour rules never raise a false alarm.
+**7.** A solar park in Ibri tests two AI detectors on its logs. A normal day has 100,000 events, and about 10 of them belong to attacks. The two analysts can read 100 alerts a day.
 
-*Choose one.*
+```text
+            attacks found   false alarms, of all normal events
+detector X  99 percent      1 percent
+detector Y  90 percent      0.05 percent
+```
 
-**9.** What is a false-alarm budget?
+What should the park use? *Choose one.*
 
-- A. A budget for buying detection tools, set by the CISO at the start of each year.
-- B. The time allowed to write a rule.
-- C. The number of real attacks per day.
-- D. A limit on false alarms the team can handle, used to keep or tune rules.
+- **A.** Both, and read every alert from either
+- **B.** Detector X, and read all its alerts
+- **C.** Detector Y, and read all its alerts
+- **D.** Detector X, and read its first 100 alerts
 
-*Choose one.*
+**8.** A school in Paysandu tests a network rule with one approved, harmless scan from PC 10.3.0.21 to PC 10.3.0.40. Both use the mask 255.255.255.0 and hang on the same switch. No alert comes. In a replay of a recorded scan, the rule fires.
 
-**10.** Median time to respond is part of the benchmark. Why measure it, not just detection rate?
+```text
+PCs --- switch --- [sensor] --- router --- internet
+```
 
-- A. Speed is the only thing that matters.
-- B. Detection rate can't be measured on a replay, so speed is all we have.
-- C. A detection that comes too late to act on is worth little.
-- D. It makes the report longer.
+What should the school change? *Choose one.*
 
-*Choose one.*
+- **A.** Lower the number of ports at which the rule fires
+- **B.** Record this scan, and add it to the replay set
+- **C.** Put a second sensor between router and internet
+- **D.** Send the sensor a copy of the switch's traffic
+
+**9.** A water company in Rivera has a rule that fires when somebody changes the settings of a chlorine pump. It fires three times a day. For a year, every alert has been planned work by the same two engineers. Nobody else has the right to change the settings. A check against the work plan takes a minute. The team can read 30 alerts a day, and gets 26. What should it do with the rule? *Choose one.*
+
+- **A.** Turn it into one summary at the week's end
+- **B.** Drop it, as it has never found an attack
+- **C.** Leave out the two engineers' accounts
+- **D.** Keep it as it is, and go on checking the plan
+
+**10.** A theatre in Vejle keeps its detection rules as code. Changes go live only when every test passes. Its coding agent proposes one change, and a person has to decide on it:
+
+```text
+rule "many failed sign-ins"
+  + leave out account backup-svc from host 10.2.0.9
+test "recording 44" (backup-svc from 10.2.0.9)
+  - expect alert
+  + expect no alert
+other 11 recordings: unchanged, all pass
+case 44, closed by two analysts:
+  "no attack. Our backup program tries its old
+   password first each night, then the new one.
+   Its maker won't change that."
+```
+
+What should the person decide? *Choose one.*
+
+- **A.** Accept the new rule, and keep the old test
+- **B.** Accept the test, and refuse the new rule
+- **C.** Refuse both, as the test now fits the rule
+- **D.** Accept both the rule and the new test
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** Alert fatigue is the danger; a buried true positive is a miss. A is wrong: disk isn't the main issue. C is wrong: logging doesn't slow the network much. D is wrong: no such rule; the problem is human attention. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**1. C.** Rule A alone gives 30 alerts a day, more than the team can read. Rule D catches attacks 1 and 4 too, so nothing is lost. (A) is the usual first step for a noisy rule. This one would then miss both its attacks, and still take time to read. (B) leaves alerts that come too late to act on, and that rule D has raised already. (D) is right when no other rule sees those attacks. Rule D sees both, with two alerts a day. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-2. **A.** Replay is safe, repeatable and honest. B is wrong: replay uses recorded data, not live attacks. C is wrong: you're testing rules. D is wrong: it runs in the lab. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Suricata documentation](https://docs.suricata.io/en/latest/).
+**2. C.** This takes away all 120 alerts. Attack 6 comes from another computer and attack 7 from another account, so both still raise one. (A) misses attack 6, where the thief uses this account from an office PC. (B) is narrower, and right for a job with a fixed hour. This one starts when the last ship has left, so most of its alerts would stay. (D) misses attack 7, where the thief comes from m2 with an office account. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Sigma: conditions and filters](https://sigmahq.io/docs/basics/conditions.html)
 
-3. **D.** A baseline keeps the thesis honest. A is wrong: the point is to test, not assume. B is wrong: rules and AI work together. C is wrong: cost is measured, not raised for its own sake. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**3. A.** All its alerts came from the old macro, which has gone. The recordings were made anew after the update, so the replay shows that the rule fits the new logs. (B) is the right fear after an update, and right if the recordings were older than it. These are new, and the rule catches all three. (C) takes silence for uselessness. No other rule catches attacks 2, 3 and 5. (D) would bring false alarms back only to see the rule fire. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-4. **B.** Tuning removes known-good triggers while keeping the true positive. A is wrong: that loses the catch. C is wrong: ignoring leads to fatigue. D is wrong: don't break the business. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Sigma rules](https://sigmahq.io/docs/basics/rules.html).
+**4. B.** The AI worker is too late for attack 5, which locks the files after ten minutes. Rule B catches it in one. Together they raise about two cases a day. (A) turns the parts round. The worker is still too late for attack 5, which only rule B catches. (C) raises the fewest cases, and is right when 14 minutes are soon enough. For attack 5 they are not. (D) is fast enough, but six cases a day are twice what the team can read. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-5. **D.** Detection as code gives history, review and tests. A is wrong: hand entry has no history. B is wrong: the team shares them. C is wrong: a prompt isn't a tested rule. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Sigma rules](https://sigmahq.io/docs/basics/rules.html).
+**5. A.** Nine techniques on 40 hosts in six minutes, with each failed request rewritten in seconds, is more than people can do by hand. What a source calls itself proves nothing. (B) goes by the name that the source gives itself. Anyone can type that, and it does only one thing. (C) is fast, but it repeats one action on every host. A simple scanner does that. (D) is as broad, but it takes days and thinks for hours. That looks like people at work. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-6. **A.** Positive means it fired; false means it was wrong to. B is wrong: reversed. C is wrong: a false negative is a silent miss. D is wrong: a false negative didn't fire. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**6. D.** The limit of 100 lies between 12 and 240, so it catches both scans and no normal PC. The backup server passes it each night, so it has to be left out. (A) fires on normal PCs, which touch up to 12 ports. (B) catches both scans, but it also raises a false alarm every night. (C) is quiet without any exception, and right if every scan is large. Scan 2 touches only 240 ports. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Suricata: thresholding keywords](https://docs.suricata.io/en/latest/rules/thresholding.html)
 
-7. **C.** Honesty earns credit; a known case where rules win is expected. A is wrong: hiding it is dishonest. B is wrong: gaming the result is dishonest. D is wrong: removing the test hides the truth. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**7. C.** Y raises about 50 false alarms and 9 real ones, so the analysts can read them all. X raises about 1,000 false alarms a day. (A) is good when both are quiet. Here X alone raises ten times too many. (B) finds the most attacks on paper. But about 1,010 alerts a day would need ten times as many readers. (D) reads one alert in ten, so about nine of ten real attacks stay unread. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-8. **A.** The behaviour stays the same when the tool changes, so behaviour rules still catch it. B is wrong: tools are often named in logs, though an attacker can rename one. C is wrong: ATT&CK tags techniques; it doesn't ban tool names. D is wrong: behaviour rules can false-alarm too, which is what the budget is for. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+**8. D.** The two PCs are in one subnet, so their traffic stays on the switch and never reaches the sensor. The replay shows that the rule itself works. (A) is right when the sensor sees the scan and the rule finds it too small. Here the sensor saw nothing. (B) is a good habit, but this sensor can't record what it doesn't see. (C) sees attacks from outside. Traffic between these two PCs doesn't pass there either. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Zeek: monitoring with Zeek](https://docs.zeek.org/en/current/about/monitoring.html)
 
-9. **D.** It keeps alerting within what people can actually read. A is wrong: not money. B is wrong: not time to write. C is wrong: not the attack rate. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**9. D.** The alerts fit into what the team can read, and each takes a minute. A thief would need one of these two accounts, so the rule must go on watching them. (A) is right for changes that can wait. Too much chlorine can't wait for the weekend. (B) judges the rule by a quiet year. A change to these pumps would harm many people. (C) is the usual way to quiet a rule. Here it would hide the only accounts that can do this harm. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-10. **C.** Both catching and catching in time matter. A is wrong: detection rate matters too. B is wrong: it can be measured. D is wrong: it's a real metric, not padding. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**10. D.** Two analysts found that recording 44 was no attack, so the old test expected the wrong thing. The same tries come back every night, and the exception fits one account on one host only. (A) leaves a test that must fail, because it asks for an alert on harmless work. Then nothing goes live. (B) leaves a rule that raises the alert, and a test that forbids it. (C) is a good reflex when a test is changed only to get a pass. Here the case file gives the reason, and the cause can't be removed. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

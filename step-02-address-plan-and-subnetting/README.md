@@ -168,122 +168,127 @@ Be my teacher for this step. Give me one branch at a time with a number of devic
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-02.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A branch's guest network needs 50 hosts. Which is the smallest IPv4 prefix that fits?
+> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. /27
-- B. /25
-- C. /28
-- D. /26
+#### Case 1: Washing stations around Nyeri
 
-*Choose one.*
+> A coffee cooperative near Nyeri has 14 washing stations. Two more open next year, and no others are planned. Its block for them is 172.20.32.0/20, and the head office reaches all of them with this one route. The addresses from 172.20.48.0 to 172.20.63.255 are free. All other addresses that start with 172.20 belong to the roasting plant.
+>
+> Every station has four networks. Today they need these addresses, with the router's own included: staff 50, scales 25, cameras 12, management 5.
+>
+> **Constraints**
+>
+> 1. The scales will need twice as many addresses. The other three numbers stay as they are.
+> 2. Each station gets one block of its own, always of the same size, so that one route is enough for it.
+> 3. NetBox is the source of truth. A script writes each router's configuration from it every night at 02:00, and overwrites everything else.
 
-**2.** Which subnet does host 10.17.4.77/27 belong to?
+**1.** What is the smallest block that fits a station for the coming years? *Choose one.*
 
-- A. 10.17.4.32/27
-- B. 10.17.4.64/27
-- C. 10.17.4.96/27
-- D. 10.17.4.72/27
+- **A.** A /25
+- **B.** A /26
+- **C.** A /23
+- **D.** A /24
 
-*Choose one.*
+**2.** The head office still wants a single route to all stations when the new ones are open. The route should cover as few other addresses as possible. Which route does it need then? *Choose one.*
 
-**3.** What is the broadcast address of 172.16.20.0/22?
+- **A.** 172.20.32.0/18
+- **B.** 172.20.32.0/21
+- **C.** 172.20.32.0/20
+- **D.** 172.20.32.0/19
 
-- A. 172.16.23.255
-- B. 172.16.20.255
-- C. 172.16.24.255
-- D. 172.16.21.255
+**3.** An agent has drafted the block of station 5. It should last for the coming years:
 
-*Choose one.*
+```text
+staff        172.20.36.0/26
+scales       172.20.36.64/27
+cameras      172.20.36.96/28
+management   172.20.36.112/29
+```
 
-**4.** Which single route summarises 10.8.0.0/24, 10.8.1.0/24, 10.8.2.0/24 and 10.8.3.0/24?
+What is wrong with this draft? *Choose one.*
 
-- A. 10.8.0.0/22
-- B. 10.8.0.0/23
-- C. 10.8.0.0/21
-- D. 10.8.0.0/16
+- **A.** The scale network is too small for its devices
+- **B.** The management network lies inside the camera one
+- **C.** The staff network starts at an address it can't use
+- **D.** The camera network is too small for its devices
 
-*Choose one.*
+**4.** At 14:00 a new pump at station 9 disturbed the cameras, because it had been given addresses from their network. A technician moved the cameras to 172.20.41.160/28, by hand on the router. They work again, and the pump keeps its addresses. NetBox still shows 172.20.40.128/28 for the cameras. At station 9, the addresses from 172.20.40.152 up are free. What should be done today? *Choose one.*
 
-**5.** A /48 per site and a /64 per subnet gives each site how many /64 subnets?
+- **A.** Save the router's configuration, as the cameras now work
+- **B.** Put the router back to 172.20.40.128/28 for the cameras
+- **C.** Enter 172.20.41.160/28 for the cameras in NetBox
+- **D.** Enter 172.20.40.160/28 for the cameras in NetBox
 
-- A. 256
-- B. 4,096
-- C. 16
-- D. 65,536
+#### Single questions
 
-*Choose one.*
+**5.** The museum in Guimaraes has a ticket desk with the PC 10.9.4.98, mask 255.255.255.224. It needs a printer that the PC reaches without a router. The four addresses below are not in use. Which one can the printer have? *Choose one.*
 
-**6.** Which IPv6 address range is used for unique local addresses, private to an organisation?
+- **A.** 10.9.4.127
+- **B.** 10.9.4.99
+- **C.** 10.9.4.93
+- **D.** 10.9.4.96
 
-- A. `fe80::/10`
-- B. `2000::/3`
-- C. `fc00::/7`
-- D. `ff00::/8`
+**6.** A water company in Dhulikhel joins 100 pumping stations to its two centres. Each of the 100 links runs between two routers, and needs an address at both ends only. All links must come from 10.200.0.0/24, and every router supports RFC 3021. Which prefix should a link get? *Choose one.*
 
-*Choose one.*
+- **A.** /30
+- **B.** /29
+- **C.** /31
+- **D.** /32
 
-**7.** Why should every subnet in a branch come from one aligned block?
+**7.** An airline office in Faro uses 10.12.4.0/24 to 10.12.9.0/24, six networks without a gap. A partner firm reaches them over a private line. The partner also uses 10.12.0.0 to 10.12.3.255 and 10.12.10.0 to 10.12.15.255 for its own shops. Traffic for any other address must not enter the private line. Which routes to the office should the partner's router get? *Choose one.*
 
-- A. So DHCP leases last longer.
-- B. So the branch is one route and one rule.
-- C. So IPv6 is not needed in the branch.
-- D. So the router can use fewer interfaces.
+- **A.** 10.12.0.0/21 and 10.12.8.0/23
+- **B.** 10.12.4.0/22 and 10.12.8.0/23
+- **C.** 10.12.4.0/22 and 10.12.8.0/22
+- **D.** 10.12.0.0/20, as one single route
 
-*Choose one.*
+**8.** A hotel in Funchal gets 2001:db8:7:a00::/56. It has 20 floors, and each floor needs 12 networks. The guests' devices build their own addresses, so every network must be a /64. How should the networks be numbered? *Choose one.*
 
-**8.** The agent's plan gives two branches the prefixes 10.20.0.0/22 and 10.20.2.0/23. What is wrong?
+- **A.** With the first five bits for the floor, and three for the network
+- **B.** With the first hex digit for the floor, and the second for the network
+- **C.** With two hex digits for the floor and two more for the network, as a /72
+- **D.** In one row, with the next 12 numbers for each floor
 
-- A. They overlap.
-- B. A /23 can't be used for a branch.
-- C. Both should be /24s.
-- D. 10.20.0.0 is a reserved network.
+**9.** A clinic in Eldoret chooses an IPv6 prefix for its laboratory machines. They talk to each other through two routers, and never to the internet. The clinic changes its provider every few years, and its machines must keep their addresses. Next year, its network will be joined with those of three other clinics. Which prefix fits? *Choose one.*
 
-*Choose one.*
+- **A.** The prefix fd00::/48, which is easy to remember
+- **B.** A /48 from the provider that the clinic has now
+- **C.** The prefix fe80::/64, which every machine has already
+- **D.** A /48 from fd00::/8, with random digits after fd
 
-**9.** How many usable hosts are in a /30, often used on point-to-point links?
+**10.** A fish farm near Bharatpur has 58 sensors in 192.168.10.0/26. It buys 40 more. The cameras use 192.168.10.64/26, and their maker has fixed those addresses for good. No sensor may get a new address, and the farm wants as few networks as possible. 192.168.11.0/24 is free. Where should the 40 new sensors go? *Choose one.*
 
-- A. 4
-- B. 1
-- C. 2
-- D. 6
-
-*Choose one.*
-
-**10.** What does using NetBox as the source of truth add over a plan kept in a spreadsheet?
-
-- A. It assigns addresses to devices automatically over DHCP.
-- B. It stops two engineers from ever editing the network at the same time, so changes never clash.
-- C. It encrypts the addresses so attackers can't read them.
-- D. Tools and configs are generated from one checked record that an API can read.
-
-*Choose one.*
+- **A.** Into 192.168.10.0/26, in the addresses still free there
+- **B.** With the old ones, after a move to 192.168.11.0/25
+- **C.** With the old ones, after a change to 192.168.10.0/25
+- **D.** Into a network of their own, 192.168.11.0/26
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** A /26 has 64 addresses, 62 usable. A is wrong: a /27 has only 30 usable hosts. B is wrong: a /25 fits but wastes 64 addresses. C is wrong: a /28 has only 14 usable hosts. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**1. D.** When the scales need 50 addresses, the four networks need a /26, a /26, a /28 and a /29. That is 64 + 64 + 16 + 8 = 152 addresses, more than the 128 of a /25. (A) fits today's numbers: 64 + 32 + 16 + 8 = 120. The second /26 for the scales no longer fits (constraint 1). (B) has 64 addresses. The staff network alone takes them all. (C) fits as well, but a /24 with 256 addresses is already enough. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Cisco: Configure IP Addresses and Unique Subnets](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html)
 
-2. **B.** A /27 steps in 32s: 0, 32, 64, 96. 77 falls in 64 to 95. A is wrong: 32 to 63 doesn't include 77. C is wrong: 96 starts after 77. D is wrong: 72 isn't a /27 boundary. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**2. C.** There will be 16 stations, and each needs a /24. A /20 holds exactly 16 of them, from 172.20.32.0 to 172.20.47.255. So today's route is still right. (A) doesn't start at a multiple of 64, so it is no valid route. (B) holds 16 blocks of a /25. That would do if the scales needed no more addresses than today. (D) is the next size up, and right for 17 to 32 stations. Here half of it would be addresses that no station uses. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Key concepts](#key-concepts)
 
-3. **A.** A /22 spans four third-octet values: 20, 21, 22 and 23. B is wrong: that is the end of the first /24 only. C is wrong: 24 starts the next /22. D is wrong: that ends the second /24, not the /22. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**3. A.** The scales will need 50 addresses (constraint 1), and a /27 has 30 usable ones. They need a /26. (B) reads the camera network as larger than it is. It ends at .111, and management starts at .112. (C) mixes up a network and a host. .0 is the right start for a network, and no device gets it. (D) counts too few. A /28 has 14 usable addresses, and the cameras need 12. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Key concepts](#key-concepts)
 
-4. **A.** Four contiguous /24s starting on a multiple of four make exactly one /22. B is wrong: a /23 covers only two of them. C is wrong: a /21 also covers 10.8.4.0 to 10.8.7.255, which isn't theirs. D is wrong: a /16 is far too broad and hides errors. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**4. D.** 172.20.41.160/28 lies in the block of the next station (constraint 2). At 02:00 the script writes what NetBox holds, so a free network from station 9's own block belongs there. (A) protects the change against a restart, but not against the script. It overwrites the router at 02:00 (constraint 3). (B) is the usual answer when a router and the plan differ. Here the pump still holds addresses of that network, so the fault would come back. (C) makes NetBox agree with the router, and is right when the new network is in the station's own block. Here one route is no longer enough for station 9 (constraint 2). *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Key concepts](#key-concepts)
 
-5. **D.** 64 − 48 = 16 bits for the subnet ID, so 2^16. A is wrong: that would be 8 bits. B is wrong: that would be 12 bits. C is wrong: that would be 4 bits. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**5. B.** The mask is a /27, in steps of 32. The PC is in 10.9.4.96/27, where devices can use .97 to .126. (A) is the last address of the PC's network, so it is the broadcast address. (C) is a good address, but in the network before this one. The PC would need the router. (D) lies on the step itself. It is the network's own address, and no device can have it. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Cisco: Configure IP Addresses and Unique Subnets](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html)
 
-6. **C.** ULAs are in fc00::/7, used in practice as fd00::/8. A is wrong: that is link-local. B is wrong: that is global unicast. D is wrong: that is multicast. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**6. C.** The /24 has 256 addresses. That makes 128 blocks of two, enough for 100 links. On a link between two routers, both addresses of a /31 can be used. (A) is the classic choice, with two usable addresses. But a /24 holds only 64 of them. (B) leaves room for more devices on a link. A /24 holds only 32 of them. (D) is one single address. A link needs two. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [RFC 3021: 31-bit prefixes on point-to-point links](https://www.rfc-editor.org/rfc/rfc3021.txt)
 
-7. **B.** Aligned, contiguous blocks are what make summarisation and simple firewall rules possible. A is wrong: lease times are set in DHCP, not by the plan. C is wrong: the address plan has nothing to do with whether IPv6 is used. D is wrong: interfaces depend on the design, not on alignment. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [NetBox documentation](https://netboxlabs.com/docs/netbox/).
+**7. B.** The /22 covers 4 to 7, and the /23 covers 8 and 9. Together they are the six networks and nothing else. (A) also covers 0 to 3, and these are shops of the partner. (C) also covers 10 and 11, and these are shops of the partner. (D) is the shortest list, but it covers 0 to 15, with all the shops. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Key concepts](#key-concepts)
 
-8. **A.** 10.20.2.0/23 sits inside 10.20.0.0/22 (10.20.0.0 to 10.20.3.255). B is wrong: any prefix that fits the need is fine. C is wrong: size depends on need; overlap is the error. D is wrong: it is a normal private network. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**8. D.** From /56 to /64 there are 8 bits, so 256 networks. 20 x 12 = 240 fit, but only if no number is left out. (A) has room for 32 floors. But three bits give each floor only 8 networks. (B) is easy to read, and the usual way. But one hex digit counts only 16 floors. (C) has room for everything. But devices can't build their own addresses in a /72. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [RFC 4291: IPv6 addressing architecture](https://www.rfc-editor.org/rfc/rfc4291.txt)
 
-9. **C.** Four addresses minus network and broadcast leaves two. A is wrong: that counts the network and broadcast. B is wrong: a /31 is the prefix that has no broadcast. D is wrong: a /29 has six usable hosts. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**9. D.** Addresses that start with fd belong to no provider, so they stay. Random digits make it very unlikely that another clinic has chosen the same. (A) stays too, but another clinic may well have the same idea. Then the networks can't be joined. (B) is right for machines that the internet has to reach. These addresses go back when the clinic changes its provider. (C) works on one link only. Here the traffic crosses two routers. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [RFC 4193: unique local IPv6 addresses](https://www.rfc-editor.org/rfc/rfc4193.txt)
 
-10. **D.** A source of truth is useful because other systems read from it; step 7 builds on that. A is wrong: NetBox records addresses; DHCP servers assign them. B is wrong: it has no such lock. C is wrong: it doesn't encrypt the plan. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [NetBox documentation](https://netboxlabs.com/docs/netbox/).
+**10. D.** The cameras hold the second half of the /25 for good, so the old network can't grow. A /26 has 62 usable addresses for the 40 new sensors. (A) has 62 usable addresses, so at most four are left. (B) puts all 98 into one network of 126. But the 58 old sensors would get new addresses. (C) is right when the next 64 addresses are free. Here the cameras would lie inside the new network. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Cisco: Configure IP Addresses and Unique Subnets](https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html)
 
 </details>
 

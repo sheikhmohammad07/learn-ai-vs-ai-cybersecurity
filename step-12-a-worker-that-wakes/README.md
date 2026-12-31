@@ -28,7 +28,7 @@ Sentinel stops being something you ask and becomes something that watches. Alert
 
 ## Why this step matters
 
-Attacks happen at night, at machine speed. A worker that only answers questions can't defend anything. Queues give at-least-once delivery, so Sentinel must handle duplicates; a Durable Object gives each company one consistent place for its state; a durable harness lets an investigation survive a restart. Flooding it with duplicates in the same step teaches the rule that matters most for a watcher: never act twice, and never wake forever.
+Attacks happen at night, at machine speed. A worker that only answers questions can't defend anything. Queues give at-least-once delivery, so Sentinel must handle duplicates; a Durable Object gives each company one consistent place for its state; a durable harness lets an investigation survive a restart. Flooding it with duplicates in the same step teaches the rule that matters most for a watcher: never act twice, and never wake forever. A watcher must also notice silence: when a message that always comes doesn't come, something may be wrong.
 
 ## What you will learn
 
@@ -177,122 +177,188 @@ Be my teacher for this step. Ask me what happens when the same alert arrives twi
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-12.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A queue delivers the same alert twice. What stops Sentinel filing two cases?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. An idempotency key recorded before the case is filed.
-- B. The queue never delivers a message twice, so nothing extra is needed.
-- C. The model notices the duplicate.
-- D. The analyst deletes the second case.
+#### Case 1: Fourteen boats on one queue
 
-*Choose one.*
+> Havlys Ferries in Bodo runs 14 boats along the coast of Norway. A box on each boat watches its network and sends alerts to a queue on land. Each message wakes an AI worker. The worker explains the alert, files it as a case, and can phone the person on call.
+>
+> In a deep fjord, a boat can be without a link for up to three hours. Its box keeps the alerts, and sends them all when the link returns. Each alert carries the boat's name, a message number, the time when it was seen, and a text.
+>
+> **Constraints**
+>
+> 1. The boxes number their messages, not their alerts. If no receipt comes, a box sends the same alert again under its next number. No box ever sees two alerts in one second.
+> 2. Each box also sends "all well" every ten minutes while it has a link. In harbour and on the open sea, the link never drops.
+> 3. The phone service takes a request and reports nothing afterwards. A call for a case marked high must not be lost.
 
-**2.** Why is the watch desk named from the verified company and never from tool input?
+**1.** The worker must file each alert only once. What should it store as the key of an alert? *Choose one.*
 
-- A. Because names typed as input are too long to use as an object name.
-- B. Because Durable Objects can't take strings.
-- C. Because the model forgets names.
-- D. So a caller can't open another company's desk by typing its name.
+- **A.** The boat's name and the text of the alert
+- **B.** The boat's name and the message number
+- **C.** The boat's name and the time when it was seen
+- **D.** The id that the queue gave to the message
 
-*Choose one.*
+**2.** A sweep starts every 15 minutes and looks for alerts that belong together. It picks them by the time when they were seen. How far back must it read, at least, so that every alert is in some sweep? *Choose one.*
 
-**3.** What does a durable harness give an investigation?
+- **A.** 15 minutes
+- **B.** 180 minutes
+- **C.** 195 minutes
+- **D.** 60 minutes
 
-- A. It makes the model more accurate by giving it a longer memory of each case.
-- B. It resumes after a crash instead of starting over or being lost.
-- C. It removes the need for tests.
-- D. It stores alerts forever.
+**3.** The worker's harness saves each step of a case. One night, its record shows:
 
-*Choose one.*
+```text
+02:10:03  step 1  look up the boat              saved
+02:10:41  step 2  explain, severity high        saved
+02:10:43  step 3  file the case                 saved
+02:10:44  step 4  phone the person on call      sent
+02:10:44  process stopped
+02:12:00  process running again
+```
 
-**4.** Forty failed logins arrive from one address over ten minutes, each as a separate low alert. What catches the pattern?
+What should the worker do now? *Choose one.*
 
-- A. Each alert on its own, read by the model.
-- B. The dead-letter queue.
-- C. The scheduled sweep grouping related alerts.
-- D. The audit log.
+- **A.** Ask the phone service what became of the call
+- **B.** Begin again at step 1, with a new case
+- **C.** Save step 4 as done, since it was sent
+- **D.** Request the call once more, and save the step
 
-*Choose one.*
+**4.** It is 04:00, and the queue is empty. The worker compares the last messages with the timetable:
 
-**5.** Why does each queue message carry the company, user and request id?
+```text
+boat      last message   where it is
+Tinden    03:20          in harbour since 02:50
+Skarven   01:10          in a deep fjord since 01:05
+Ternen    02:45          in a deep fjord since 02:40
+Alken     03:55          on the open sea
+```
 
-- A. So the queue can sort messages.
-- B. So the handler can re-check who it acts for, later.
-- C. So messages are encrypted.
-- D. So the model can greet the user.
+For which boat should the person on call be woken? *Choose one.*
 
-*Choose one.*
+- **A.** No boat
+- **B.** Skarven
+- **C.** Ternen
+- **D.** Tinden
 
-**6.** What goes to the dead-letter queue?
+#### Single questions
 
-- A. Every alert marked high severity.
-- B. Alerts from unknown companies only.
-- C. Messages that failed processing several times.
-- D. Messages older than a day.
+**5.** A fruit exporter in Piura has an AI worker that files alerts from a queue, each under its own key. In the morning, the dead-letter queue shows:
 
-*Choose one.*
+```text
+messages    212
+first       01:05
+last        01:40
+error       database: connection refused  (all 212)
+check       alert format valid            (all 212)
+database    up again since 01:42
+```
 
-**7.** Sentinel's model is swapped for a cheaper one. What must still hold?
+What should the team do with the 212 messages? *Choose one.*
 
-- A. Nothing; the cheaper model sets new rules.
-- B. Only the wording of the explanations, since the rules come from the model's prompt.
-- C. Every rule, limit and isolation test, because none of them live in the model.
-- D. Only the cost limit.
+- **A.** File the serious ones by hand and drop the rest
+- **B.** Read them one by one before any is sent back
+- **C.** Keep them there as a record of the failed night
+- **D.** Send them all back to the alert queue now
 
-*Choose one.*
+**6.** A copper mine in Moquegua chooses a model for its AI security worker. In a test, no model closed a real attack. What a model isn't sure of goes to a person, who needs 4 minutes at $12 an hour. For 1,000 alerts:
 
-**8.** Why is Sentinel limited to reading, explaining and filing in this step?
+```text
+            model cost   sent to a person
+Model A     $18          25
+Model B     $4           90
+Model C     $0           140   (runs on the mine's own computer)
+```
 
-- A. Because Pi Durable can't call tools that change other systems at all.
-- B. Because Queues can't carry actions.
-- C. Because it is night.
-- D. Acting on systems needs approvals and an audit path that come later.
+Which choice costs the mine least? *Choose one.*
 
-*Choose one.*
+- **A.** Model C, for all alerts
+- **B.** Model B, for all alerts
+- **C.** Model B by day, A by night
+- **D.** Model A, for all alerts
 
-**9.** 5,000 duplicate alerts arrive in a minute. Which is the main cost risk?
+**7.** A radio station in Cusco has an AI worker that calls a model for each alert. Last night the bill rose twentyfold in ten minutes. The log shows:
 
-- A. Waking the model for each one.
-- B. Storing 5,000 rows in Neon for the day
-- C. Deploying a new Worker.
-- D. Neon branching.
+```text
+alerts        3,000
+alert ids     3,000 different ones
+rule          "port probed"
+source        203.0.113.77  (all)
+targets       12 machines of the station
+```
 
-*Choose one.*
+What change keeps the next such night cheap, and still files it? *Choose one.*
 
-**10.** What is the stack checkpoint at the end of step 12 for?
+- **A.** Skip an alert before the model if its id has been seen before
+- **B.** Put alerts with one rule and source into one case before the model
+- **C.** Move alerts that wait over a minute to the dead-letter queue
+- **D.** Let more investigations run at once, so that the queue empties sooner
 
-- A. Grading TypeScript style.
-- B. Proving Sentinel's base works before building on it.
-- C. Choosing the capstone sector early so the stack can be tuned for it
-- D. Booking the CCNA exam.
+**8.** A group of clinics in Kandy has an AI worker with a sweep every 15 minutes. Its messages carry the group's id and the identity "sweep", which may read alerts and file cases. Nimali wrote the schedule. They left the firm today, and their account is closed. The next sweep message arrives. What should the consumer do? *Choose one.*
 
-*Choose one.*
+- **A.** Refuse it until another person has taken over the schedule
+- **B.** Check the group's id and what "sweep" may do, then run it
+- **C.** Run it without a check, as no person stands behind it
+- **D.** Run it with the rights of the person who follows Nimali
+
+**9.** A security firm in Alesund runs one AI worker for many fish farms, with a case list for each farm. By contract, a farm sees whatever its own sensors report within minutes. The ingest service has checked the signature on this alert:
+
+```text
+signed with key of   Laksvik Farm
+alert text           "sign-in refused, source host fjordgard-pc7"
+company field        "Fjordgard Farm"  (free text from the sender)
+host fjordgard-pc7   on Fjordgard Farm's own machine list
+```
+
+Where should the case go? *Choose one.*
+
+- **A.** Into neither, until someone asks
+- **B.** Into both lists, with a link
+- **C.** Into Laksvik's list only
+- **D.** Into Fjordgard's list only
+
+**10.** A hospital in Huancayo lets its AI worker close a kind of alert alone when three things hold: at least 400 were tested, at most 1 in 100 was closed wrongly, and a wrong close can be put right the same day. The test shows:
+
+```text
+kind of alert          tested   closed wrongly   put right same day
+old certificate        600      3                yes
+scan of guest Wi-Fi    120      0                yes
+new admin account      900      2                no
+mail marked as spam    500      9                yes
+```
+
+Which kind may the worker close alone? *Choose one.*
+
+- **A.** Mail marked as spam
+- **B.** Scan of guest Wi-Fi
+- **C.** Old certificate
+- **D.** New admin account
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** At-least-once delivery means duplicates happen; the consumer must handle them. B is wrong: it can and does. C is wrong: a model might miss it. D is wrong: people shouldn't clean up after code. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Cloudflare Queues](https://developers.cloudflare.com/queues/).
+**1. C.** An alert that is sent again keeps the time when it was seen, and one box never sees two alerts in the same second (constraint 1). (A) would drop a real second alert that has the same words as one last week. (B) is the usual key. Here the same alert comes back under a new number, so it would be filed twice (constraint 1). (D) catches a message that the queue delivers twice, but not an alert that the box sends twice. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-2. **D.** Identity comes from the token, not from input. A is wrong: length isn't the issue. B is wrong: they take string names. C is wrong: memory isn't the issue. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Cloudflare Durable Objects](https://developers.cloudflare.com/durable-objects/).
+**2. C.** An alert can be three hours old when it arrives. If it comes just after one sweep, it is 15 minutes older at the next: 180 + 15. (A) is right when every alert arrives at once. A boat in a deep fjord may keep its alerts for hours. (B) covers the longest time without a link, but not the wait until the next sweep. (D) is a common choice, but it misses all that a boat kept for longer than that. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-3. **B.** Saved progress means long work survives restarts. A is wrong: accuracy is the model's. C is wrong: tests are still needed. D is wrong: storage is separate. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Pi Durable README](https://github.com/earendil-works/pi/blob/main/packages/durable/README.md).
+**3. D.** Nobody can tell if the call went out, and it must not be lost (constraint 3). A second call only costs the person a minute. (A) is the best first move when the service can answer. This one reports nothing afterwards (constraint 3). (B) throws away three saved steps, pays for the model again and files a second case. (C) is right when a repeat does more harm than a gap. Here a lost call leaves a serious case unread until morning. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-4. **C.** Patterns live across alerts, so something must look across them. A is wrong: one alert looks harmless. B is wrong: that holds failed messages. D is wrong: that records actions, not patterns. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Cloudflare cron triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
+**4. D.** In harbour the link never drops, so "all well" should have come at 03:30, 03:40 and 03:50 (constraint 2). Silence there means that something is wrong. (A) is right when every silence has a normal cause. The fjord explains two of them, but not the one in harbour. (B) has been silent for longest, but a fjord can cut the link for three hours, and only 2 hours and 50 minutes have passed. (C) went silent just after it entered the fjord, which is what one expects. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Why this step matters](#why-this-step-matters)
 
-5. **B.** Background work must re-check authority before it acts. A is wrong: sorting isn't the purpose. C is wrong: the envelope isn't encryption. D is wrong: not the purpose. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Cloudflare Queues](https://developers.cloudflare.com/queues/).
+**5. D.** The messages are sound. The database was down, and it is up again, so the same work now succeeds. The key protects against filing one twice. (A) does by hand what the worker can do in minutes, and loses alerts that only look harmless. (B) is right when the message itself is the fault. All 212 have one cause, and it lies outside them. (C) leaves 212 alerts that nobody has looked at. The logs already show the fault. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Cloudflare Queues: Dead Letter Queues](https://developers.cloudflare.com/queues/configuration/dead-letter-queues/)
 
-6. **C.** It holds repeated failures for a person to inspect. A is wrong: severity doesn't route there. B is wrong: those are refused at ingest. D is wrong: age isn't the rule. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Cloudflare Queues](https://developers.cloudflare.com/queues/).
+**6. D.** One check costs 4/60 of $12, so $0.80. Model A costs 18 + 20 = $38, B costs 4 + 72 = $76, and C costs $112. (A) has no price, but 140 checks cost $112. (B) looks cheaper because its price is lower. The 90 checks cost $72 more. (C) always lands between $38 and $76, however the alerts are spread over the day. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-7. **C.** Rules live in code and the database, so changing the model can't break them. A is wrong: rules don't move with the model. B is wrong: wording may change; rules must not. D is wrong: every rule must hold. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 22: Agent SDKs](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/).
+**7. B.** These are 3,000 different alerts about one event. Grouped by rule and source, they need one explanation. (A) is right for the same alert delivered again. Here every id is new, so nothing would be skipped. (C) saves money by leaving alerts unread, and a serious one may be among them. (D) clears the queue faster, and makes the same 3,000 calls. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-8. **D.** Authority grows only as controls are built. A is wrong: it can call tools. B is wrong: they can carry anything. C is wrong: not the reason. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/).
+**8. B.** The sweep acts under its own identity, with its own small rights. Nimali's account plays no part in it, so its closing changes nothing. (A) is right for work that runs in a person's name. Here it would leave the clinics without a sweep for no reason. (C) trusts whatever arrives on the queue. The message may name a company that is no longer a customer. (D) gives the sweep more than it needs, and ties it to the next person who may leave. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [The rails](#the-rails)
 
-9. **A.** Model calls are the running cost; dedupe before the model. B is wrong: storage is cheap. C is wrong: no deploy happens. D is wrong: unrelated. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 22: Agent SDKs](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/).
+**9. C.** Only the key proves who sent the alert. It tells what Laksvik's system has seen, so it is Laksvik's record. (A) keeps Laksvik waiting for its own alert, against the contract. The signature has already settled whose it is. (B) shows Fjordgard what happened in Laksvik's network. The firm may speak to both farms, but the lists stay apart. (D) trusts a field and a name that any sender can write. In that way, a farm could put cases into another farm's list. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-10. **B.** Later steps rely on filing, refusing unsigned callers and isolation. A is wrong: style isn't the gate. C is wrong: that's step 33. D is wrong: that's after PCCD-F. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 22: Agent SDKs](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/).
+**10. C.** Its 3 wrong closes in 600 are 0.5 percent, the sample is large enough, and a mistake can be put right the same day. (A) has 9 in 500, which is 1.8 percent. (B) has no wrong close yet, but 120 tests are too few under the hospital's rule. (D) has the lowest measured rate of the large samples, but a wrong close there can't be put right in time. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/)
 
 </details>
 

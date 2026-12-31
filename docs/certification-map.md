@@ -45,7 +45,7 @@ PCCD-F's **Paper N** mirrors Cisco's CCNA 200-301 v2.0 and **Paper S** mirrors C
 
 ## Where coverage is thin
 
-- **SecAI+ Domain 2, Securing AI systems (40 percent of the exam),** is taught mainly in steps 23 to 27 and 31. Learners who find it hard should spend extra revision there in step 35; Paper S's mock in step 36 is required before you book SecAI+.
+- **SecAI+ Domain 2, Securing AI systems (40 percent of the exam),** is taught mainly in steps 23 to 27 and 31. Learners who find it hard should spend extra revision there in step 35; both Paper S mocks in step 36, and then a pass on Paper S, come before you book SecAI+.
 - **CCNA from zero** often takes 150 hours or more on its own. Milestone 1 covers every domain, at exam speed; if you started with no networking, plan extra revision in step 35 before you book.
 - **Step 28 (OTP done right)** maps to neither exam. It is here because it protects real customers.
 

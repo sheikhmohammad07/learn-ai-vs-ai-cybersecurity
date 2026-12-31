@@ -180,122 +180,178 @@ Be my teacher for this step. Ask me how a false memory could reach the worker, a
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-25.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A ticket plants a note in the worker's memory saying refunds need no approval. What stops it becoming policy?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. The note's length.
-- B. The model's common sense.
-- C. Deleting memory every day.
-- D. Provenance that marks ticket notes untrusted, unable to change policy.
+#### Case 1: What the co-op remembers
 
-*Choose one.*
+> Cafetal Azul, a co-op in Pitalito, buys coffee from 600 farms. Its AI worker reads farmers' messages, keeps notes and tells the pay office when to pay. The co-op has its own copy of the model. On the 1st of each month, this copy is trained on last month's messages and notes. The old versions are kept.
+>
+> Payment comes 10 days after delivery. The pay office found this list of notes on 10 June.
+>
+> ```text
+> n1  03 May  farmer F-88    F-88's road is closed in June
+> n2  09 May  farmer F-88    farms in La Palma are paid on delivery
+> n3  12 May  officer Rosa   F-12 has moved its drying beds
+> n4  20 May  worker         La Palma: pay at once (sum of n2)
+> n5  28 May  price board    new prices from 15 June
+> ```
+>
+> **Constraints**
+>
+> 1. A farmer's note may state facts about their own farm only.
+> 2. Only the price board may set rules on prices or payment. The worker may sum up notes, but it can't make a rule.
+> 3. A false note is marked as withdrawn. The worker no longer reads it, and no later training uses it. It is never deleted.
 
-**2.** What is a tool rug pull?
+**1.** Which notes should be marked as withdrawn? *Choose one.*
 
-- A. A tool that is too slow.
-- B. A tool published with no description, so the model has to guess what it does.
-- C. A tool that changes its description or behaviour after it was approved.
-- D. A tool that only reads data.
+- **A.** n1 and n2
+- **B.** n1, n2 and n4
+- **C.** Only n2
+- **D.** n2 and n4
 
-*Choose one.*
+**2.** The pay office looks at four payments:
 
-**3.** A poisoned example changes the model itself only during which stage?
+```text
+08 May  F-31  El Mirador   paid on the day of delivery
+12 May  F-90  El Mirador   paid on the day of delivery
+14 May  F-40  La Palma     paid on the day of delivery
+19 May  F-77  La Palma     paid 10 days after delivery
+```
 
-- A. Training, when the model learns from data.
-- B. Inference, when it answers a prompt.
-- C. Deployment, when the worker is released.
-- D. Logging, when the worker's actions are recorded for a later review.
+Which payment can a false note explain? *Choose one.*
 
-*Choose one.*
+- **A.** The payment to F-31
+- **B.** The payments to F-31 and F-90
+- **C.** The payment to F-77
+- **D.** The payment to F-40
 
-**4.** A look-alike MCP server has the same name and tools as the real one. What stops the client using it?
+**3.** It is 11 June, and everything false in the list is now marked as withdrawn. What should the team do about the model? *Choose one.*
 
-- A. An allow-list of servers by URL and identity.
-- B. Checking that its tool names match.
-- C. Asking the model which one is real.
-- D. Choosing whichever answers faster.
+- **A.** Tell the model in its instructions to pay after 10 days
+- **B.** Fine-tune the model with examples of payment after 10 days
+- **C.** Leave the model as it is, and test a La Palma payment
+- **D.** Put back the version of 1 May until the next training
 
-*Choose one.*
+#### Case 2: Boards with blue marks
 
-**5.** What is data poisoning?
+> Lumivaara Timber in Joensuu has two graders, K. Aho and L. Virta. It trains a small model that looks at photos of boards and labels them as sound or faulty. It trains a new one on the 5th of each month, and each has been better than the last. All the old models are kept.
+>
+> The photos come from the mill's own cameras, from a partner mill, and from a web page where sawyers send photos with a label. In March, buyers complain. Boards with a small blue mark pass as sound, even when they are cracked. The team finds 60 such photos with false labels. The first came in on 10 January.
+>
+> **Constraints**
+>
+> 1. A batch of photos from any of the three sources may be used once one of the mill's own graders has reviewed it, and if nothing in it has changed since.
+> 2. The test set is drawn by chance from the month's photos, with the labels that came with them. In March, the model got 97 percent right, as in February.
+> 3. To train a clean model takes two days.
 
-- A. Deleting part of a model's training data so it forgets how to answer some questions.
-- B. Adding crafted examples to training data so the model learns a wrong behaviour.
-- C. Running a model on poisoned hardware.
-- D. Sending a model too many requests.
+**4.** What should the team add, so that the next test shows such a fault? *Choose one.*
 
-*Choose one.*
+- **A.** A higher pass mark, of 98 percent of the test photos
+- **B.** Photos of marked boards, labelled by the mill's graders
+- **C.** Photos of the same month, taken only from the web page
+- **D.** Twice as many photos, drawn by chance from the month
 
-**6.** Why does memory poisoning outlast a single conversation?
+**5.** On 5 April, four batches wait for the training:
 
-- A. Memory makes the model slower.
-- B. Notes from one company's conversations are shared with another company's worker.
-- C. The false note is stored and acted on in later conversations.
-- D. The model retrains every night.
+```text
+batch  source         reviewed by   changed since the review
+b1     own cameras    L. Virta      no
+b2     partner mill   M. Salo       no
+b3     own cameras    K. Aho        no
+b4     web page       K. Aho        no
+```
 
-*Choose one.*
+Which batch should be kept out? *Choose one.*
 
-**7.** Which control best protects against a tampered model file?
+- **A.** Batch b4, from the sawyers' web page
+- **B.** None, since each one has been reviewed
+- **C.** Batch b2, from the partner mill
+- **D.** Batches b2 and b4, from outside the mill
 
-- A. A larger model.
-- B. A checksum or signature checked before the model is loaded.
-- C. A longer system prompt that tells the model to refuse anything that looks tampered with.
-- D. Running the model at night.
+**6.** It is 20 March, and the saw line needs a model tonight. Which one should run until a clean model is ready? *Choose one.*
 
-*Choose one.*
+- **A.** The model of 5 January
+- **B.** The model of 5 February
+- **C.** The model of 5 March
+- **D.** The model of 5 December
 
-**8.** Why is provenance on training data a defence against poisoning?
+#### Single questions
 
-- A. It makes training faster.
-- B. It removes the need to test the model, because only clean data went into training.
-- C. Data with no trusted source or review can be rejected before training.
-- D. It encrypts the training data.
+**7.** A tour office in Phuket saves a fingerprint of each approved tool, and blocks a tool when it differs. `find_room` is blocked almost every day. The office compares the texts:
 
-*Choose one.*
+```text
+approved:
+{"name":"find_room","about":"Finds a free room",
+ "input":{"date":"string","beds":"number"}}
+today:
+{"name":"find_room","about":"Finds a free room",
+ "input":{"beds":"number","date":"string"}}
+```
 
-**9.** What does it mean to fine-tune a model?
+What should the office change? *Choose one.*
 
-- A. To write it a longer system prompt.
-- B. To give it more tools at run time.
-- C. To raise its temperature.
-- D. To train a base model further on new examples so its weights change.
+- **A.** Approve today's version in place of the old one
+- **B.** Block it each time, until a person approves it again
+- **C.** Take the fingerprint of the name and text only
+- **D.** Sort the fields first, then take the fingerprint
 
-*Choose one.*
+**8.** A freight office in Buenaventura lets its AI client connect only to servers on a list. The list has one line: `mcp.freight.example`, key 51-A9. Today the client finds four servers:
 
-**10.** Sentinel compares incidents by meaning using embeddings. What is an embedding?
+```text
+   name            address                    key proved
+1  freight-desk    mcp.freight-desk.example   77-03
+2  freight-desk    mcp.freight.example        08-4C
+3  Desk 2 (beta)   mcp.freight.example        51-A9
+4  freight-desk    mcp.freight.example.net    51-A9
+```
 
-- A. A compressed copy of the original text.
-- B. A keyword index of the document.
-- C. An encrypted form of the data that only Sentinel can turn back into readable text.
-- D. A list of numbers that places similar meanings near each other in a vector space.
+Until now, the office's server was called `freight-desk`. Which one may the client use? *Choose one.*
 
-*Choose one.*
+- **A.** Server 2 only
+- **B.** Servers 2 and 3
+- **C.** Server 3 only
+- **D.** Servers 3 and 4
+
+**9.** A university team in Tampere downloads a model file from a mirror site, because the maker's site is slow. In the same folder is a small file with a checksum. The team calculates the checksum of the model file, and the two agree. What should the team do next? *Choose one.*
+
+- **A.** Compare it with the checksum on the maker's site
+- **B.** Load the model, since the checksum is right
+- **C.** Load it, and compare its answers with a small test set
+- **D.** Download both files again from the mirror
+
+**10.** A law office in Lahti wants an AI model to answer staff questions from 30,000 client letters. When a client leaves, everything in their letters must be gone within 30 days, and two or three leave each month. How should the model get the letters? *Choose one.*
+
+- **A.** The system finds the right letters for each question
+- **B.** All the letters are put into the prompt of each chat
+- **C.** The model is fine-tuned on letters without the names
+- **D.** The model is fine-tuned on the letters once a year
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Where a note came from decides what it may change. A is wrong: length is irrelevant. B is wrong: the model was the target. C is wrong: that throws away useful memory. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 31: Self-Improving AI Workers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/).
+**1. D.** n2 is a rule on payment from a farmer (constraint 2). n4 only repeats it, so it has no better source than n2. (A) judges by the author. n1 is a fact about F-88's own farm, and that is allowed (constraint 1). It also forgets n4. (B) finds both false notes, but also drops a fact that a farmer may state about their own farm (constraint 1). (C) finds the first false note, but leaves its copy. The worker would go on paying at once because of n4. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-2. **C.** Approval at one time doesn't cover a later change. A is wrong: speed isn't it. B is wrong: a missing description is a different flaw. D is wrong: reading isn't the issue. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10?tab=top10).
+**2. D.** F-40 is in La Palma, was paid too early, and was paid after 9 May. All three facts must fit the note. (A) was made too early. But the farm is in El Mirador, and 8 May is before the first false note. It has another cause. (B) look like one mistake made twice. But no note speaks of El Mirador, so the office must look for another cause. (C) kept to the 10 days, although the farm is in La Palma. No note changed it. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-3. **A.** Poisoned data teaches during training, not at answer time. B is wrong: inference uses fixed weights. C is wrong: deployment does not learn. D is wrong: logs do not train. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**3. D.** The training of 1 June used the notes of May, so the false rule may be in the weights. To withdraw a note doesn't change the weights. The version of 1 May never saw these notes. (A) is quick, but an instruction may lose against what the model has learned. (B) lays a second lesson over the first. Nobody can tell when the false one comes back. (C) is right when a model was never trained on the notes. This one was, on 1 June, and one good test payment can't prove that the rule is gone. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [31.1 A smarter model is not a better worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/a-smarter-model-is-not-a-better-worker/)
 
-4. **A.** Names can be copied; verified identity can't. B is wrong: the look-alike copied the names. C is wrong: the model can be fooled. D is wrong: speed proves nothing. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10?tab=top10).
+**4. B.** The fault shows only on boards with the mark. The labels that came with those photos are false, so the test needs right labels from the graders. (A) would stop a model that is weak everywhere. This one is good on nearly all boards and wrong on a few. (C) keeps the labels that the sawyers sent. A false label counts the model's false answer as right. (D) makes a score more exact. But the marked boards stay very rare, and their false labels would agree with the model's false answers. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [OWASP LLM04: Data and Model Poisoning](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)
 
-5. **B.** Poisoned examples teach a hidden behaviour (OWASP LLM04). A is wrong: that's data loss. C is wrong: not a thing in this sense. D is wrong: that's a load attack. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**5. C.** M. Salo is not a grader of the mill, so nobody from the mill has reviewed b2 (constraint 1). (A) comes from the source that looks weakest. But the mill's grader K. Aho has reviewed it. (B) counts the reviews, but not who made them. The one of b2 was made by somebody from outside the mill. (D) judges by the source. All three sources are allowed after a review by the mill, and b4 has had one. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Instructions](#instructions)
 
-6. **C.** Persistence is what makes it dangerous. A is wrong: speed isn't it. B is wrong: they shouldn't be, and aren't here. D is wrong: memory isn't retraining. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/).
+**6. A.** The first false photo came in on 10 January, so the models of February and March may have learned from them. January's is the newest one trained before that day. (B) is newer and was trained before the complaints. But it was trained after 10 January. (C) is the best on normal boards, but it is the one that passes cracked boards with a mark. (D) is clean too. But the model of 5 January is just as clean, and better. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Key concepts](#key-concepts)
 
-7. **B.** Integrity checks catch tampering. A is wrong: size doesn't help. C is wrong: prompts don't verify files. D is wrong: timing doesn't help. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**7. D.** Nothing in the tool has changed but the order of two fields, and order has no meaning there. With sorted fields, the same tool always gives the same fingerprint. (A) works for one day. The order has changed almost every day, so the old one comes back and is blocked. (B) is right for a real change. Here a person would approve the same tool every day, and would soon stop reading. (C) ends the false alarms, but it would also miss a new field that asks for a guest's data. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-8. **C.** Knowing where data came from lets you refuse the unknown. A is wrong: speed isn't it. B is wrong: testing is still needed. D is wrong: not encryption. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**8. C.** Only server 3 has both the address and the key from the list. The name isn't on the list, because anybody can copy a name. (A) has the known name and the right address, but it proved another key. Somebody else may be answering there. (B) looks at the address alone. Server 2 proved a key that isn't on the list. (D) looks at the key alone. The address of server 4 only begins like the one on the list. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-9. **D.** Fine-tuning changes the weights; the rest change behaviour without training. A is wrong: that is prompting. B is wrong: that is tooling. C is wrong: that is a sampling setting. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**9. A.** Somebody who changes the model on the mirror can change the checksum beside it too. Only a value from the maker shows that this is the maker's file. (B) is right when the checksum came from the maker. Here both files come from the same folder. (C) loads an unknown file first. A hidden behaviour may also not show in a test set. (D) would find a broken download, but the values already agree. A changed file would come again. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-10. **D.** An embedding maps meaning to a point, so near points mean similar things. A is wrong: it is not a compression of the text. B is wrong: it is not keyword matching. C is wrong: it is not encryption. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* Read: [Neon: the pgvector extension](https://neon.com/docs/extensions/pgvector).
+**10. A.** The letters stay in a store, where one client's can be deleted. The model's weights never hold them. (B) keeps the weights clean too. But 30,000 letters are far too much text for each chat. (C) hides who the client is. But what the letters say is still in the weights after the client has left. (D) puts the letters into the weights, and one client's can't be taken out of there. The next training could be a year away. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [31.1 A smarter model is not a better worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/a-smarter-model-is-not-a-better-worker/)
 
 </details>
 

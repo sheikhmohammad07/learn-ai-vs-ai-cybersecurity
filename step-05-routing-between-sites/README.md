@@ -162,122 +162,185 @@ Be my teacher for this step. Give me one destination at a time and ask me which 
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-05.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A router has routes to 10.5.0.0/16 by OSPF and 10.5.8.0/24 by static. A packet goes to 10.5.8.20. Which route is used?
+> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. The OSPF /16, because OSPF is dynamic.
-- B. The static /24, because its distance is lower.
-- C. Both, sharing the load equally.
-- D. The static /24, because it is the longer prefix.
+#### Case 1: Cranes, cameras and a radio
 
-*Choose one.*
+> A port company in San Antonio has its office at the gate and a warehouse on the far pier. All warehouse networks are inside 10.50.16.0/20. The rest of 10.50.0.0/16 is at the head office in Santiago.
+>
+> The office router has four links: a fibre to Santiago, a radio and a satellite link to the warehouse, and an internet line. OSPF runs over the fibre and the radio. The satellite link has only static routes. Satellite traffic is paid by the megabyte.
+>
+> ```text
+> Office router, show ip route (shortened)
+> C   10.41.0.0/24              the office's own LAN
+> O   10.50.0.0/16    [110/30]  via 10.40.0.2    fibre
+> O   10.50.16.0/20   [110/45]  via 10.40.0.6    radio
+> S   10.50.20.0/24   [1/0]     via 10.40.0.10   satellite
+> S*  0.0.0.0/0       [1/0]     via 10.40.0.14   internet
+> ```
+>
+> **Constraints**
+>
+> 1. The cranes, in 10.50.20.0/24, are always reached over the satellite link.
+> 2. All other warehouse traffic uses the radio. It may use the satellite link only while the radio is down.
+> 3. Santiago has no link of its own to the warehouse.
 
-**2.** Which route source does a Cisco router trust most, after directly connected networks?
+**1.** Many packets from the office to the camera server, 10.50.24.9, get lost on the way. Which link should the engineer test first? *Choose one.*
 
-- A. OSPF, with an administrative distance of 110 on every link.
-- B. eBGP, with an administrative distance of 20.
-- C. Static routes, with an administrative distance of 1.
-- D. RIP, with an administrative distance of 120.
+- **A.** The radio link
+- **B.** The fibre link
+- **C.** The internet line
+- **D.** The satellite link
 
-*Choose one.*
+**2.** The team adds one static route on the office router, so that it is ready for a failure of the radio. Which one? *Choose one.*
 
-**3.** Two OSPF routers on the same link won't form a neighbourship. Which mismatch would cause this?
+- **A.** 10.50.16.0/20 via 10.40.0.10, distance 100
+- **B.** 0.0.0.0/0 via 10.40.0.10, distance 200
+- **C.** 10.50.16.0/20 via 10.40.0.10, distance 200
+- **D.** 10.50.0.0/16 via 10.40.0.10, distance 200
 
-- A. Different hello and dead timers.
-- B. Different router IDs.
-- C. Different hostnames.
-- D. Different interface descriptions.
+**3.** For a test, the first rule changes for the new cranes, 10.50.20.8 to 10.50.20.15. The office should reach them over the radio. Nothing changes for the other cranes. The way back is set already. Which route should be added on the office router? *Choose one.*
 
-*Choose one.*
+- **A.** 10.50.20.0/28 via 10.40.0.10
+- **B.** 10.50.20.8/29 via 10.40.0.6
+- **C.** 10.50.20.0/28 via 10.40.0.6
+- **D.** 10.50.20.8/29 via 10.40.0.10
 
-**4.** On a shared Ethernet segment, how is the OSPF designated router chosen?
+#### Case 2: Two routers, one sewing floor
 
-- A. Lowest router ID, then lowest priority.
-- B. The router that booted first, always, whatever its priority.
-- C. Highest interface priority, then highest router ID.
-- D. The router with the most neighbours.
+> A shirt factory in Nam Dinh has two routers on its sewing floor. They share one gateway address with HSRP, and each has its own line to the head office. R1's line is fast. R2's line is slow. A router whose own line is down can't reach the head office.
+>
+> The machines and PCs get their settings from DHCP, with the shared address as their gateway. A few old devices were set up by hand.
+>
+> ```text
+> HSRP group 10        R1                      R2
+> own address          10.6.10.1/24            10.6.10.2/24
+> shared address       10.6.10.3               10.6.10.3
+> priority             110                     100
+> preempt              yes, at once            no
+> if its line fails    priority minus 20       no change
+> ```
+>
+> **Constraints**
+>
+> 1. The floor uses R1's line whenever R1 and that line work. Nobody has to do anything for this.
+> 2. After a restart, R1 needs three minutes to learn its routes.
+> 3. The machines stop when the head office is out of reach for more than one minute.
 
-*Choose one.*
+**4.** One night, a digger cuts R1's line. Both routers are running, but the floor can't reach the head office. Which change prevents this next time? *Choose one.*
 
-**5.** Why give a backup static route an administrative distance of 200 when OSPF is running?
+- **A.** Let R1 lose more points of priority when its line fails
+- **B.** Let both routers send their hellos more often
+- **C.** Let R2 take over when its priority is the higher one
+- **D.** Give R1 a normal priority that is lower than R2's
 
-- A. So it is used only if the OSPF route disappears.
-- B. So it carries traffic in parallel with OSPF at all times.
-- C. So OSPF advertises it to other routers.
-- D. So it never enters the routing table.
+**5.** Later, R1 is without power for an hour, and R2 does the work. At 08:00, R1 starts again. The machines stop at 08:01. At 08:03, all is well. What should change? *Choose one.*
 
-*Choose one.*
+- **A.** R2 gets a higher priority than R1
+- **B.** R2 waits longer before it counts R1 as dead
+- **C.** R1 no longer takes the role back from a working R2
+- **D.** R1 waits four minutes, then takes the role
 
-**6.** What does `passive-interface` do on an OSPF router's host-facing port?
+**6.** During that hour without R1, the PCs worked, but the time clock at the door lost the head office. When R1 came back, the clock worked again. Its settings, made by hand, are:
 
-- A. Removes the subnet from OSPF, so other routers no longer learn it.
-- B. Shuts the interface down.
-- C. Makes the interface the DR.
-- D. Stops sending hellos there while still advertising the subnet.
+```text
+address   10.6.10.40
+mask      255.255.255.0
+gateway   10.6.10.1
+```
 
-*Choose one.*
+What should be changed on the clock? *Choose one.*
 
-**7.** Two routers share virtual gateway 10.1.10.1 with VRRP. The master fails. What do the hosts notice?
+- **A.** The gateway, to 10.6.10.3
+- **B.** Nothing, as R1 is back
+- **C.** The mask, to 255.255.255.128
+- **D.** The gateway, to 10.6.10.2
 
-- A. They must be given a new gateway by DHCP.
-- B. Almost nothing: the backup takes over the same gateway address.
-- C. They lose connectivity until the master router comes back up again.
-- D. They switch to the backup's real address.
+#### Single questions
 
-*Choose one.*
+**7.** A bus company in Samsun has five OSPF routers on one Ethernet network. R4 has all the routes that it should have. A new colleague wants to repair the last neighbour in this list:
 
-**8.** Which command shows the routes a FRRouting or Cisco router is actually using?
+```text
+R4# show ip ospf neighbor
+Neighbor ID   Pri   State           Dead Time
+10.0.0.9      1     FULL/DR         00:00:34
+10.0.0.1      1     FULL/BDR        00:00:38
+10.0.0.7      1     2WAY/DROTHER    00:00:31
+10.0.0.20     1     2WAY/DROTHER    00:00:36
+```
 
-- A. `show ip ospf database`
-- B. `show ip route`
-- C. `show running-config`
-- D. `show interfaces`
+What should be done about 10.0.0.20? *Choose one.*
 
-*Choose one.*
+- **A.** Set the same hello timer on both routers
+- **B.** Set the same MTU on both routers
+- **C.** Raise the OSPF priority of 10.0.0.20
+- **D.** Leave the neighbour as it is
 
-**9.** A route shows `[110/20]`. What are the two numbers?
+**8.** A fruit cooperative in Chillan runs OSPF between four routers. Traffic from R1 to R4 can go two ways. All of it should use the fibre. The mobile line is paid by use, and should take over by itself if the fibre fails.
 
-- A. Metric 110 and hop count 20.
-- B. Router ID 110 and area 20.
-- C. Administrative distance 110 and metric 20.
-- D. Distance 110, and the route is 20 seconds old
+```text
+way 1    R1 to R2   cost 10   mobile line
+         R2 to R4   cost 40   cable
+way 2    R1 to R3   cost 20   fibre
+         R3 to R4   cost 30   fibre
+```
 
-*Choose one.*
+Which change does this? *Choose one.*
 
-**10.** What is a default route's prefix in IPv4?
+- **A.** R1 to R3: cost 25
+- **B.** R1 to R2: passive port
+- **C.** R1 to R2: cost 5
+- **D.** R1 to R2: cost 15
 
-- A. 255.255.255.255/32
-- B. 127.0.0.0/8
-- C. 0.0.0.0/32
-- D. 0.0.0.0/0
+**9.** A radio station in Da Lat has 2001:db8:30::/48. OSPF leads the whole block to the new building. One static route leads part of it to the old studio. The studio has only the /64 networks 2001:db8:30:8:: to 2001:db8:30:b::. The networks 2001:db8:30:c:: to 2001:db8:30:f:: have moved to the new building, and now nobody can reach them there. The static route is 2001:db8:30:8::/61. Which prefix should it have? *Choose one.*
 
-*Choose one.*
+- **A.** 2001:db8:30::/60
+- **B.** 2001:db8:30:8::/64
+- **C.** 2001:db8:30:8::/62
+- **D.** 2001:db8:30:8::/63
+
+**10.** A cement firm in Kars has a quarry with its own router. The head office sends 10.8.0.0/21 to it. The quarry's default route points to the head office, which is also its way to the internet. The quarry uses 10.8.1.0/24 to 10.8.6.0/24. A scan from the head office for 10.8.7.5 fills the link, and traceroute shows:
+
+```text
+1   10.99.0.2   quarry
+2   10.99.0.1   head office
+3   10.99.0.2   quarry
+4   10.99.0.1   head office
+```
+
+What should the firm change? *Choose one.*
+
+- **A.** At the quarry: add 10.8.0.0/21 to Null0
+- **B.** At the head office: send only 10.8.0.0/22 to the quarry
+- **C.** At the head office: add 10.8.7.0/24 via the quarry
+- **D.** At the quarry: remove the default route
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Longest prefix match comes first; administrative distance only breaks ties between the same prefix. A is wrong: dynamic doesn't beat specific. B is wrong: the right route, but for the wrong reason: distance only compares equal prefixes. C is wrong: different prefixes never share load. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [FRRouting user guide](https://docs.frrouting.org/en/latest/).
+**1. A.** 10.50.16.0/20 covers 10.50.16.0 to 10.50.31.255, so 10.50.24.9 is in it. It is the longest prefix that matches. (B) compares the metrics, 30 and 45. That counts only between routes to the same prefix, and /20 is longer than /16. (C) is the way for addresses that match no other line. This one matches two. (D) is where 10.50.20.0/24 points. That prefix holds only addresses that begin with 10.50.20. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Cisco: Configure Route Selection for Routers](https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html)
 
-2. **C.** Connected is 0 and static is 1. A is wrong: 110 is less trusted than static. B is wrong: 20 is less trusted than 1. D is wrong: 120 is less trusted still. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**2. C.** With distance 200, it waits behind the OSPF route to the same prefix (110). When the radio fails, that route goes and the static one takes its place. (A) beats OSPF's 110 at once, so the satellite link would carry everything on normal days too (constraint 2). (B) is never reached for these addresses, because the /16 over the fibre still matches them. (D) stays behind the /16 that comes over the fibre, which is still up. Packets would go to Santiago and end there (constraint 3). *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Key concepts](#key-concepts)
 
-3. **A.** Neighbours must agree on area, subnet, timers, authentication and (to reach Full) MTU. B is wrong: router IDs must be different. C is wrong: hostnames don't matter to OSPF. D is wrong: descriptions are just labels. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [FRRouting: OSPFv2](https://docs.frrouting.org/en/latest/ospfd.html).
+**3. B.** A /29 holds eight addresses, here .8 to .15, and it is longer than the cranes' /24. The radio's next hop is 10.40.0.6. (A) takes too many addresses, and sends them where the /24 sends them already. (C) holds 10.50.20.0 to 10.50.20.15. It would also move the cranes below .8 to the radio. (D) has the right addresses, but 10.40.0.10 is the satellite link. The new cranes use that already, through the /24. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Cisco: Configure Route Selection for Routers](https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html)
 
-4. **C.** Priority wins first (0 means never DR); router ID breaks ties. It isn't pre-emptive once elected. A is wrong: it is the highest, not the lowest. B is wrong: boot order matters only because the election doesn't pre-empt, not as a rule. D is wrong: neighbour count isn't used. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [FRRouting: OSPFv2](https://docs.frrouting.org/en/latest/ospfd.html).
+**4. C.** R1 fell from 110 to 90, below R2's 100. But R2's preempt is set to no, so it does not take the role from a router that is still running. (A) is right when R1 stays above R2. It fell to 90 already, which is low enough. (B) helps R2 to notice a dead router sooner. R1 was alive and kept sending hellos. (D) puts R2 in front from the start, and the floor would use the slow line on normal days (constraint 1). *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Cisco: Configuring HSRP](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-hsrp-0.html)
 
-5. **A.** A floating static route waits behind the more trusted OSPF route. B is wrong: a higher distance means it loses while OSPF is up. C is wrong: a static route isn't advertised by OSPF unless redistributed. D is wrong: it enters the table when OSPF's route goes. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**5. D.** R1 took the role at once, but it knew no routes for three minutes (constraint 2). After a wait of four minutes, it can do the job from its first second. (A) ends the same trouble, but then the slow line is used every day. (B) is about the moment when R1 fails. This stop came when R1 returned. (C) would also keep the machines running this morning. But the floor would stay on the slow line until somebody acts (constraint 1). *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Cisco: Configuring HSRP](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-hsrp-0.html)
 
-6. **D.** Hosts don't need hellos, and a rogue router there can't form an adjacency. A is wrong: the subnet is still advertised. B is wrong: the interface stays up. C is wrong: no hellos means no DR role. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [FRRouting: OSPFv2](https://docs.frrouting.org/en/latest/ospfd.html).
+**6. A.** 10.6.10.1 is R1's own address, and it disappears with R1. The shared address, 10.6.10.3, moves to the router that is active. (B) leaves the clock tied to one router. It would be lost again at the next failure. (C) is right when the mask is wrong for the network. The routers use a /24, and the clock has the same. (D) is R2's own address. The clock would use the slow line, and would fail when R2 is off. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Cisco: Configuring HSRP](https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ntw-servs/b-network-services/m_fhp-hsrp-0.html)
 
-7. **B.** The virtual IP and MAC move to the backup, so hosts keep their settings. A is wrong: no change is needed on hosts. C is wrong: that is the problem FHRPs solve. D is wrong: hosts keep using the virtual address. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [FRRouting: VRRP](https://docs.frrouting.org/en/latest/vrrp.html).
+**7. D.** R4 and 10.0.0.20 are neither DR nor BDR. Two such routers stop at 2WAY and learn the routes through the DR, so this is normal. (A) is right when a neighbour is missing from the list. With different timers, 10.0.0.20 would not appear at all. (B) is right for neighbours that hang in EXSTART or EXCHANGE. 2WAY comes before that point. (C) could make it the DR one day, after a new election. No route would be better for it. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Cisco: Troubleshoot OSPF Neighbor Problems](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/13699-29.html)
 
-8. **B.** The routing table is what forwarding decisions come from. A is wrong: that lists link states, not chosen routes. C is wrong: that shows configuration, not results. D is wrong: that shows interface state and counters. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [FRRouting user guide](https://docs.frrouting.org/en/latest/).
+**8. D.** Both ways cost 50 today, so OSPF uses both. With 15 + 40 = 55, only the fibre is used, and the mobile line stays ready. (A) makes the fibre way dearer, 55 against 50, and all traffic moves to the mobile line. (B) keeps traffic off the mobile line, but also when the fibre fails. (C) makes way 1 the cheaper one, 45 against 50. A lower cost attracts traffic. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [FRRouting: OSPFv2](https://docs.frrouting.org/en/latest/ospfd.html)
 
-9. **C.** Brackets show [distance/metric]; 110 marks OSPF. A is wrong: the first is distance. B is wrong: these aren't IDs. D is wrong: age is shown separately. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**9. C.** A /62 holds four /64 networks: 8, 9, a and b. The networks c to f then follow the /48 to the new building. (A) goes the wrong way. A /60 holds sixteen networks, 0 to f, and so still takes c to f to the studio. (B) holds only network 8. The studio would lose three of its four networks. (D) holds only 8 and 9. The studio would lose a and b. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Cisco: Configure Route Selection for Routers](https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html)
 
-10. **D.** It matches every destination, so it is used last. A is wrong: that is a single broadcast address. B is wrong: that is loopback. C is wrong: a /32 matches only one address. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**10. A.** The quarry has no network for 10.8.7.5, so its default route sends the packet back. A route to Null0 drops such packets, and the longer /24 routes still win for the networks in use. (B) covers only 10.8.0.0 to 10.8.3.255, so the quarry would lose 10.8.4.0/24 to 10.8.6.0/24. (C) sends the packet where it goes already. The quarry would still return it. (D) ends the loop too, but the quarry would lose the internet. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [RFC 4632: Classless Inter-domain Routing (CIDR)](https://www.rfc-editor.org/rfc/rfc4632.html)
 
 </details>
 

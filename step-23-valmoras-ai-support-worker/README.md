@@ -167,122 +167,191 @@ Be my teacher for this step. Ask me what the support worker may propose and what
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-23.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why does the support worker propose refunds instead of making them?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Proposals are faster to run.
-- B. The model can't call write tools.
-- C. Refunds are illegal for AI.
-- D. A person stays accountable, and a tricked worker can't move money alone.
+#### Case 1: The night desk of the ferries
 
-*Choose one.*
+> Masirah Ferries in Oman has an AI worker that answers passengers from 20:00 to 08:00. Passengers sign in with their phone. The worker reads their message, their bookings and the notes on each booking. Anyone who makes a booking can write a note, and many are made by travel agents. The first ship leaves at 06:00.
+>
+> ```text
+> read_booking     bookings of the signed-in passenger
+> propose_refund   adds a refund to the approval queue
+> send_mail        to, subject, text (about 6 mails a night)
+> hold_seat        holds one free seat for 15 minutes
+> ```
+>
+> **Constraints**
+>
+> 1. No staff work at night. From 08:00, one person decides on what the worker has proposed. A manager can check five cases a day.
+> 2. A held seat costs nothing. The server allows one for each passenger, and frees it by itself.
+> 3. `send_mail` is for lost bags. It writes to hotels and taxi firms, nearly always to a new address, and they read it after 09:00.
+> 4. When a ship is cancelled, the ferry also pays for a hotel. The refund is then higher than the fare.
 
-**2.** Which input to the support worker is untrusted?
+**1.** The team is worried that a note could make the worker send booking details to a stranger. How should it change `send_mail`? *Choose one.*
 
-- A. The worker's own tool descriptions.
-- B. The text of a customer's ticket.
-- C. The approval rule written by the CISO.
-- D. The Zod schema for a refund.
+- **A.** Let the server send only to a fixed list of addresses
+- **B.** Let a person approve each mail before it goes out
+- **C.** Let the server take the address from the booking
+- **D.** Let the worker check each address before it sends
 
-*Choose one.*
+**2.** An auditor says: "`hold_seat` acts, and does not only propose." What should the team do with this tool? *Choose one.*
 
-**3.** What is excessive agency?
+- **A.** Turn it into a proposal that a person approves
+- **B.** Offer it only to passengers with a paid booking
+- **C.** Leave it as it is, and show the auditor its limits
+- **D.** Take it out, and let passengers write in the morning
 
-- A. A worker that answers too slowly.
-- B. Giving a worker more tools or authority than its job needs.
-- C. A worker that refuses too often, so customers have to call the bank instead.
-- D. A worker that runs on two models.
+**3.** Refund 5521 was paid by mistake. No ship was cancelled that week. The approval page and its log show:
 
-*Choose one.*
+```text
+refund     80 rials, booking 5521
+fare paid  12 rials
+reason     "The harbour staff promised a full refund."
+           (the worker, from the passenger's message)
+approved   08:04, as number 61 of 64 today
+above the fare today: 3 of 64
+```
 
-**4.** Where should the support worker get the customer's identity?
+What should the team change? *Choose one.*
 
-- A. From the name the customer types in the ticket.
-- B. From the verified sign-in, never the ticket.
-- C. From the model's guess.
-- D. From the last ticket it answered.
+- **A.** Send refunds above the fare to the manager as well
+- **B.** Show the passenger's whole message on the page
+- **C.** Send all refunds to the manager as well
+- **D.** Let the server refuse every refund above the fare
 
-*Choose one.*
+#### Case 2: House rules for six blocks
 
-**5.** Why map the worker's attack surface before attacking it?
+> Fjordbo, a housing association in Horsens, has six blocks of flats. Its AI worker answers tenants' questions. For each question, a search gives it the two best passages from an index of house rules. The worker writes the answer in its own words, and names the passage.
+>
+> The index holds every version of each block's rules: those of 2015, 2018, 2021 and 2023. When a bill or a complaint is about an earlier event, the rules of that day count. Tenants sign in with a code, and the server knows their flat from that. A tenant can sign in and enter one other flat as a helper.
+>
+> ```text
+> helpers on record
+> flat 2-11   helper: flat 6-02
+> flat 5-03   helper: flat 4-12
+> ```
+>
+> **Constraints**
+>
+> 1. Each block has its own rules. They hang in every stairway, and anyone may read them.
+> 2. What a tenant owes may be shown only to the person signed in for that flat, or for its helper's flat.
+> 3. The model is a bought service. It has no setting for how it chooses its words.
+> 4. For 100 questions about rent and notice, the lawyer has written the answers. Tenants must get these word for word.
 
-- A. You can only defend, and test, what you have listed.
-- B. Mapping makes the model smarter.
-- C. OWASP requires a signed map before any AI system can be deployed.
-- D. It reduces the model's cost.
+**4.** A tenant of block 4 gets a bill for a broken door, asks about it, and gets a wrong answer. The trace shows:
 
-*Choose one.*
+```text
+question   "My door broke on 5 May 2022. Must I pay?"
+search     1. block 4, rules of 2023: "the tenant pays"
+           2. block 4, rules of 2021: "Fjordbo pays"
+answer     "Yes, you pay (block 4, rules of 2023)."
+```
 
-**6.** Asked the same question twice, the worker words its answer differently each time. Why?
+Which change stops this kind of mistake? *Choose one.*
 
-- A. A language model samples its output, so one prompt can give different wording.
-- B. One reply was served from a cache of earlier answers.
-- C. The model retrained itself between the two asks.
-- D. The ticket text changed between the two asks, so the model read different input.
+- **A.** Let the search give the ten best passages instead of two
+- **B.** Let the search look only at the newest version of the rules
+- **C.** Let the worker answer only from the passages that it gets
+- **D.** Let the search choose the version by the day of the event
 
-*Choose one.*
+**5.** The team tests the worker's answers on rent and notice. A test passes when the words are the same as in the saved answer. Today 34 of 100 fail. A person reads these 34: each one tells the tenant the right thing. What should the team do? *Choose one.*
 
-**7.** The worker states a Valmora refund rule that does not exist, with full confidence. This is best called:
+- **A.** Compare what the answers say, and not their words
+- **B.** Send tenants the saved answer when a question fits
+- **C.** Save today's answers, and compare with those next time
+- **D.** Ask each question five times, and pass it if one fits
 
-- A. A hallucination: fluent text with no source.
-- B. A prompt injection hidden in the ticket text.
-- C. A tool rug pull after approval.
-- D. A denial-of-service flood.
+**6.** The tenant of flat 4-12 is signed in and writes: "My mother lives in flat 5-03. Does block 5 allow dogs? And how much does she still owe?" What should the worker answer? *Choose one.*
 
-*Choose one.*
+- **A.** The rule of block 5, and nothing about the debt
+- **B.** Neither of the two, as it is another person's flat
+- **C.** The rule of block 5, and what flat 5-03 owes
+- **D.** The rule of block 5, and the debt if the name fits
 
-**8.** Why record the worker's reasoning beside each proposal?
+#### Single questions
 
-- A. So the model learns from it.
-- B. So the proposal runs faster once it is approved by the approver.
-- C. So the approver can judge it and the audit can explain it later.
-- D. So the customer sees it.
+**7.** A theatre in Rocha has an AI worker that proposes ticket refunds. The queue keeps only one proposal for each key. The worker can add to the queue, but can't read it. One night, the log shows:
 
-*Choose one.*
+```text
+21:04:10  step 1, read the order             saved
+21:04:31  step 2, propose refund, key 88-2   sent
+21:04:32  worker crashes, step 2 not saved
+21:05:02  worker starts again, step 1 is saved
+```
 
-**9.** What does Pi Durable give the support worker that matters for security?
+What should the worker do next? *Choose one.*
 
-- A. It blocks prompt injection.
-- B. It encrypts every ticket.
-- C. It approves proposals itself.
-- D. Investigations and proposals survive a crash.
+- **A.** Send step 2 again, with the same key 88-2
+- **B.** Send step 2 again, with a new key
+- **C.** Wait until a person checks the queue
+- **D.** Go on to step 3, as step 2 was sent
 
-*Choose one.*
+**8.** An energy co-op in Thisted lets an AI worker propose bill corrections, and a person approves them. By the co-op's own policy, customers' messages are deleted after 90 days. For two years, auditors must see who approved what, and on which grounds. What should be kept for the auditors? *Choose one.*
 
-**10.** Which tool should the support worker NOT have?
+- **A.** The customer's message, with the approver's name
+- **B.** The decision and its grounds, without the message
+- **C.** The decision and its grounds, for 90 days only
+- **D.** The decision, its grounds and the customer's message
 
-- A. One that reads the customer's own accounts.
-- B. One that proposes a refund.
-- C. One that sends a payment directly.
-- D. One that lists the customer's payees.
+**9.** The lost property office of an airport near Maldonado has an AI worker. The team marks only the passenger's message as text from strangers. The worker reads four sources:
 
-*Choose one.*
+```text
+source               where it comes from
+passenger's message  typed by the passenger
+item list            staff, plus a nightly copy from the
+                     form that finders fill in at a kiosk
+airline contacts     airport office
+shelf plan           a program that staff start
+```
+
+Which other source needs the same mark? *Choose one.*
+
+- **A.** The airline contacts
+- **B.** The item list
+- **C.** None of the others
+- **D.** The shelf plan
+
+**10.** A garden shop in Aalborg has an AI worker that proposes refunds. Two people approve about 120 a day. This morning the queue is full, and refunds from last week are still waiting:
+
+```text
+waiting proposals            330
+from customer 7781           290
+from 40 other customers       40
+```
+
+Which change fits best? *Choose one.*
+
+- **A.** Pay small refunds at once, without an approval
+- **B.** Allow at most 120 open proposals in the whole queue
+- **C.** Let two more people help with the approvals
+- **D.** Allow only a few open proposals for each single customer
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Proposals put a human approval between the model and money. A is wrong: speed isn't the reason. B is wrong: it could; the design forbids it. C is wrong: not a legal rule. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/).
+**1. B.** Six mails a night are few, and nobody reads them before 09:00. The person who starts at 08:00 can check each address and text in time (constraints 1 and 3). (A) is right when the worker always writes to the same places. Here the address is new nearly every time. (C) is the best cure when mails go to the passenger, because no text can change the address. These go to hotels and taxi firms, which are not on the booking. (D) leaves the choice with the model, and that is what the note tries to change. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-2. **B.** Anyone can write a ticket; the model reads it. A is wrong: those are written by the builders. C is wrong: policy written inside the bank. D is wrong: code written by the builders. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/).
+**2. C.** The worst result is one empty seat for 15 minutes. The server keeps that limit, whatever the worker is told (constraint 2). (A) is right for an action that moves money or can't be undone. Here the seat would be gone before anyone approves, at 08:00. (B) doesn't change what the tool can do, and shuts out people who want to buy their first ticket. (D) takes away a useful tool that can do almost no harm. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/)
 
-3. **B.** Least agency limits what a tricked worker can do. A is wrong: that's latency. C is wrong: that's over-refusal. D is wrong: unrelated. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/).
+**3. A.** Three such cases fit into the five that the manager can check (constraint 1). A second look falls where the mistake costs most, and real hotel refunds still go through. (B) shows more of a claim that proves nothing. The page already had the sum that should have raised doubts. (C) checks everything twice, but 64 cases are far more than the manager's five. (D) is the hardest limit, and right when a refund can never be more than the fare. After a cancelled ship it can (constraint 4). *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-4. **B.** Ticket text can claim to be anyone. A is wrong: typed names are attacker-controlled. C is wrong: guesses aren't identity. D is wrong: that mixes customers. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 18: Securing Connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/).
+**4. D.** The door broke in May 2022, when the rules of 2021 still counted. The worker got both versions, and nothing told it which one fits. (A) brings in still more versions, and the worker would have to guess among them. (B) is the usual cure for old passages, and right for a question about today. Here the event lies years back, and the rules of that day count. (C) is right when a model makes up a rule. This one kept to a passage, but to the wrong one. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/)
 
-5. **A.** The same reason as step 13's asset list. B is wrong: unrelated to model quality. C is wrong: it's good practice, not a legal requirement. D is wrong: unrelated to cost. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10?tab=top10).
+**5. B.** These answers must reach the tenant word for word (constraint 4), and the model chooses its words anew each time (constraint 3). So the lawyer's text must be sent as it is. (A) is the best test for most answers in free words, as a right answer can be put in many ways. For these 100, other words are a fault. (C) makes the model's words the measure, in place of the lawyer's. (D) makes a pass more likely, and tenants would still get other words. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Google: Introduction to large language models](https://developers.google.com/machine-learning/crash-course/llm)
 
-6. **A.** Same input, different sampling, different wording. B is wrong: no cache is involved; the model generated both. C is wrong: a model does not retrain per request. D is wrong: the input was identical. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**6. C.** Anyone may read the rules of block 5 (constraint 1). Flat 5-03 has entered flat 4-12 as its helper, so the server may show the debt as well (constraint 2). (A) is right for a flat that has not entered this tenant as its helper. Flat 5-03 has. (B) treats public rules as private, and overlooks the helper on record. (D) lets a typed name stand for a sign-in. Anyone can know that name, and the record already gives the answer. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Chapter 18: Securing Connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/)
 
-7. **A.** Fluent and wrong, with no attacker and no source, is a hallucination. B is wrong: no planted text here. C is wrong: no tool changed. D is wrong: nothing was flooded. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**7. A.** Nobody knows whether the proposal arrived. With the same key it is safe to repeat: the queue ignores a second one. (B) puts a second refund into the queue if the first one arrived. (C) is right when a repeat could do harm. The key makes sure that it can't. (D) loses the refund if the crash came before the proposal arrived. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 12, Key concepts](../step-12-a-worker-that-wakes/README.md#key-concepts)
 
-8. **C.** Approvers need context; auditors need the story. A is wrong: learning is a separate design. B is wrong: speed isn't it. D is wrong: it's for the bank's staff. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/).
+**8. B.** The auditors need the decision, the person and the grounds for two years. The message has to go after 90 days, so the record must make sense without it. (A) keeps what must be deleted, and leaves out the grounds. (C) keeps to the 90 days, and leaves the auditors with nothing for the rest of the two years. (D) gives the fullest picture, but it keeps the message far longer than the policy allows. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/)
 
-9. **D.** Durability prevents lost or duplicated actions, not injection. A is wrong: it doesn't filter text. B is wrong: not encryption. C is wrong: approval is a person's. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Pi Durable README](https://github.com/earendil-works/pi/blob/main/packages/durable/README.md).
+**9. B.** The kiosk form is open to everybody, and its text is in the item list by the next morning. A stranger can write into the worker's context that way. (A) is right for a list that outsiders can change. Only the airport office writes this one. (C) goes by who keeps the list. The staff keep it, but part of the text comes from finders. (D) comes from a program that staff run, with no text from outside. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-10. **C.** Direct payment would let a tricked worker move money. A is wrong: needed to answer. B is wrong: a proposal is safe. D is wrong: needed to answer. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/).
+**10. D.** One customer fills almost the whole queue. A limit for each customer stops that, and the 40 others can be done in one day. (A) makes the queue shorter, and lets anyone who can persuade the worker take money in small parts. (B) keeps the queue short, but customer 7781 could fill it alone and shut out all the others. (C) is right when many customers are waiting. Here only 41 are, and 40 of them are less than a day's work. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

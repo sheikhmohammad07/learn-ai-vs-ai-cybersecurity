@@ -162,122 +162,176 @@ Be my teacher for this step. Tell me that a visitor has plugged a laptop into a 
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-04.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** In 802.1X, what role does the switch port play?
+> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. The authenticator.
-- B. The supplicant.
-- C. The authentication server.
-- D. The certificate authority.
+#### Case 1: Wall sockets in Temuco
 
-*Choose one.*
+> A clinic in Temuco has turned on 802.1X for all its wall sockets. The RADIUS server stands in Concepcion, behind one leased line. That line fails for some hours every winter. The clinic has no room for a server of its own.
+>
+> VLAN 20 is for staff. VLAN 30 holds the label printers and reaches only the label server. VLAN 90 shows a help page and nothing else. Nurses' rooms open only with a staff badge. On each desk there, an IP phone hangs on the wall socket, and one desktop is plugged into the phone. Visitors walk freely in the corridors, where sockets are too.
+>
+> ```text
+> What a socket does today
+> sign-in accepted        at once        the VLAN that RADIUS names
+> sign-in rejected        at once        VLAN 90
+> RADIUS server silent    after 15 s     VLAN 90
+> no 802.1X answer        after 30 s     asks RADIUS about the MAC address
+> ```
+>
+> **Constraints**
+>
+> 1. Nurses must be able to work in their rooms at any hour, also when the leased line is down.
+> 2. A visitor's device must never get into VLAN 20. A stranger in VLAN 30 does no harm, as the label server takes no orders from there.
+> 3. The label printers can't do 802.1X. RADIUS knows them by their MAC addresses.
+> 4. A socket accepts no more devices than the work there needs.
 
-**2.** An ATM port is set to `switchport port-security violation restrict`. A second device connects. What happens?
+**1.** A nurse calls, because the desktop shows only the help page. The switch has written:
 
-- A. The port shuts down until an engineer re-enables it.
-- B. Its frames are dropped, and a log message and counter record it.
-- C. Its frames are dropped silently, with no log message or counter to show it.
-- D. The port lets both devices in and logs it.
+```text
+09:14:02  Gi1/0/7  802.1X answer from the desktop, user n.rojas
+09:14:17  Gi1/0/7  now in VLAN 90
+```
 
-*Choose one.*
+What should the help desk look at first? *Choose one.*
 
-**3.** Why does WPA3-Personal resist offline password guessing better than WPA2-Personal?
+- **A.** The path from the switch to the RADIUS server
+- **B.** The nurse's password and account on the RADIUS server
+- **C.** The 802.1X settings on the nurse's desktop
+- **D.** The VLAN that RADIUS names for nurses
 
-- A. It forces a longer password by default, so guessing takes much longer.
-- B. It hides the network's name.
-- C. It encrypts only the first packet.
-- D. SAE doesn't expose a handshake an attacker can test passwords against offline.
+**2.** What should a socket do when RADIUS is silent? *Choose one.*
 
-*Choose one.*
+- **A.** Give VLAN 90 at every socket, as it does today
+- **B.** Give VLAN 20 at every socket until RADIUS is back
+- **C.** Give VLAN 30 in the nurses' rooms, and VLAN 90 elsewhere
+- **D.** Give VLAN 20 in the nurses' rooms, and VLAN 90 elsewhere
 
-**4.** Which AP mode lets a branch AP keep switching traffic locally if its link to the WLC at HQ goes down?
+**3.** An auditor shows that a laptop can copy the MAC address of a label printer. Plugged into a corridor socket, it is accepted. What should the clinic do about this? *Choose one.*
 
-- A. FlexConnect
-- B. Local
-- C. Monitor
-- D. Sniffer
+- **A.** Leave the printers' sign-in as it is
+- **B.** Give each label printer a certificate
+- **C.** Pin one MAC address to each printer's socket
+- **D.** Send all the devices without 802.1X to VLAN 90
 
-*Choose one.*
+**4.** How should the sockets in the nurses' rooms count sign-ins? *Choose one.*
 
-**5.** Which 2.4 GHz channels don't overlap in most countries?
+- **A.** One voice device and one data device, each with its own sign-in
+- **B.** One device only, and its sign-in opens the socket
+- **C.** Any number of devices, each with its own sign-in
+- **D.** Any number of devices, once the first one has signed in
 
-- A. 1, 2 and 3
-- B. 1, 5 and 9
-- C. 6, 11 and 13
-- D. 1, 6 and 11
+#### Single questions
 
-*Choose one.*
+**5.** A cinema in Bursa has replaced a broken ticket machine for good. The new machine has the MAC address 0050.5600.0b22 and gets no network. The switch shows:
 
-**6.** What carries traffic between a lightweight AP and its WLC?
+```text
+Port Status                : Secure-up
+Violation Mode             : Restrict
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0050.5600.0b22:40
+Security Violation Count   : 318
+```
 
-- A. 802.1Q trunks
-- B. CAPWAP tunnels
-- C. GRE over IPsec
-- D. LACP bundles
+What should the technician do on this port? *Choose one.*
 
-*Choose one.*
+- **A.** Remove the stored sticky address
+- **B.** Shut the port down and bring it up again
+- **C.** Raise the maximum from one address to two
+- **D.** Set the violation mode to shut the port down
 
-**7.** A guest WLAN is mapped to the staff VLAN by mistake. What is the result?
+**6.** A timber merchant in Valdivia has access points whose controller stands in Santiago. The line to Santiago fails twice a month. Handheld scanners must reach the printer in the yard even then. Guests may surf only through the web filter, which is in Santiago. Where should the access points put the traffic of the two WLANs? *Choose one.*
 
-- A. Guests are refused at the WPA3 handshake.
-- B. The WLC stops every WLAN until the mapping is fixed.
-- C. Guests get an address on the staff network.
-- D. Guests get internet access only.
+- **A.** Scanners into the local LAN, guests to the controller
+- **B.** Both WLANs through a tunnel to the controller
+- **C.** Guests into the local LAN, scanners to the controller
+- **D.** Both WLANs into the local LAN of the yard
 
-*Choose one.*
+**7.** In a hotel in Antalya, the access points send Wi-Fi traffic straight into the hotel's switches: staff to VLAN 20, guests to VLAN 30. Staff are online. Guests join the Wi-Fi but get no IP address. A laptop on a cable in VLAN 30 gets one. The access point's port shows:
 
-**8.** Which protocol does an 802.1X device use to talk to the switch before it is allowed in?
+```text
+interface GigabitEthernet1/0/12
+ description access point, lobby
+ switchport trunk native vlan 50
+ switchport trunk allowed vlan 20,50
+ switchport mode trunk
+```
 
-- A. RADIUS
-- B. DHCP
-- C. EAPOL (EAP over LAN)
-- D. CAPWAP
+Which change brings the guests online? *Choose one.*
 
-*Choose one.*
+- **A.** Allow VLAN 30 on this trunk port
+- **B.** Set up a DHCP relay for VLAN 30 on the router
+- **C.** Make the port an access port in VLAN 50
+- **D.** Change the native VLAN of the port to 30
 
-**9.** What does `switchport port-security mac-address sticky` do?
+**8.** A library in Hue wants to connect five new access points to one switch, with as few extra power injectors as possible. The switch can give 240 W to its devices. It reserves the full figure for each one:
 
-- A. Locks the port to any MAC that has ever connected.
-- B. Copies the MAC address to the RADIUS server.
-- C. Learns the MAC and saves it in the running config.
-- D. Keeps the port up even after a violation.
+```text
+device          number   at the switch   at the device
+IP phone        10       7.0 W           6.5 W
+camera          4        15.4 W          13.0 W
+access point    5 (new)  30.0 W          25.5 W
+```
 
-*Choose one.*
+How many of the five can the switch power? *Choose one.*
 
-**10.** Why should the guest WLAN use client isolation?
+- **A.** Three of them
+- **B.** Only two of them
+- **C.** Four of them
+- **D.** All five
 
-- A. So guests can't reach the internet until they accept the terms.
-- B. So one guest's device can't reach another guest's device.
-- C. So guests don't need a password.
-- D. So guests roam faster between APs.
+**9.** A noodle factory in Can Tho has 30 old scanners that know only WPA2 with a password. They stay for another year. The office laptops can do WPA3. Today all share one password. The owner accepts a risk for the scanners. But nobody outside the fence may record a sign-in and then test guesses at the laptops' password at home. What should the factory set up? *Choose one.*
 
-*Choose one.*
+- **A.** One WLAN for all that offers both WPA2 and WPA3, with the present password
+- **B.** Two WLANs with the present password: one for WPA2, one for WPA3
+- **C.** Two WLANs with two passwords: WPA2 for scanners, WPA3 for laptops
+- **D.** One WLAN for all that offers only WPA3, with a new password
+
+**10.** A ferry terminal in Izmir runs one access point that only listens. It reports an unknown transmitter:
+
+```text
+network name        Blue Cup Cafe
+signal              -84 dBm, near the street side
+seen                every day for 40 days
+its MAC addresses   on none of our switches
+our clients on it   none
+our network name    not used by it
+```
+
+What should the terminal do with this report? *Choose one.*
+
+- **A.** Have the access points push its clients off the air
+- **B.** Warn the staff about a copy of the terminal's Wi-Fi
+- **C.** Look for the wall socket that it is plugged into
+- **D.** List it as a neighbour, and go on listening
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** The switch enforces: it relays EAP between the device and RADIUS and opens the port only on success. B is wrong: the supplicant is the device asking in. C is wrong: that is the RADIUS server. D is wrong: 802.1X has no CA role of its own. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [FreeRADIUS documentation](https://www.freeradius.org/documentation/).
+**1. A.** The socket moved to VLAN 90 after 15 seconds. A rejected sign-in would have done that at once, so the server gave no answer. (B) is right after a rejected sign-in, and that puts the socket in VLAN 90 at once. Here it took 15 seconds. (C) is right when the desktop gives no 802.1X answer. The first line shows that it did. (D) matters only when a sign-in is accepted. Then the socket would not wait for 15 seconds. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: Configuring IEEE 802.1x Port-Based Authentication](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html)
 
-2. **B.** Restrict drops and logs; protect drops silently; shutdown error-disables the port. A is wrong: that is shutdown. C is wrong: that is protect. D is wrong: no mode allows the extra device. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**2. D.** Nurses need VLAN 20 while the line is down (constraint 1). Only staff can enter their rooms, so no visitor gets in there (constraint 2). (A) is the strict choice, and right where work can wait for the line. Nurses can't wait (constraint 1). (B) keeps the nurses working, but it also opens the corridor sockets to any visitor. (C) would be harmless, but the nurses' desktops would reach only the label server. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: Configuring IEEE 802.1x Port-Based Authentication](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html)
 
-3. **D.** WPA2's four-way handshake can be captured and cracked offline; SAE needs a live exchange per guess. A is wrong: password length is still up to the owner. B is wrong: hiding the SSID isn't security. C is wrong: it encrypts all traffic. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**3. A.** The laptop lands where the printers are, in VLAN 30. A stranger does no harm there (constraint 2). (B) is the strong answer for devices that can use one. These printers can't do 802.1X (constraint 3). (C) looks at the printers' sockets, but the laptop is in the corridor. A copied address would pass that test as well. (D) keeps the laptop out, but also the printers. They would no longer reach the label server. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: Configuring IEEE 802.1x Port-Based Authentication](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html)
 
-4. **A.** FlexConnect APs can switch locally and keep serving clients when the WAN fails. B is wrong: local mode tunnels all traffic to the WLC. C is wrong: monitor mode doesn't serve clients. D is wrong: sniffer mode captures for analysis only. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**4. A.** The desk needs exactly a phone and a desktop, and the socket should accept no more than that (constraint 4). (B) is right for a desk with a desktop alone. Here the second device would break the rule of the port. (C) checks every device too. But it would also accept a third and a fourth, which nobody needs (constraint 4). (D) lets the desktop in on the phone's sign-in, and anything else that is plugged in later. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: Configuring IEEE 802.1x Port-Based Authentication](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/configuring_ieee_802_1x_port_based_authentication.html)
 
-5. **D.** Channels are 5 MHz apart and 20 MHz wide, so 1, 6 and 11 are clear of each other. A is wrong: those overlap heavily. B is wrong: adjacent pairs still overlap. C is wrong: 11 and 13 overlap, and 13 isn't allowed everywhere. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**5. A.** The one place is still held by the old machine's sticky address. The port is up, but it drops every frame from the new machine. (B) is right when a violation has disabled the port. The status is Secure-up, and a sticky address is still there after that. (C) would let the new machine in. But it also leaves a place for the old address, and a port for one machine needs only one. (D) changes how hard the port reacts. The new machine would still be the one it reacts to. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: Port Security](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/sec/b_1718_sec_9300_cg/port_security.html)
 
-6. **B.** CAPWAP has a control tunnel and a data tunnel between AP and controller. A is wrong: trunks carry VLANs between switches. C is wrong: that's for site-to-site VPNs. D is wrong: LACP bundles links. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**6. A.** Scanner traffic that stays in the yard survives a failure of the line. Guest traffic has to pass the filter in Santiago. (B) keeps one policy in one place. But the scanners would lose the printer twice a month. (C) has the two the wrong way round: the scanners stop with the line, and the guests miss the filter. (D) keeps everybody online in the yard, but the guests would go around the filter. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: FlexConnect](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-3/config-guide/b_wl_17_3_cg/m_vewlc_flex_connect.html)
 
-7. **C.** The WLAN-to-VLAN map decides which zone a wireless client lands in; that's why each WLAN is checked. A is wrong: the handshake succeeds; the mapping is the problem. B is wrong: the WLC carries on happily. D is wrong: the VLAN, not the WLAN name, decides what they reach. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**7. A.** The guests' frames leave the access point with the tag 30, and this trunk carries only 20 and 50. (B) is right when no device in VLAN 30 gets an address. The laptop on the cable does. (C) is the usual port for an access point that tunnels everything to its controller. Here it would cut off the staff as well. (D) moves the access point's own traffic out of VLAN 50, and VLAN 30 still isn't allowed on the trunk. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: FlexConnect](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-3/config-guide/b_wl_17_3_cg/m_vewlc_flex_connect.html)
 
-8. **C.** EAPOL carries EAP on the wire to the switch, which relays it to RADIUS. A is wrong: RADIUS runs between the switch and the server. B is wrong: DHCP comes after access is granted. D is wrong: CAPWAP is AP to controller. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [FreeRADIUS documentation](https://www.freeradius.org/documentation/).
+**8. A.** Phones take 70 W and cameras 61.6 W, so 108.4 W are left. Three access points need 90 W, and four would need 120 W. (B) keeps a spare that nobody asked for. A third one still fits, and the library wants few injectors. (C) counts 25.5 W for each new device. The switch has to reserve what leaves the port, 30 W. (D) forgets the four cameras. Without them, 170 W would be left. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: Configuring Power over Ethernet](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html)
 
-9. **C.** Sticky learning saves the first MAC seen so it doesn't have to be typed. A is wrong: it learns up to the maximum, not every MAC ever seen. B is wrong: RADIUS isn't involved. D is wrong: violations still apply. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**9. C.** A WPA2 sign-in can be recorded and guessed at later. The laptops' password is safe from that only if no WPA2 device uses it. (A) is the usual way through a change of standard. But the scanners' sign-ins would give away the password that the laptops use too. (B) looks separate, but a guess that fits the scanners' WLAN also fits the laptops'. (D) protects the laptops, but the scanners would be offline for a year. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: WPA3 Deployment Guide](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wpa3-dg.pdf)
 
-10. **B.** Isolation stops guests attacking each other on the same WLAN. A is wrong: internet access is what the guest WLAN is for. C is wrong: it has nothing to do with the password. D is wrong: roaming isn't affected. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**10. D.** It has its own name, a weak signal from the street, and no trace on the terminal's switches. It is most likely the network of a cafe next door. (A) attacks somebody else's network. Nobody has shown that it harms the terminal, and in many countries this is against the law. (B) is right when it uses the terminal's own network name to catch staff. It doesn't. (C) is right when its addresses show up on a switch. Here nothing says that it is connected to the terminal. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: Resolve Rogue Detection and Mitigation](https://www.cisco.com/c/en/us/support/docs/wireless/4400-series-wireless-lan-controllers/112045-handling-rogue-cuwn-00.html)
 
 </details>
 

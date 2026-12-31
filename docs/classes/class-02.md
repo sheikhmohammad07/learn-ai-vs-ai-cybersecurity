@@ -43,7 +43,7 @@
 
 > 🏦 **Valmora's ask:** Valmora is opening forty branches over three years. Farah wants one address plan that never has to be redone, where a glance at an address tells her the branch and the zone, and that her auditors can read.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-02.html) and `NOTES.md`.
 
 ### In class
 
@@ -117,7 +117,7 @@ The plan fits 40 branches with room to double, each branch summarises to one IPv
 
 > 🏦 **Valmora's ask:** Valmora's last network was flat: the guest Wi-Fi could reach the ATM controller. Farah wants zones that can't see each other, and switches that survive a cable plugged into the wrong port.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-03.html) and `NOTES.md`.
 
 ### In class
 

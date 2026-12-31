@@ -47,7 +47,7 @@
 
 > 🏦 **Valmora's ask:** Farah's last vendor's tool crashed when a log line had an emoji in it, and nobody noticed for a week. She wants every piece of security data checked at the door: what is malformed or hostile is refused and counted, never passed on.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-09.html) and `NOTES.md`.
 
 ### In class
 
@@ -117,7 +117,7 @@ Good samples from all three formats become the same `Alert` shape; every hostile
 
 > 🏦 **Valmora's ask:** Farah's analysts live in chat. She wants them to ask "what is this alert and should I worry?" in the AI app they already use and get an answer built from Valmora's own data, through tools that can't do anything they shouldn't.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-10.html) and `NOTES.md`.
 
 ### In class
 

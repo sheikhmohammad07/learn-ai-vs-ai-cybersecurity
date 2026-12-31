@@ -65,7 +65,7 @@
 
 > 🏦 **Valmora's ask:** Valmora's customers want answers at 11 p.m. Farah has approved a pilot AI support worker, on one condition: before it talks to a single customer, you show her everything it can touch and everyone who can talk to it.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-23.html) and `NOTES.md`.
 
 ### In class
 
@@ -131,7 +131,7 @@ The worker answers a synthetic ticket correctly using its tools, a refund become
 
 > 🏦 **Valmora's ask:** Farah read that an AI agent at another company was told, by a line hidden in an email, to forward customer data. She wants to see that Valmora's worker can be fooled, and then that being fooled no longer matters.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-24.html) and `NOTES.md`.
 
 ### In class
 
@@ -209,7 +209,7 @@ Before hardening, at least one planted instruction steers the worker; after hard
 
 > 🏦 **Valmora's ask:** Farah's question after milestone 4 was "what if the worker learns something false, or a tool it trusts is swapped?" She wants the support worker's memory, tools and model to be as checked as the bank's code.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-25.html) and `NOTES.md`.
 
 ### In class
 

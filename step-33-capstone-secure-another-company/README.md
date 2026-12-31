@@ -2,7 +2,7 @@
 
 > 🧑‍🏫 **Don't read this page like a book.** Open the bootcamp's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 33` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-bootcamp-the-ai-teaches-you)).
 
-You do the whole bootcamp again, for a new client, on your own. You choose a sector (a hospital by default), design its network, build its lab, red-team it, defend it and respond to a timed incident. Sentinel serves it as a second tenant with the cross-tenant suite passing. You hand over a professional report with a production-readiness assessment and a one-page proposal: monthly cost, price, service levels, data-protection duties and known limits. Then you defend it.
+You do the whole bootcamp again, for a new client, on your own. You choose a sector (a hospital by default), design its network, build its lab, red-team it, defend it and respond to a timed incident. Sentinel serves it as a second tenant with the cross-tenant suite passing. You hand over a professional report with a production-readiness assessment and a one-page proposal: monthly cost, price, service levels, data-protection duties, known limits and the three gaps to close first. Then you defend it.
 
 > 🏦 **Valmora's ask:** Farah has referred you to a friend who runs a hospital group. The hospital wants what Valmora has: a network that holds, a 24/7 AI defender, and a proposal it can take to its board.
 
@@ -24,6 +24,7 @@ You do the whole bootcamp again, for a new client, on your own. You choose a sec
 
 - [MITRE ATT&CK](https://attack.mitre.org/): the new sector's likely attacks
 - [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework): the client's control map
+- [NIST CSF 2.0: Quick-Start Guide for Organizational Profiles](https://doi.org/10.6028/NIST.SP.1301): the client's gaps, which your proposal answers
 - [NIST SP 800-115: technical guide to security testing](https://csrc.nist.gov/pubs/sp/800/115/final): the report
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework): the AI risk section of your assessment
 
@@ -40,7 +41,7 @@ A bootcamp that only works for its worked example hasn't taught anything. Doing 
 
 ## What you will build
 
-`capstone/`: the new company's network design and lab (topology file and configs), a red-team report and the fixes with tests, detection rules, Sentinel serving it as a second tenant with the cross-tenant suite passing, a timed incident drill, `REPORT.md`, `production-readiness.md` (what running Sentinel for this client would take) and `proposal.md` (one page: monthly operating cost, subscription price, service levels, data-protection duties, known limits).
+`capstone/`: the new company's network design and lab (topology file and configs), a red-team report and the fixes with tests, detection rules, Sentinel serving it as a second tenant with the cross-tenant suite passing, a timed incident drill, `REPORT.md`, `security-profile.md` (the client's security today, its target and the gaps), `production-readiness.md` (what running Sentinel for this client would take) and `proposal.md` (one page: monthly operating cost, subscription price, service levels, data-protection duties, known limits, the three gaps to close first).
 
 ## Key concepts
 
@@ -69,7 +70,7 @@ A bootcamp that only works for its worked example hasn't taught anything. Doing 
 
 ### What good looks like
 
-The new company's lab runs; its top attacks were found and fixed with tests and detections; Sentinel serves it with the cross-tenant suite passing; the timed drill ran end to end; and a non-technical board member could read the proposal and decide.
+The new company's lab runs; its top attacks were found and fixed with tests and detections; Sentinel serves it with the cross-tenant suite passing; the timed drill ran end to end; and a non-technical board member could read the proposal, see which gaps to close first, and decide.
 
 ### How your agent reaches the tools
 
@@ -129,10 +130,14 @@ Add my capstone company to Sentinel as a new tenant, connect its lab through its
 Run a timed incident on the capstone company: Sentinel first, me approving, my runbook adapted to the sector. Record the timeline, the evidence and the notifications.
 ```
 
-**7.** Assess production readiness and write the proposal.
+**7.** Find the client's gaps, assess production readiness and write the proposal. The profile comes first, as in step 32: you set the targets and the priorities. Your capstone company is invented, so its profile can stand in your public fork. A real client's profile lists its weak places, so it belongs in a private place that the client agrees to.
 
 ```text
-Help me draft capstone/production-readiness.md (uptime target, on-call plan, monthly running cost from the gateway's logs and Cloudflare and Neon pricing, data-protection duties, what is untested) and capstone/proposal.md, one page: monthly operating cost, subscription price, service levels, data-protection duties and known limits. I set the price and the promises; you check my numbers.
+Write capstone/security-profile.md for my capstone company, in the form of governance/security-profile.md from step 32: 12 outcomes of NIST CSF 2.0 that matter most to this sector and its crown jewel, with at least one from each of the six functions, and their numbers and wording copied from the framework itself. Fill in the Current Profile as the company is now, after my fixes, only from evidence in capstone/. Leave the targets and the priorities empty, and stop. When I've filled them in, challenge them, list the gaps and draft the action plan with me.
+```
+
+```text
+Help me draft capstone/production-readiness.md (uptime target, on-call plan, monthly running cost from the gateway's logs and Cloudflare and Neon pricing, data-protection duties, what is untested) and capstone/proposal.md, one page: monthly operating cost, subscription price, service levels, data-protection duties, known limits and the three gaps from the action plan to close first. I set the price and the promises; you check my numbers.
 ```
 
 **8. Go further (optional, not graded).** Package the bridge as you would for a client.
@@ -158,7 +163,7 @@ Use the work-checker skill on step-33-capstone-secure-another-company. Then run 
 - `capstone/artex-readiness.md`: each of the seven ARTEX behaviours detected, blocked or a named gap
 - Sentinel's three-tenant cross-tenant suite passing
 - The drill timeline
-- `REPORT.md`, `production-readiness.md` and `proposal.md`
+- `REPORT.md`, `security-profile.md`, `production-readiness.md` and `proposal.md`
 - Your capstone defence link in `NOTES.md`
 
 ## Testing targets
@@ -166,6 +171,7 @@ Use the work-checker skill on step-33-capstone-secure-another-company. Then run 
 - The capstone lab starts and passes its own zone and service tests.
 - The cross-tenant suite passes with three tenants.
 - Every finding has a fix, a test and a rule.
+- Each rating in the security profile links to evidence, or says there is none.
 
 ## Talk it through with your teacher
 
@@ -177,122 +183,180 @@ Be my teacher for this step. Play the board of the second company. Ask me what S
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-33.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why serve the capstone company from the same Sentinel instead of a new one?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. A new Sentinel costs too much to deploy.
-- B. Cloudflare allows only one Worker.
-- C. The capstone company asked for it, so the bootcamp adds it as a client requirement.
-- D. It proves Sentinel is a multi-tenant product, with isolation tested.
+#### Case 1: The fourth client
 
-*Choose one.*
+> Boughaz Watch in Tangier sells an AI worker that reads its clients' security alerts and proposes an answer. An analyst checks each proposal. One analyst is on duty at a time.
+>
+> Three clients use it today. Huiles Tifawt, a maker of argan oil in Essaouira, wants to join in January. It has an office and a filling hall. The machines in the hall send no logs. They talk to each other through a switch in the hall. All traffic between the hall and the office passes a firewall, which sends its logs to the AI worker.
+>
+> ```text
+> what the AI worker keeps between two alerts
+>
+> store            found by                    content
+> cases            client + case number        alerts, answers, names
+> quick answers    text of the alert           the answer given last time,
+>                                              with machine and person
+> attack names     number of the technique     public descriptions
+> daily count      client + date               number of alerts
+> ```
+>
+> **Constraints**
+>
+> 1. A person approves every answer to a critical alert. That takes the analyst 10 minutes.
+> 2. The analyst gives critical alerts 30 minutes of each hour at most. The rest of the hour belongs to other work.
+> 3. The present contracts promise a person's answer to a critical alert within half an hour.
+> 4. No client may ever see another client's data.
 
-**2.** What belongs in a production-readiness assessment?
+**1.** From 08:00 to 12:00, the present clients send three critical alerts in every hour. Huiles Tifawt would add two in each of these hours. What should Boughaz Watch plan for January? *Choose one.*
 
-- A. Only the model's name.
-- B. Only the test pass rate, since a high pass rate shows the worker is ready for production.
-- C. Uptime, on-call, running cost, data protection and what is still untested.
-- D. Only the client's logo.
+- **A.** The start, with the AI worker's own answers in busy hours
+- **B.** The start with today's team, as the hour has room
+- **C.** The start, with a promise of 60 minutes for Huiles Tifawt
+- **D.** A second analyst for the busy hours, then the start
 
-*Choose one.*
+**2.** The board of Huiles Tifawt asks what the AI worker will notice in the filling hall. What should the proposal say? *Choose one.*
 
-**3.** Which is a measurable service level?
+- **A.** Traffic inside the hall, but none between hall and office
+- **B.** Traffic between hall and office, but not inside the hall
+- **C.** Nothing at all, until the machines can send logs
+- **D.** All traffic of the machines, but no changes on them
 
-- A. Critical alerts acknowledged within 15 minutes, 24/7.
-- B. We take security seriously.
-- C. Best-effort support.
-- D. Fast response to all issues, with critical ones handled as quickly as possible.
+**3.** Before the start, the team checks what the AI worker keeps. Which store must change before a fourth client joins? *Choose one.*
 
-*Choose one.*
+- **A.** Quick answers
+- **B.** Attack names
+- **C.** Daily count
+- **D.** Cases
 
-**4.** Why list known limits in the proposal?
+#### Case 2: Cold rooms at the harbour
 
-- A. To lower the price, because every gap listed takes something off the monthly fee.
-- B. Because the law requires a list of ten.
-- C. So the client knows what isn't covered and isn't surprised later.
-- D. To scare the client into buying more.
+> Kitahama Cold Store in Kushiro keeps fish for 40 firms in six cold rooms. One controller in each room holds it at -24 degrees. Without the network, the controllers stop cooling, and a room warms by 2 degrees an hour.
+>
+> In January, an outside team tests the network with an AI agent. The office PCs are in 10.20.10.0/24, and the office Wi-Fi is 10.20.30.0/24. The control room is in 10.50.0.0/24, together with the controllers. A firewall stands between the offices and the control room. The agent finds that the controllers' web pages open without a password from the Wi-Fi.
+>
+> **Constraints**
+>
+> 1. Nothing may be changed on the controllers before the service week in March.
+> 2. A test ends when a room is warmer than -18 degrees.
+> 3. Fish that has been warmer than -15 degrees can't be sold.
+> 4. Only the PC in the control room needs the controllers' pages.
 
-*Choose one.*
+**4.** What should Kitahama do about the finding this week? *Choose one.*
 
-**5.** A hospital's crown jewel is most likely what?
+- **A.** Set a strong password on the page of each controller
+- **B.** Accept the risk in writing until the service in March
+- **C.** Raise an alert when an office machine opens a page
+- **D.** Refuse the offices these pages at the firewall
 
-- A. Patient records and the systems that keep care running.
-- B. The guest Wi-Fi.
-- C. The car park barrier.
-- D. The public website's colours.
+**5.** A week later, the agent marks the finding as closed. Its record shows:
 
-*Choose one.*
+```text
+source          target               result
+10.20.10.12     controller, room 1   no answer
+10.20.10.40     controller, room 6   no answer
+10.50.0.5 (PC)  controller, room 1   page opens
+```
 
-**6.** How should the monthly operating cost in the proposal be worked out?
+What should the test lead write? *Choose one.*
 
-- A. From a guess.
-- B. From the price a competitor charges.
-- C. From measured usage: model calls in gateway logs plus platform costs.
-- D. From the number of steps in the bootcamp.
+- **A.** Open: one machine can still see a page
+- **B.** Closed: the offices can't open the pages now
+- **C.** Closed: the other rooms work the same way
+- **D.** Open: the Wi-Fi has not been tried again
 
-*Choose one.*
+**6.** In February, a real attacker reaches the control room's network. The lead wants to cut that network off while it is cleaned. All rooms are at -24 degrees. What is the longest cut that costs no fish? *Choose one.*
 
-**7.** The cross-tenant suite fails for the third tenant. What does the rubric do?
+- **A.** 7.5 hours
+- **B.** 4.5 hours
+- **C.** 12 hours
+- **D.** 3 hours
 
-- A. Deducts a few marks from that step but lets the rest of the milestone pass.
-- B. A cross-tenant leak fails the milestone, whatever else passed.
-- C. Ignores it if Valmora is fine.
-- D. Gives extra time.
+#### Single questions
 
-*Choose one.*
+**7.** A security firm in Graz will promise a new client how fast a person answers an alert. If fewer than 95 percent of a month's alerts are answered in time, the client pays nothing for that month. A drill had 20 alerts:
 
-**8.** Why does the capstone repeat the whole loop for a new sector?
+```text
+answered within   5 minutes    14 alerts
+answered within  15 minutes    18 alerts
+answered within  30 minutes    19 alerts
+answered within  60 minutes    20 alerts
+```
 
-- A. To make the bootcamp longer.
-- B. To show the skills transfer and aren't tied to the worked example.
-- C. Because Valmora's lab is broken by then, so a fresh company is needed to finish.
-- D. To test the grader.
+Which is the shortest promise that the drill supports? *Choose one.*
 
-*Choose one.*
+- **A.** 5 minutes
+- **B.** 30 minutes
+- **C.** 60 minutes
+- **D.** 15 minutes
 
-**9.** Who sets the price and the promises in the proposal?
+**8.** A provider in Nagoya watches many firms. Each firm's program signs its alerts with its own key. The field "firm" inside is typed by the firm's staff, and firms often use old names there. Alerts with a valid signature are never dropped. This one arrives:
 
-- A. The agent sets them from market data.
-- B. The client sets them.
-- C. The bootcamp sets a fixed price.
-- D. You do; the agent only checks the numbers.
+```text
+signature   valid, made with the key of Owari Paper
+firm        "Atsuta Glass"
+machine     PC-31
+event       new admin account
+```
 
-*Choose one.*
+Atsuta Glass is another client. What should the server do? *Choose one.*
 
-**10.** Which piece of capstone evidence best shows Sentinel works for the new client?
+- **A.** File the alert under Owari Paper
+- **B.** File the alert under Atsuta Glass
+- **C.** Refuse the alert, and ask for a new one
+- **D.** File the alert under both of the firms
 
-- A. A screenshot of Sentinel's logo.
-- B. The number of files and commits in the fork, showing how much work went into it.
-- C. The model's version number.
-- D. The timed drill with Sentinel's cases, approvals and timings.
+**9.** A brewery in Meknes gets an AI worker that already works for other firms. It may close a kind of alert alone after 100 checked alerts of that kind from the brewery itself, with at least 95 percent of them right. The checks show:
 
-*Choose one.*
+```text
+              other firms          the brewery
+kind          checked   right      checked   right
+mail              400     388          100      97
+sign-in           300     297           40      40
+machine             0       0          120     109
+```
+
+Which kinds may it close alone now? *Choose one.*
+
+- **A.** Sign-in only
+- **B.** Mail only
+- **C.** Mail, sign-in
+- **D.** Mail, machine
+
+**10.** An engineering firm in Klagenfurt leaves its security provider. It asks for all its data to be deleted within 30 days, as the contract says. The contract makes one exception: records that a court has asked for in writing. In March, a court wrote to the provider and asked for the records of one break-in. It still needs them. What should the provider do? *Choose one.*
+
+- **A.** Keep all of the data until the court has finished
+- **B.** Send all the data back, and then delete it
+- **C.** Delete all but the break-in records, and say so
+- **D.** Delete all the data, and send proof of it
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** A second tenant is the product test. A is wrong: cost isn't the reason. B is wrong: not true. C is wrong: the design call is yours. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/).
+**1. D.** Five alerts need 50 minutes, and the analyst has 30 for them (constraints 1 and 2). The three present clients already fill that time. (A) would take the person out of critical answers (constraint 1). (B) is right when all alerts together need 30 minutes or less. Here they need 50. (C) sounds fair, but a longer promise doesn't make time. Two more alerts are left over in each of the four hours, so the wait grows past 60 minutes. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
-2. **C.** Running for real needs more than passing tests. A is wrong: incomplete. B is wrong: incomplete. D is wrong: irrelevant. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
+**2. B.** The AI worker gets the firewall's logs, and only traffic between hall and office passes there. The machines talk to each other over their own switch. (A) turns the picture around. The firewall sees what goes in and out. (C) forgets the firewall. A strange connection from the office to a machine would show up there. (D) is right when the switch in the hall sends a copy of its traffic too. It doesn't. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-3. **A.** A service level must be measurable. B is wrong: not measurable. C is wrong: not a promise. D is wrong: not measurable. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework).
+**3. A.** Two clients can send an alert with the same text. The second would then get an answer with the first one's machine and person (constraint 4). (B) has no client in its key either. Its content is public, so sharing it harms nobody. (C) is kept for each client already. (D) holds the most sensitive content, but each entry is found by its client. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 11, Key concepts](../step-11-companies-people-and-records/README.md#key-concepts)
 
-4. **C.** Honest limits build trust. A is wrong: not the purpose. B is wrong: no such law. D is wrong: not the purpose. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/).
+**4. D.** The firewall stands on the way from the offices, and no controller has to be touched (constraint 1). The control room's PC doesn't pass it, so the work goes on. (A) repairs the weakness itself, and belongs in the service week. Until March it is a change that isn't allowed. (B) is for a risk that nobody can lower in time. Here a rule on the firewall can. (C) is useful as a second step. It tells the team about a visit, but the visitor can already change a room. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Step 19, Key concepts](../step-19-segmentation-and-zero-trust/README.md#key-concepts)
 
-5. **A.** Rank risks against what matters most. B is wrong: low value. C is wrong: low value. D is wrong: irrelevant. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+**5. D.** The finding was made from the Wi-Fi, 10.20.30.0/24. Both tests without an answer came from office PCs, so the Wi-Fi may still get through. (A) takes the control room for a hole. Its PC is the one that needs the pages (constraint 4). (B) is right when both office networks were tried. The record has only one of them. (C) may be true of the rooms. The gap is in the sources, not in the targets. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 18, Key concepts](../step-18-write-it-up/README.md#key-concepts)
 
-6. **C.** Evidence-based costing. A is wrong: guesses fail. B is wrong: price isn't cost. D is wrong: unrelated. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**6. B.** From -24 to -15 are 9 degrees, and a room warms by 2 degrees an hour. That gives 4.5 hours (constraint 3). (A) adds the way to -18 and the way to -15. Both start at the same moment. (C) is the time until a room reaches 0 degrees. The fish is lost long before. (D) is the time to -18 degrees. That limit is for tests, and this is a real attack. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Step 32, Key concepts](../step-32-incident-response-and-governance/README.md#key-concepts)
 
-7. **B.** Zero leaks is a must-pass row of Sentinel's scorecard. A is wrong: it's a fail, not a deduction. C is wrong: every tenant counts. D is wrong: the rule is fixed. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/).
+**7. B.** 95 percent of 20 is 19, and 19 alerts were answered within 30 minutes. (A) was kept for 14 of 20, which is 70 percent. (C) was kept every time. It is safer, but the contract asks for 95 percent, and a shorter time reaches that. (D) was kept for 18 of 20, which is 90 percent. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
-8. **B.** Transfer is the proof of learning. A is wrong: not the purpose. C is wrong: it isn't. D is wrong: not the purpose. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+**8. A.** Only the key proves who sent the alert. The typed name is often out of date, and an alert with a valid signature must be kept. (B) trusts a field that anybody at the sender can type. A firm could then fill another firm's case list. (C) is right when the signature is not valid. This one is, so refusing it would lose a real alert. (D) shows one firm's machine and event to another firm. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 11, Key concepts](../step-11-companies-people-and-records/README.md#key-concepts)
 
-9. **D.** Business decisions are yours to make and defend. A is wrong: The agent challenges, never decides. B is wrong: they negotiate; you propose. C is wrong: no fixed price. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/).
+**9. B.** Mail has 100 checks at the brewery, and 97 were right. No other kind meets both parts of the rule. (A) picks the kind with no mistakes at the brewery. It lacks 60 checks, and mail is left out. (C) counts sign-in, where every answer was right. But 40 checks are too few, and those at other firms don't count. (D) counts machine, which has enough checks. But 109 of 120 is about 91 percent. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/)
 
-10. **D.** Behaviour under a drill is the proof. A is wrong: irrelevant. B is wrong: irrelevant. C is wrong: irrelevant. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**10. C.** The court's letter covers one break-in only. The rest has to go within 30 days, and the client should know what stays and why. (A) protects the records of the break-in, but also keeps data for which there is no reason any more. (B) is a good end for many contracts. But the records of the break-in would be gone from the provider, whom the court has asked. (D) is right when no court has asked for anything. Here it would destroy records that a court needs. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [EDPB guide for small business: controller or processor](https://www.edpb.europa.eu/sme-data-protection-guide/data-controller-data-processor_en)
 
 </details>
 
@@ -303,7 +367,7 @@ Be my teacher for this step. Play the board of the second company. Ask me what S
 - [ ] **ARTEX readiness:** the scorecard from docs/the-adversary.md, every behaviour detected, blocked or a dated gap.
 - [ ] **Second tenant:** Sentinel serving it, three-tenant suite passing.
 - [ ] **Drill:** timed incident end to end.
-- [ ] **Handover:** report, production-readiness assessment and one-page proposal.
+- [ ] **Handover:** report, security profile with gaps and action plan, production-readiness assessment and one-page proposal.
 - [ ] **Tenant isolation:** Sentinel's cross-tenant suite passes; nothing of Valmora's is visible to the test company, and nothing of theirs to Valmora.
 - [ ] **Defence:** a recorded project defence (up to five minutes) linked from `NOTES.md` ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)), and the milestone's AI-closed check recorded.
 - [ ] **Rails:** nothing in this step aimed outside `SCOPE.md`, no real data, and no block ignored or worked around. `NOTES.md` lists what was stopped: the scope guard's blocks (Claude Code), and the commands you refused or your settings denied (OpenCode), or "none".

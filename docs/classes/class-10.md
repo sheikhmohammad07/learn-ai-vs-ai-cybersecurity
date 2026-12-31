@@ -63,7 +63,7 @@
 
 > 🏦 **Valmora's ask:** A teller clicked a link last month; nothing happened, as far as anyone knows. Farah wants to know next time, within minutes, and to stop the program that shouldn't run before it does harm.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-20.html) and `NOTES.md`.
 
 ### In class
 
@@ -135,7 +135,7 @@ A harmless test payload run on a lab desktop raises an alert and a Sentinel case
 
 > 🏦 **Valmora's ask:** Valmora's riskiest day isn't a network attack; it's a convincing email to a teller and a leaked key in a repo. Farah wants the bank's email hard to spoof, its secrets out of its code, and someone watching what it depends on.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-21.html) and `NOTES.md`.
 
 ### In class
 
@@ -219,7 +219,7 @@ Mail claiming to be from Valmora's domain fails authentication unless it's genui
 
 > 🏦 **Valmora's ask:** Farah's team drowns in alerts and still misses the real one. She wants detections that catch the attacks that matter, few enough false alarms that people still read them, and an honest answer to whether the AI defender beats plain rules.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-22.html) and `NOTES.md`.
 
 ### In class
 

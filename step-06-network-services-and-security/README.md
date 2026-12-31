@@ -179,122 +179,177 @@ Be my teacher for this step. Ask me what users would notice first if DNS, DHCP o
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-06.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Branch desktops get no address, but the DHCP server at HQ is running. What is the most likely missing piece?
+> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. A default route on the desktops.
-- B. A DHCP relay on the branch router.
-- C. A DNS server for the branch.
-- D. An NTP source for the server and the branch
+#### Case 1: Bottles, labels and one list
 
-*Choose one.*
+> A winery in Talca has one router. VLAN 10 (10.7.10.0/24) is the office. VLAN 20 (10.7.20.0/24) holds the bottling machines. The bottling server is 10.7.30.5. A second server, 10.7.30.8, gives out IP addresses and collects the logs. The router relays DHCP requests from both VLANs to it.
+>
+> FROM-MACHINES filters what comes in from VLAN 20. No other list filters traffic. FOR-PAT names the addresses that may share the router's public address. For NAT, the interface of VLAN 10 is set as inside, and the internet interface as outside.
+>
+> The router sends log messages of severity 0 to 4. It reports a port change with %LINK-3-UPDOWN and %LINEPROTO-5-UPDOWN, and a blocked packet with %SEC-6-IPACCESSLOGP.
+>
+> ```text
+> ip access-list extended FROM-MACHINES
+>  10 permit tcp 10.7.20.0 0.0.0.255 host 10.7.30.5 eq 443
+>  20 deny   ip 10.7.20.0 0.0.0.255 10.7.0.0 0.0.255.255 log
+>  30 permit ip host 10.7.20.9 any
+>  40 deny   ip any any log
+>
+> ip access-list standard FOR-PAT
+>  10 permit 10.7.10.0 0.0.0.255
+>  20 permit host 10.7.20.9
+> ```
+>
+> **Constraints**
+>
+> 1. Machines may open connections only to the bottling server. The label machine, 10.7.20.9, may also open them to its maker on the internet.
+> 2. Office staff open SSH sessions (TCP 22) to the machines. A machine never opens a session to the office.
+> 3. The log server gets every message about a port change, and no severity level that this doesn't need. Blocked packets are read on the router.
 
-**2.** Which syslog severity is more serious: level 2 or level 5?
+**1.** A new machine in VLAN 20 is set to get its address by DHCP. It gets none. The office PCs do. Which change solves this? *Choose one.*
 
-- A. Level 2 (critical).
-- B. Level 5 (notification).
-- C. They are equally serious.
-- D. It depends on the device.
+- **A.** Line 15: permit udp 10.7.20.0 0.0.0.255 host 10.7.30.8 eq 67
+- **B.** Line 5: permit udp any eq 68 any eq 67
+- **C.** Line 45: permit udp any eq 68 any eq 67
+- **D.** On VLAN 20: ip helper-address 10.7.30.8
 
-*Choose one.*
+**2.** Since the list is in place, no SSH session from the office to a machine opens. Which line should be added? *Choose one.*
 
-**3.** An extended ACL permits staff to the web server on TCP 443 and has no other lines. What happens to staff traffic to the file server?
+- **A.** Line 15: VLAN 10, any source port, to VLAN 20, port 22
+- **B.** Line 15: VLAN 20, any source port, to VLAN 10, port 22
+- **C.** Line 15: VLAN 20, source port 22, to VLAN 10, established
+- **D.** Line 25: VLAN 20, source port 22, to VLAN 10, established
 
-- A. It is permitted, since nothing denies it.
-- B. It is denied by the implicit deny.
-- C. It is logged and permitted.
-- D. It is sent to the web server instead.
+**3.** The log server gets only some of the messages that it should get. Up to which severity should the router send? *Choose one.*
 
-*Choose one.*
+- **A.** 6, informational
+- **B.** 5, notifications
+- **C.** 3, errors
+- **D.** 7, debugging
 
-**4.** Where should an extended ACL usually be placed?
+**4.** The label machine can't reach its maker's website. The router shows:
 
-- A. As close to the destination as possible.
-- B. Only on the internet edge.
-- C. On every interface in both directions.
-- D. As close to the source as possible.
+```text
+show ip access-lists FROM-MACHINES (shortened)
+ 30 permit ip host 10.7.20.9 any (57 matches)
 
-*Choose one.*
+show ip nat translations | include 10.7.20.9
+ (no line)
+```
 
-**5.** Which SNMP version and level should Valmora use?
+What should the team do? *Choose one.*
 
-- A. SNMPv2c with a long community string.
-- B. SNMPv1 on the management VLAN only.
-- C. SNMPv3 with noAuthNoPriv.
-- D. SNMPv3 with authPriv.
+- **A.** Mark VLAN 20's interface as inside for NAT
+- **B.** Permit the maker's answers in FROM-MACHINES
+- **C.** Move line 30 above line 20 in FROM-MACHINES
+- **D.** Permit the address 10.7.20.9 in FOR-PAT
 
-*Choose one.*
+#### Single questions
 
-**6.** With PAT, how does the edge router tell apart replies for two inside hosts sharing one outside address?
+**5.** A shoe maker in Gaziantep moved its mail server at 09:00 today. The DNS record was changed at the same minute. Two hours later, some customers' mail still goes to the old server, which is running. The zone shows:
 
-- A. By the hosts' MAC addresses.
-- B. By the TTL of each packet.
-- C. By the port numbers in its translation table.
-- D. By sending each reply to both hosts and letting them sort it out.
+```text
+name                 TTL     type   value
+example.com.         86400   MX     10 mail.example.com.
+mail.example.com.    86400   A      203.0.113.25   (until 09:00: 198.51.100.20)
+```
 
-*Choose one.*
+What should the shoe maker do? *Choose one.*
 
-**7.** Which DSCP value marks voice for the priority queue?
+- **A.** Write 203.0.113.25 straight into the MX record
+- **B.** Lower the TTL of both records to 300 seconds now
+- **C.** Restart the shoe maker's own DNS server now
+- **D.** Let the old server take mail until 09:00 tomorrow
 
-- A. AF41 (34)
-- B. CS1 (8)
-- C. Best effort (0)
-- D. EF (46)
+**6.** A language school in Vinh turned on DHCP snooping on a classroom switch last night. This morning, no PC there gets an address. The school's one DHCP server, 0050.5600.00aa, is in the main building. The switch logs, again and again:
 
-*Choose one.*
+```text
+DHCP snooping: message dropped on untrusted port
+port Gi1/0/24, type DHCPOFFER, source MAC 0050.5600.00aa
 
-**8.** Why does accurate time matter to security?
+Gi1/0/24    description: uplink to main building
+```
 
-- A. Logs from different devices can only be put in order if their clocks agree.
-- B. Encryption keys expire faster when a device's clock is wrong.
-- C. DHCP leases need exact time to the millisecond.
-- D. OSPF refuses neighbours whose clocks differ.
+What should the technician do? *Choose one.*
 
-*Choose one.*
+- **A.** Shut down Gi1/0/24 and look for the device
+- **B.** Make the classroom ports trusted ports
+- **C.** Make Gi1/0/24 a trusted port
+- **D.** Turn DHCP snooping off for this VLAN
 
-**9.** In an IPsec site-to-site VPN, what does IKE phase 1 do?
+**7.** A water company in Antofagasta lets engineers sign in to its routers through a TACACS+ server. While that server runs, it must check and record every sign-in. Since yesterday, a new engineer has a local account on router R5. The sign-in there fails, and the log shows:
 
-- A. Builds a secure channel between the two peers to negotiate the rest.
-- B. Encrypts the user data between the sites.
-- C. Assigns addresses to the remote hosts, like DHCP does on a LAN, once the tunnel is up.
-- D. Compresses traffic to save bandwidth.
+```text
+R5: aaa authentication login default group tacacs+ local
 
-*Choose one.*
+11:20:04  R5       asks TACACS+ about user m.soto
+11:20:04  TACACS+  answers FAIL, no such user
+11:20:04  R5       access denied
+```
 
-**10.** DNS answers for internal names suddenly point to an unknown address. What should a defender suspect first?
+What should the company do? *Choose one.*
 
-- A. A broken OSPF neighbourship at the branch router
-- B. An expired NTP source.
-- C. A poisoned or rogue DNS or DHCP server.
-- D. A full syslog disk.
+- **A.** Repair the connection between R5 and the TACACS+ server
+- **B.** Write "local" before "group tacacs+" on R5
+- **C.** Set a new password for the local account on R5
+- **D.** Create the engineer's account on the TACACS+ server
 
-*Choose one.*
+**8.** A credit union in Concepcion finds that a customer list was copied with the account c.vidal. It wants to know from which session. Three devices have a record:
+
+```text
+VPN gateway   clock UTC, right                     12:16:10  VPN session opens, c.vidal
+switch        clock UTC-3, right                   09:09:30  meeting room: laptop signs in, c.vidal
+file server   clock UTC-3, five minutes ahead      09:12:40  list copied, c.vidal
+```
+
+What do these records show? *Choose one.*
+
+- **A.** The copy came before both sessions, so there is another one
+- **B.** The copy came after both, so either session is possible
+- **C.** The copy came after the laptop's sign-in, and before the VPN session
+- **D.** The copy came after the VPN session, and before the laptop's sign-in
+
+**9.** A hazelnut trader in Giresun links two offices across the internet. Nobody on the way may read the traffic. The routers at both ends must be OSPF neighbours over the link. OSPF sends its hellos to a multicast address. Which link fits? *Choose one.*
+
+- **A.** A remote access VPN client on every PC
+- **B.** A GRE tunnel between the routers, with a tunnel key
+- **C.** An IPsec tunnel with a crypto map for the two LANs
+- **D.** A GRE tunnel between routers, protected by IPsec
+
+**10.** A taxi call centre in Hai Phong has a line of 1,800 kbit/s. Voice has a priority queue of 540 kbit/s. Each call needs 90 kbit/s. When a seventh call begins, all calls crackle, but only while the line is full. Company policy gives voice at most a third of the line. What should be changed? *Choose one.*
+
+- **A.** Give voice packets a higher DSCP mark
+- **B.** Allow at most six calls at a time
+- **C.** Raise the voice queue to 630 kbit/s
+- **D.** Raise the voice queue to 600 kbit/s
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** DHCP Discover is a broadcast; routers don't forward it unless told to relay it (`ip helper-address`). A is wrong: desktops need an address before a route matters. C is wrong: DNS comes after addressing. D is wrong: time doesn't stop DHCP. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [dnsmasq manual](https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html).
+**1. B.** The machine has no address yet, so its request comes from 0.0.0.0 and falls to line 40. A line above that has to permit it from any source. (A) fits a machine that already has an address and renews it. The first request comes from 0.0.0.0. (C) is the right rule in the wrong place. Line 40 matches everything, so no line after it is ever read. (D) is the usual missing piece. But the router relays for both VLANs already, and the list drops the request before that. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Configure IP Access Lists](https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html)
 
-2. **A.** Lower numbers are more serious: 0 emergency, 2 critical, 5 notification, 7 debugging. B is wrong: 5 is less serious. C is wrong: the scale is ordered. D is wrong: the scale is standard. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**2. C.** The office's packets reach the machine, but its answers come in from VLAN 20 with source port 22, and line 20 drops them. Only packets of an open session may pass (constraint 2). (A) describes the way to the machine. Such packets never come in from VLAN 20, so the line would match nothing. (B) would let machines open sessions to the office, which is forbidden. The answers use port 22 as their source. (D) comes after line 20, which has dropped the packet already. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Configure Commonly Used IP ACLs](https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html)
 
-3. **B.** Every ACL ends with an implicit deny any. A is wrong: unmatched traffic is denied, not permitted. C is wrong: nothing logs it unless a line says so. D is wrong: ACLs filter; they don't redirect. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**3. B.** A port change is reported with severity 3 and severity 5. The router sends 0 to 4 today, so the second message is missing. (A) is right when the log server also collects blocked packets. They are read on the router (constraint 3). (C) sends less than today. It still covers %LINK-3-UPDOWN, but not %LINEPROTO-5-UPDOWN. (D) sends everything, with two levels that nobody needs there (constraint 3). *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Cisco: Configuring System Message Logs](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sys_mgmt/b_1712_sys_mgmt_9300_cg/configuring_system_message_logs.html)
 
-4. **D.** Extended ACLs match on source, destination and port, so filtering early saves bandwidth. Standard ACLs go near the destination. A is wrong: that is the rule for standard ACLs. B is wrong: internal zones need filtering too. C is wrong: that duplicates rules and invites mistakes. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**4. A.** The filter lets the packets through, and FOR-PAT names the machine. But NAT works only on packets from an inside interface, and only VLAN 10 has one. (B) treats the list as if it saw both directions. The answers come in from the internet side, where no list filters. (C) is right when line 20 catches the packets. That line stops only traffic to 10.7.0.0/16, and line 30 is counting. (D) is the usual cause when a translation is missing. Here line 20 of FOR-PAT permits the machine already. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Verify and Troubleshoot Basic NAT Connectivity](https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/221481-8605-13.html)
 
-5. **D.** authPriv gives both authentication and encryption. A is wrong: community strings travel in clear text. B is wrong: v1 has no security at all. C is wrong: that level has neither. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**5. D.** Other DNS servers may keep the old address for 86,400 seconds, which is 24 hours. Until then, some mail will go there. (A) doesn't work, because an MX record must hold a name. And the present records are right. (B) is right some days before a move. The copies that are out there were given a day, and they keep it. (C) clears nothing that matters. The old address is stored at the customers' providers. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [RFC 1034: Domain Names, Concepts and Facilities](https://www.rfc-editor.org/rfc/rfc1034.html)
 
-6. **C.** PAT maps inside address and port to the outside address and a unique port. A is wrong: MACs don't cross the router. B is wrong: TTL isn't used for this. D is wrong: replies go to one host. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page).
+**6. C.** The offer comes from the school's own server, over the uplink. After snooping is turned on, every port is untrusted until somebody marks it. (A) is right when an unknown server answers from a classroom port. This is the known server, and the port is the way to the main building. (B) would let a student's device play DHCP server, and the offers on the uplink would still be dropped. (D) brings the addresses back, but it removes the protection. Only one port is set wrongly. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Configuring DHCP](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/ip/b_1715_ip_9300_cg/configuring_dhcp.html)
 
-7. **D.** Expedited Forwarding is the standard mark for voice. A is wrong: AF41 is commonly for video. B is wrong: CS1 is often scavenger traffic. C is wrong: 0 gets no priority. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**7. D.** The server answered, and its answer was no. R5 asks its local list only when the server gives no answer at all. (A) is right when the request gets no answer. This one came within the same second. (B) would let the engineer in, but past the server, which must check and record every sign-in. (C) is right when the server is silent and the local sign-in still fails. Here R5 never looked at the local account. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Configuring Authentication](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/xe-17/sec-usr-aaa-xe-17-book/sec-cfg-authentifcn.html)
 
-8. **A.** Investigations line up events across devices; skewed clocks break the story (and certificates can fail too). B is wrong: key lifetimes aren't the main issue. C is wrong: leases tolerate skew. D is wrong: OSPF doesn't check clocks. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [chrony documentation](https://chrony-project.org/documentation.html).
+**8. A.** In UTC-3, the copy was at 09:07:40, the laptop signed in at 09:09:30, and the VPN session opened at 09:16:10. (B) adds the five minutes instead of taking them away. The copy would then be at 09:17:40. (C) takes 09:12:40 as it stands. The file server's clock is five minutes ahead. (D) needs a VPN session before 09:07:40. In UTC-3, it opened at 09:16:10. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [RFC 3227: Guidelines for Evidence Collection and Archiving](https://www.rfc-editor.org/rfc/rfc3227.txt)
 
-9. **A.** Phase 1 authenticates the peers and protects phase 2, which sets up the data tunnels. B is wrong: that is the phase 2 SAs' job. C is wrong: VPNs don't assign host addresses here. D is wrong: compression isn't IKE's job. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [strongSwan documentation](https://docs.strongswan.org/docs/latest/index.html).
+**9. D.** GRE can carry multicast such as OSPF's hellos, and IPsec encrypts the GRE packets. (A) is right for single people on the move. It makes no link between the routers. (B) carries OSPF, but everybody on the way can read it. A tunnel key only labels the tunnel. (C) encrypts the traffic between the LANs, and is enough with static routes. But it takes only the unicast traffic named in it, so the routers never become neighbours. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: GRE over IPsec](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr3-fwd/gre/gre-configuration-guide/m-gre-over-ipsec.html)
 
-10. **C.** Attackers poison name resolution or hand out their own DNS server via rogue DHCP. A is wrong: routing wouldn't change DNS answers. B is wrong: time doesn't change names. D is wrong: logging doesn't affect answers. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [dnsmasq manual](https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html).
+**10. B.** Seven calls need 630 kbit/s, and a third of the line is 600. The queue holds six calls (540), so the seventh must not start there. (A) helps when voice is not in the priority queue. It is there already, and the queue is too small. (C) fits seven calls exactly, but it is more than a third of the line. (D) goes up to the limit of the policy. The seventh call still lacks 30 kbit/s, and its missing packets hurt all calls. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Troubleshooting QoS Choppy Voice Issues](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/20371-troubleshoot-qos-voice.html)
 
 </details>
 

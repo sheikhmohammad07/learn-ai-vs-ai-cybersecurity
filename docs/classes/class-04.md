@@ -48,7 +48,7 @@
 
 > 🏦 **Valmora's ask:** Farah's auditors found branch routers sending logs nowhere, clocks ten minutes apart, and an access list that allowed "any any" at the bottom. She wants the services that make logs trustworthy, and traffic between sites encrypted.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-06.html) and `NOTES.md`.
 
 ### In class
 
@@ -126,7 +126,7 @@ A branch desktop gets its address from HQ through relay, resolves internal names
 
 > 🏦 **Valmora's ask:** Farah's team made 300 changes last year by hand and can't say who made half of them. She wants every change written down, checked by a machine, approved by a person and reversible in one step.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-07.html) and `NOTES.md`.
 
 ### In class
 

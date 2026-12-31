@@ -17,9 +17,11 @@ Panaversity writes every PCCD-F question. None is copied from, or rebuilt out of
 | Mirrors | Cisco CCNA 200-301 v2.0 | CompTIA SecAI+ (CY0-001) |
 | Questions | 100 | 60 |
 | Time | 120 minutes | 60 minutes |
-| Question type | Scenario questions, four options, one right answer | Scenario questions, four options, one right answer |
+| Question type | Scenario questions, four options, one right answer; several may share one case | Scenario questions, four options, one right answer; several may share one case |
 | Pass | 75 percent (75 of 100), and no domain below 60 percent | 75 percent (45 of 60), and no domain below 60 percent |
 | Scored | out of 500 | out of 500 |
+
+**Questions on a shared case.** Several questions may share one longer case: an organisation, its network or its AI system, and a few numbered constraints. A fact in the case then decides which answer is best, so read the case first, and look for that fact in each question. The book explains [how to answer them](https://agentfactory.panaversity.org/appendices/exams/case-based-questions/). This is Panaversity's own choice for PCCD-F. It says nothing about the question types in the CCNA or SecAI+ exam: read those on Cisco's and CompTIA's own pages.
 
 You may sit the papers on the same day or apart, in either order. Your PCCD-F score is the sum of the two papers, out of 1,000, and a passed score is added to your total in the [Official All Pakistan AI Talent Ranking](https://github.com/panaversity/learn-mcp/blob/main/RANKING.md). You hold PCCD-F once you have passed both papers.
 
@@ -48,7 +50,7 @@ The question counts follow the outside exams' published weights: CCNA v2.0's fiv
 
 ## How the bootcamp prepares you
 
-1. **Practice questions in every build step.** Ten scenario questions at the end of steps 1 to 33, each tagged with its paper and domain (`*PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).*`). Not graded. The [practice-questions skill](practice-questions.md) asks them one at a time, and your `NOTES.md` keeps a line of what you missed.
+1. **Practice questions in every step.** Ten scenario questions at the end of each step, about half of them on shared cases, each tagged with its paper and domain (`*PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).*`; step 28's are tagged *Bootcamp only*). Not graded. Answer them on [the step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/), or let the [practice-questions skill](practice-questions.md) ask them one at a time, and your `NOTES.md` keeps a line of what you missed.
 2. **Step 34: know the exams.** You build `tools/scorer/`, which scores any sitting by paper and domain, and `work/exam-map.md`, which maps each domain to your evidence.
 3. **Step 35: revise your weak domains.** A plan by domain, AI-closed drills on your own lab, and a pace drill.
 4. **Step 36: timed mocks and booking.** Two fixed mocks of each paper, sat once each under exam conditions, then the readiness gate and your booking.
@@ -62,7 +64,7 @@ The question counts follow the outside exams' published weights: CCNA v2.0's fiv
 | Paper S, Mock A | `step-36-timed-practice-and-booking/mock-s-a/` | 60 | 60 minutes |
 | Paper S, Mock B | `step-36-timed-practice-and-booking/mock-s-b/` | 60 | 60 minutes |
 
-Each follows its paper's domain counts exactly, shares no question with another mock or with the practice questions, and ends `answers.md` with a domain table. Sit each once, timed, before you have seen any of its questions: with the practice-questions skill (which shows nothing before the sitting starts and gives no verdict until it ends) or on paper. The mocks are Claude-written and their keys still need an expert check; if a key looks wrong after your sitting, raise an issue in the bootcamp repo.
+Each follows its paper's domain counts exactly, shares no question with another mock or with the practice questions, and ends `answers.md` with a domain table. Half of each mock is on shared cases: 50 questions on 14 cases in Paper N, 30 on 9 cases in Paper S. Sit each once, timed, before you have seen any of its questions: with the practice-questions skill (which shows nothing before the sitting starts and gives no verdict until it ends), on the mock's own page ([Paper N Mock A](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-a.html), [Paper N Mock B](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-b.html), [Paper S Mock A](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-a.html), [Paper S Mock B](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-b.html)) or on paper. Claude wrote the practice questions and the mocks, and wrote them anew on 30 December 2026 (the mocks are Version 2, so don't compare a score with one from a first version). AI readers answered them all without seeing the keys, and the questions they disagreed on or found faulty were repaired and answered again. No person has checked the keys yet; if a key looks wrong after your sitting, raise an issue in the bootcamp repo.
 
 ## The readiness gate
 

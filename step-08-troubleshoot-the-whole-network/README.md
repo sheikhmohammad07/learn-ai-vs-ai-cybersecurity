@@ -155,122 +155,189 @@ Be my teacher for this step. Pick one fault from the drill and ask me for the sy
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-08.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A user can ping the default gateway but not a server at HQ. Which approach fits best?
+> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Start at the physical layer on the user's cable and work upwards from there.
-- B. Reboot the user's switch first.
-- C. Check the server's application logs first.
-- D. Follow the path from the gateway towards the server.
+#### Case 1: The library opens at nine
 
-*Choose one.*
+> A public library in Torun has one branch. The branch router reaches the main library over a fast line, where it learns its routes by OSPF. A slow radio line stands by, with a static route.
+>
+> In the main library, the catalogue is at 10.20.0.80 and the DNS server at 10.20.0.53. At the branch, the readers' laptops use VLAN 20 with 10.20.8.0/24, and the staff use VLAN 30. The branch has two switches, SW-A and SW-B, joined by one trunk. The router hangs on SW-A.
+>
+> Last night, a contractor worked at the branch until midnight. The exhibit shows the state this morning. The library is open from 09:00 to 19:00.
+>
+> ```text
+> Router, routes to the main library
+>   O   10.20.0.0/16 [110/20] via 10.99.1.1, 09:12:40, GigabitEthernet0/0
+>   S   10.20.0.0/24 [200/0] via 10.99.2.1
+> Router, access list for what comes in from the readers
+>   10 permit tcp 10.20.8.0 0.0.0.63 host 10.20.0.80 eq 443
+>   20 permit udp 10.20.8.0 0.0.0.63 host 10.20.0.53 eq 53
+>   30 deny   ip any 10.20.0.0 0.0.255.255
+>   40 permit ip any any
+> Trunk between the switches       on SW-A   on SW-B
+>   VLANs allowed on the trunk     20,30     20,30
+>   VLANs allowed and also active  20,30     20
+> ```
+>
+> **Constraints**
+>
+> 1. If the fast line fails, the radio line must take over by itself.
+> 2. In the main library, readers may reach the catalogue and DNS, and nothing else.
+> 3. While the library is open, only a change that brings back a lost service is allowed, and it needs a technician's yes.
 
-**2.** Interfaces on both ends of a link show up/up, but OSPF stays in EXSTART. What is the most likely cause?
+**1.** Since this morning, the catalogue opens at the branch, but very slowly. Both lines are up. Which change repairs this? *Choose one.*
 
-- A. A wrong area number.
-- B. A shut interface.
-- C. An MTU mismatch.
-- D. Mismatched hello timers.
+- **A.** Give the routes from OSPF a distance of 90
+- **B.** Write the static route for 10.20.0.0/16
+- **C.** Give the static route a distance of 250
+- **D.** Take the static route out of the router
 
-*Choose one.*
+**2.** The laptop 10.20.8.23 opens the catalogue. The laptop 10.20.8.91 doesn't, but it can ping an address on the internet. Which change to the access list serves all the readers? *Choose one.*
 
-**3.** A host has IP 10.1.10.50/24 and gateway 10.1.11.1. What will happen?
+- **A.** In lines 10 and 20, use the wildcard 0.0.0.127
+- **B.** Move line 40 up, so that it stands before line 30
+- **C.** In lines 10 and 20, use the wildcard 0.0.0.255
+- **D.** After line 40, add two permits for the other laptops
 
-- A. It reaches everything, since the gateway is close.
-- B. It gets no IP address.
-- C. It reaches only the gateway.
-- D. It reaches local hosts but nothing off the subnet.
+**3.** The staff computers on SW-B have no network. On SW-A they work, and so do the readers on both switches. What is the repair? *Choose one.*
 
-*Choose one.*
+- **A.** Make VLAN 30 the native VLAN on both
+- **B.** Turn the staff ports of SW-B into trunks
+- **C.** Allow VLAN 30 on SW-B's trunk port
+- **D.** Create VLAN 30 on the switch SW-B
 
-**4.** Two hosts in the same VLAN on different switches can't talk; hosts on the same switch can. What is most likely wrong?
+**4.** A week later, all of this is repaired. At 10:30, the network agent compares the devices with the network record, and offers to set these three back to what the record says:
 
-- A. The hosts have wrong default gateways, so their frames never leave the VLAN.
-- B. OSPF isn't running.
-- C. The VLAN isn't allowed on the trunk between the switches.
-- D. DNS isn't working.
+```text
+no.  device         now               in the record     note
+1    SW-A port 3    no description    "info screen"     screen works
+2    router syslog  10.20.0.51        10.20.0.50        server moved to .51 last night,
+                                                        new messages arrive there
+3    SW-A port 12   VLAN 20           VLAN 30           loans desk, no staff
+                                                        network since 09:00
+```
 
-*Choose one.*
+What should the technician approve now? *Choose one.*
 
-**5.** Which command shows, in one line per interface, each interface's IP address and up/down status?
+- **A.** Nothing before 19:00
+- **B.** Only number 3
+- **C.** All three, one by one
+- **D.** Numbers 1 and 3
 
-- A. `show running-config`
-- B. `show ip interface brief`
-- C. `show ip route`
-- D. `show vlan brief`
+#### Single questions
 
-*Choose one.*
+**5.** A cold store in Tema copies its stock files to a server. Pings are fine, but the copies crawl. The two ends of the cable show:
 
-**6.** Branch users can reach HQ by IP but not by name. Which service do you check first?
+```text
+switch  Gi1/0/7   Full-duplex, 100Mb/s  (set by hand)
+                  4102 CRC, 812 runts, 0 late collisions
+server  eth0      Half-duplex, 100Mb/s  (auto)
+                  0 CRC, 0 runts, 913 late collisions
+```
 
-- A. DHCP
-- B. NTP
-- C. DNS
-- D. SNMP
+What should be done first? *Choose one.*
 
-*Choose one.*
+- **A.** Move the server to an unused switch port
+- **B.** Replace the cable between the switch and the server
+- **C.** Set the server to half-duplex by hand
+- **D.** Set the switch port to auto, like the server
 
-**7.** After a change, a new ACL line `deny ip any any` was added at the top. What breaks?
+**6.** A glove factory in Ipoh needs a range for 300 new scanners, which must reach a server at head office. Head office can't be changed this month. The plan says:
 
-- A. Only the traffic that wasn't already permitted by an earlier ACL on the router.
-- B. All traffic through that interface in that direction.
-- C. Nothing, since there is an implicit deny anyway.
-- D. Only management traffic.
+```text
+offices               10.44.16.0/22
+printers and servers  10.44.20.0/23
+route to the factory, set at head office:  10.44.16.0/21
+```
 
-*Choose one.*
+Which range should the scanners get? *Choose one.*
 
-**8.** Why compare your diagnosis with the agent's after the timed lab, not during it?
+- **A.** 10.44.18.0/23
+- **B.** 10.44.23.0/24
+- **C.** 10.44.22.0/23
+- **D.** 10.44.24.0/23
 
-- A. So the lab measures your own skill, and the comparison shows where AI helps.
-- B. Because the agent is not allowed to see the lab.
-- C. Because AI is usually wrong about networks, so its answers would lower your score.
-- D. So you can copy its answers into your notes.
+**7.** A ferry office in Gdynia reaches its server through a tunnel that nobody can change. Staff can sign in there, but each download of a passenger list hangs. Pings that may not be split show:
 
-*Choose one.*
+```text
+data in the ping   1373 bytes or more   no answer
+data in the ping   1372 bytes or less   answer
 
-**9.** A network change was pushed and then rolled back automatically. What should the fault report contain?
+sizes of the headers, in bytes
+  ICMP 8    IPv4 20    TCP 20
+```
 
-- A. Symptom, cause, fix, and proof it's healthy now.
-- B. Only the time it happened.
-- C. Only the name of the person who approved it.
-- D. Only the rollback command.
+The office router can limit how much data one TCP segment carries. Which is the highest limit that lets the lists through? *Choose one.*
 
-*Choose one.*
+- **A.** 1380 bytes
+- **B.** 1400 bytes
+- **C.** 1360 bytes
+- **D.** 1372 bytes
 
-**10.** Which first step suits a report that "nothing works" in a whole branch?
+**8.** A shipping agent in Takoradi has opened a second floor, 172.16.5.0/24. From there, pings to the server 10.8.1.10 at head office fail. A capture beside the server shows each request coming in and each reply going out. Head office's router shows:
 
-- A. Top-down: check the banking app's logs.
-- B. Bottom-up: check the branch router's uplink and power first.
-- C. Ask each user at the branch what they changed on their computer this morning.
-- D. Rebuild the branch router's configuration.
+```text
+S*   0.0.0.0/0 [1/0] via 198.51.100.1       (internet)
+S    172.16.4.0/24 [1/0] via 192.0.2.2      (branch, first floor)
+C    10.8.1.0/24 is directly connected, GigabitEthernet0/1
+```
 
-*Choose one.*
+What is missing? *Choose one.*
+
+- **A.** At head office, a route to 172.16.5.0/24 by 192.0.2.2
+- **B.** On the server, a rule that lets pings from outside in
+- **C.** At head office, a default route by 192.0.2.2 instead
+- **D.** At the branch, a route to 10.8.1.0/24 by head office
+
+**9.** A hotel in Kota Kinabalu has 240 Wi-Fi addresses for guests, with a lease of 8 days. In the holidays, about 110 new devices come every day and stay for one night. Since the third day, new guests get no address. Nothing can be bought or rebuilt before the holidays end. Tonight, the team clears all old leases. What else is needed, so that the problem doesn't come back in the holidays? *Choose one.*
+
+- **A.** Cut the lease to four days
+- **B.** Clear all leases again every Sunday
+- **C.** Cut the lease to one day
+- **D.** Double the addresses to 480
+
+**10.** At a print shop in Penang (UTC+8), router r1 lost its OSPF neighbour behind switch sw1. An AI agent read the logs and reports: "The switch port failed first. Replace its cable." The logs say:
+
+```text
+sw1  (local time)  02:06:20  Gi1/0/1 down
+sw1  (local time)  02:06:50  Gi1/0/1 up
+r1   (UTC)         18:04:01  OSPF neighbour 10.0.0.2 down, dead timer expired
+push (UTC)         18:03:25  r1: OSPF hello 10 to 5, dead 40 to 15
+```
+
+The neighbour is still down. What should the engineer try first? *Choose one.*
+
+- **A.** Restart OSPF on router r1
+- **B.** Set the dead timer on r1 to 60
+- **C.** Undo the push to router r1
+- **D.** Replace the cable at sw1
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** The gateway works, so layers 1 to 3 locally are fine; the fault is further along the path. A is wrong: the successful ping already proves the local physical layer. B is wrong: rebooting destroys evidence and guesses. C is wrong: the server may be fine; the path is unproven. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [Chapter 11: When the Worker Goes Wrong](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/).
+**1. B.** The static /24 is the longer match for 10.20.0.80, so the radio line carries the traffic. With the same /16 as OSPF, it loses on distance (200 against 110) and still stands by (constraint 1). (A) makes OSPF more trusted, but only against another route to the same /16. The /24 still wins. (C) is right when both routes have the same prefix and the static one has the lower distance. Distance is never compared between a /24 and a /16. (D) brings the speed back, but then nothing takes over when the fast line fails (constraint 1). *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Step 05, Key concepts](../step-05-routing-between-sites/README.md#key-concepts)
 
-2. **C.** Routers stuck in EXSTART or EXCHANGE usually disagree on MTU. A is wrong: a wrong area stops neighbours before EXSTART. B is wrong: a shut interface isn't up/up. D is wrong: timer mismatch prevents neighbourship entirely. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [FRRouting: OSPFv2](https://docs.frrouting.org/en/latest/ospfd.html).
+**2. C.** The wildcard 0.0.0.63 covers .0 to .63 only, so .91 falls through to line 30. The readers have a /24, and its wildcard is 0.0.0.255. (A) helps this laptop, and every address up to .127. The readers' network goes on to .254. (B) would open the catalogue too, but with it every other server of the main library (constraint 2). (D) names the right addresses in the wrong place. Line 30 has already dropped these packets. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Configure IP Access Lists](https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html)
 
-3. **D.** The gateway is outside the host's own subnet, so it can't be used. A is wrong: a gateway must be on the local subnet. B is wrong: the address is set; it's the gateway that's wrong. C is wrong: it can't reach that gateway at all. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**3. D.** SW-B allows VLAN 30 on the trunk, but the VLAN isn't active there, because the switch doesn't have it. Only VLAN 20 goes through. (A) changes only how frames of VLAN 30 are tagged. SW-B would still have no VLAN 30 to put them in. (B) is for a port that must carry several VLANs. A staff computer needs one, and it has to exist on the switch. (C) is right when 30 is missing from the list of allowed VLANs. It stands there on both sides. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Configure 802.1Q Trunking Between Catalyst Switches](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6000-series-switches/10599-88.html)
 
-4. **C.** Same-VLAN traffic across switches needs the trunk to carry that VLAN. A is wrong: gateways matter only for other subnets. B is wrong: same-VLAN traffic isn't routed. D is wrong: they'd fail by name, not by address. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**4. B.** The loans desk has lost its service, so number 3 is allowed at once (constraint 3). Number 1 can wait until the library is closed, and in number 2 the record is out of date. (A) is right when nothing is broken. Here the loans desk would stay without its network for the whole day. (C) trusts the record in every line. Number 2 would send the messages to an address that the server has left. (D) adds a change that brings back no service. The screen works without its description (constraint 3). *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Step 07, Key concepts](../step-07-the-network-as-code/README.md#key-concepts)
 
-5. **B.** It is the fastest first look at layers 1 to 3. A is wrong: too long for a first look. C is wrong: shows routes, not interface status. D is wrong: shows VLAN ports, not IPs. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [FRRouting user guide](https://docs.frrouting.org/en/latest/).
+**5. D.** The server negotiates, gets no answer from the fixed port, and falls back to half-duplex. Late collisions on one end and CRC errors on the other fit a duplex mismatch. (A) helps when the port itself is broken. This port does what it was told to do. (B) is right for CRC errors when both ends run the same duplex. Here the two ends don't agree. (C) writes down what the server already does. The other end would still be full-duplex. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Configure and Verify Ethernet 10/100/1000Mb Half/Full Duplex Auto-Negotiation](https://www.cisco.com/c/en/us/support/docs/lan-switching/ethernet/10561-3.html)
 
-6. **C.** Working IP with failing names points to name resolution. A is wrong: they already have addresses. B is wrong: time doesn't stop names (usually). D is wrong: monitoring doesn't resolve names. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**6. C.** The /21 covers 10.44.16.0 to 10.44.23.255. Offices take 16 to 19, printers and servers 20 and 21, so 22 and 23 are free, with 510 usable addresses. (A) lies inside the offices' /22, which runs from 16 to 19. (B) is free and inside the /21, but it holds only 254 hosts. (D) is free and large enough. But it lies just outside the /21, so head office has no way back to it. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Step 02, Key concepts](../step-02-address-plan-and-subnetting/README.md#key-concepts)
 
-7. **B.** ACLs are read top down and stop at the first match. A is wrong: the first line matches everything first. C is wrong: position matters; at the top it denies everything. D is wrong: it matches every packet. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**7. C.** The largest ping that gets through is a packet of 1372 + 8 + 20 = 1400 bytes. A TCP segment travels with 20 + 20 bytes of headers, so 1360 are left for data. (A) takes only one header of 20 bytes away. The packet needs both, IPv4 and TCP. (B) is the size of the whole packet that fits, with its headers. With 1400 bytes of data, the packet would have 1440. (D) takes the ping's data as the limit. But a TCP header is 12 bytes longer than an ICMP header, so the packet would have 1412 bytes. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [RFC 6691: TCP Options and Maximum Segment Size (MSS)](https://www.rfc-editor.org/rfc/rfc6691.html)
 
-8. **A.** The AI-closed lab proves the skill is yours; the comparison teaches how to work with AI. B is wrong: The agent runs the lab's commands. C is wrong: it is often fast and right; that's why the comparison is useful. D is wrong: copying defeats the purpose. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
+**8. A.** The reply to 172.16.5.x matches only the default route, so it leaves towards the internet. The second floor needs its own way back. (B) is right when the server stays silent. It answers each request. (C) would bring the replies back, and send all of head office's internet traffic to the branch. (D) is right when no request reaches head office. The capture shows them coming in. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Step 05, Key concepts](../step-05-routing-between-sites/README.md#key-concepts)
 
-9. **A.** A good report lets someone else follow and learn from it. B is wrong: time alone explains nothing. C is wrong: blame isn't a report. D is wrong: the command is one part of the fix. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Chapter 11: When the Worker Goes Wrong](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/).
+**9. C.** An address stays taken until its lease ends, so 8 days need 8 x 110 = 880 addresses. With one day, guests of today and yesterday hold about 220, and 240 are enough. (A) still needs about 4 x 110 = 440 addresses. (B) works when the addresses last for a week. Here 240 are gone on the third day after each clearing. (D) helps when each guest stays for a few days. With 8-day leases, even 480 are gone in the fifth day. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [RFC 2131: Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131.html)
 
-10. **B.** When everything fails at one site, the shared lower layers are the likely cause. A is wrong: the app isn't the shared point. C is wrong: users didn't break the router. D is wrong: rebuilding before diagnosing loses evidence. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Chapter 11: When the Worker Goes Wrong](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/).
+**10. C.** In UTC, the port went down at 18:06:20, two minutes after the neighbour. The push came 36 seconds before the loss, and it changed timers that both routers must share. (A) starts the search for the neighbour again with the same timers, which still don't match. (B) changes one timer to a third value. Before the push, the two routers agreed on 10 and 40. (D) follows the agent, which compared 02:06 with 18:04 as if both clocks were the same. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Step 05, Key concepts](../step-05-routing-between-sites/README.md#key-concepts)
 
 </details>
 

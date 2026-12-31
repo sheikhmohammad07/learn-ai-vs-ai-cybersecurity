@@ -52,7 +52,7 @@
 
 > 🏦 **Valmora's ask:** Farah, Valmora's CISO, will let you near her bank only once you've signed what you will and won't do, written down exactly what you may touch, and shown her that your AI assistant physically can't go anywhere else.
 
-**Before class 1, at home:** instructions 1 to 5. **In class:** the rest, except instruction 10 (OpenCode), which you do at home before you use OpenCode in the lab, and before step 13 at the latest. **Using only OpenCode?** Set it up at home first, as instruction 1 says, and do instruction 10's tests in place of instruction 8.
+**Before class 1, at home:** instructions 1 to 5. **In class:** the rest, except instruction 10 (OpenCode), which you do at home before you use OpenCode in the lab, and before step 13 at the latest. **Using only OpenCode?** Set it up at home first, as instruction 1 says, and do instruction 10's tests in place of instruction 8. After the step, answer [its practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-00.html).
 
 **1. Start the step.** Fork this repo on GitHub, clone your fork with GitHub Desktop, then open your fork's folder in your agent ([how, for each one](../working-with-your-agent.md)). **With Claude Code,** create a Claude project for the bootcamp with that folder added, and open a thread for Step 00 in the Code tab. You add OpenCode in instruction 10. **With OpenCode only,** do sections 1 to 4 of [Set up OpenCode](../set-up-opencode.md) now, then open a session for Step 00 on that folder.
 
@@ -132,7 +132,7 @@ Every check in `NOTES.md` passes: the readiness checks, the pledge signed, the s
 
 > 🏦 **Valmora's ask:** Farah's first question to any engineer is simple: "When a customer opens our app, what actually crosses the wire?" She wants you able to answer it from a capture, not from memory, and every router managed over an encrypted line from day one.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-01.html) and `NOTES.md`.
 
 ### In class
 

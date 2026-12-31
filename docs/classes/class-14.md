@@ -36,6 +36,7 @@
 - [TheHive documentation](https://docs.strangebee.com/): Go further: a dedicated case-management server
 - [MISP documentation](https://www.misp-project.org/documentation/): its JSON event format, which you export indicators in
 - [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework): the framework you map controls to
+- [NIST CSF 2.0: Quick-Start Guide for Organizational Profiles](https://doi.org/10.6028/NIST.SP.1301): how to compare today's security with the security you want
 - [ISO/IEC 27001](https://www.iso.org/standard/27001): the security management standard
 - [State Bank of Pakistan: Enterprise Technology Governance and Risk Management Framework](https://www.sbp.org.pk/bprd/2017/C5.htm): the worked example: the State Bank of Pakistan's technology risk framework
 
@@ -54,7 +55,7 @@
 
 > 🏦 **Valmora's ask:** Farah wants to sleep. She wants Sentinel to handle the first hour of anything that happens at night, wake a person only for what needs one, and never change a system without that person's yes.
 
-**In class:** instructions 1 to 5. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 5. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-31.html) and `NOTES.md`.
 
 ### In class
 
@@ -132,7 +133,7 @@ Over a replayed night, Sentinel opens, investigates and proposes for every real 
 
 > 🏦 **Valmora's ask:** When the rival bank was robbed, it took them three days to say what happened. Farah wants Valmora to know in an hour, tell the regulator on time, and show any auditor, with evidence, that the bank's controls work.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-32.html) and `NOTES.md`.
 
 ### In class
 
@@ -174,10 +175,26 @@ Read the Hargreaves Lansdown section of docs/real-cases.md first, and docs/readi
 Help me structure the post-mortem: timeline, what went well, what didn't, causes in systems and processes (never people), and actions with owners. I'll write the conclusions myself.
 ```
 
-**7.** Map the controls and answer the auditor.
+**7.** Map the controls, find what is missing, and answer the auditor. The map comes first.
 
 ```text
-Create governance/control-map.md linking each control built in this bootcamp to ISO 27001 Annex A, NIST CSF 2.0 functions and my regulator's framework, with the evidence file in my fork for each. Add a risk register. Then answer governance/auditor-questionnaire.md question by question, each answer linking to evidence. Mark any question where we have no evidence.
+Create governance/control-map.md linking each control built in this bootcamp to ISO 27001 Annex A, NIST CSF 2.0 functions and my regulator's framework, with the evidence file in my fork for each. Add a risk register.
+```
+
+Now compare the bank's security today with the security it needs. Change any outcome in the table that doesn't belong there, then fill in the targets and the priorities yourself, before you ask your agent about them. A target isn't always 5: choose the level that fits the risk, the regulator's rules and what the bank can pay for, and write one line on why.
+
+```text
+Write governance/security-profile.md, as NIST's quick-start guide for Organizational Profiles describes (https://doi.org/10.6028/NIST.SP.1301). Make a table of the 12 outcomes of NIST CSF 2.0 that matter most to Valmora, with at least one from each of the six functions. Copy each outcome's number and wording from the framework itself (https://doi.org/10.6028/NIST.CSWP.29), not from memory. Fill in the Current Profile only from my fork: what we do today, a rating from 1 (not started) to 5 (done and tested), and the evidence file or "no evidence". Leave the target, the priority and the reason of each outcome empty, and stop. I fill them in.
+```
+
+```text
+I've filled in the targets and the priorities in governance/security-profile.md. Challenge any that doesn't fit the risk register, but don't change it. Then list the five biggest gaps and draft an action plan: for each action its priority, its owner (a role at Valmora, not a real person), its deadline and what it needs. I decide what goes into the plan.
+```
+
+Then face the auditor.
+
+```text
+Write the 15 questions that an auditor would ask Valmora, based on my regulator's framework, in governance/auditor-questionnaire.md, and show them to me. After my yes, answer them one by one, each answer linking to evidence. Mark any question where we have no evidence, and link it to its gap in governance/security-profile.md if it has one.
 ```
 
 **8. AI-closed check.** Given an incident timeline with AI closed, say what should have happened in the first fifteen minutes that didn't, and why. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
@@ -192,7 +209,7 @@ Use the work-checker skill on step-32-incident-response-and-governance. Then run
 
 ### Done today when
 
-The drill runs from first alert to closure inside its time box, with the kill switch used, evidence captured with a chain of custody, notifications drafted on time and a post-mortem written; and every answer in the auditor's questionnaire links to real evidence in your fork.
+The drill runs from first alert to closure inside its time box, with the kill switch used, evidence captured with a chain of custody, notifications drafted on time and a post-mortem written; every answer in the auditor's questionnaire links to real evidence in your fork, or says that there is none; and you can name the bank's five biggest gaps and what closes each one.
 
 ---
 

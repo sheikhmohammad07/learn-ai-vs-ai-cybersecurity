@@ -22,6 +22,7 @@
 
 - [MITRE ATT&CK](https://attack.mitre.org/): the new sector's likely attacks
 - [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework): the client's control map
+- [NIST CSF 2.0: Quick-Start Guide for Organizational Profiles](https://doi.org/10.6028/NIST.SP.1301): the client's gaps, which your proposal answers
 - [NIST SP 800-115: technical guide to security testing](https://csrc.nist.gov/pubs/sp/800/115/final): the report
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework): the AI risk section of your assessment
 
@@ -39,7 +40,7 @@
 
 > 🏦 **Valmora's ask:** Farah has referred you to a friend who runs a hospital group. The hospital wants what Valmora has: a network that holds, a 24/7 AI defender, and a proposal it can take to its board.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-33.html) and `NOTES.md`.
 
 ### In class
 
@@ -81,10 +82,14 @@ Add my capstone company to Sentinel as a new tenant, connect its lab through its
 Run a timed incident on the capstone company: Sentinel first, me approving, my runbook adapted to the sector. Record the timeline, the evidence and the notifications.
 ```
 
-**7.** Assess production readiness and write the proposal.
+**7.** Find the client's gaps, assess production readiness and write the proposal. The profile comes first, as in step 32: you set the targets and the priorities. Your capstone company is invented, so its profile can stand in your public fork. A real client's profile lists its weak places, so it belongs in a private place that the client agrees to.
 
 ```text
-Help me draft capstone/production-readiness.md (uptime target, on-call plan, monthly running cost from the gateway's logs and Cloudflare and Neon pricing, data-protection duties, what is untested) and capstone/proposal.md, one page: monthly operating cost, subscription price, service levels, data-protection duties and known limits. I set the price and the promises; you check my numbers.
+Write capstone/security-profile.md for my capstone company, in the form of governance/security-profile.md from step 32: 12 outcomes of NIST CSF 2.0 that matter most to this sector and its crown jewel, with at least one from each of the six functions, and their numbers and wording copied from the framework itself. Fill in the Current Profile as the company is now, after my fixes, only from evidence in capstone/. Leave the targets and the priorities empty, and stop. When I've filled them in, challenge them, list the gaps and draft the action plan with me.
+```
+
+```text
+Help me draft capstone/production-readiness.md (uptime target, on-call plan, monthly running cost from the gateway's logs and Cloudflare and Neon pricing, data-protection duties, what is untested) and capstone/proposal.md, one page: monthly operating cost, subscription price, service levels, data-protection duties, known limits and the three gaps from the action plan to close first. I set the price and the promises; you check my numbers.
 ```
 
 **8. Go further (optional, not graded).** Package the bridge as you would for a client.
@@ -105,7 +110,7 @@ Use the work-checker skill on step-33-capstone-secure-another-company. Then run 
 
 ### Done today when
 
-The new company's lab runs; its top attacks were found and fixed with tests and detections; Sentinel serves it with the cross-tenant suite passing; the timed drill ran end to end; and a non-technical board member could read the proposal and decide.
+The new company's lab runs; its top attacks were found and fixed with tests and detections; Sentinel serves it with the cross-tenant suite passing; the timed drill ran end to end; and a non-technical board member could read the proposal, see which gaps to close first, and decide.
 
 ---
 

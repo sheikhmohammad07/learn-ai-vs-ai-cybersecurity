@@ -11,7 +11,7 @@ For learners taking **AI vs. AI** in a class. Two pages, two jobs: this page, on
 2. **Set up your computer** before class 1 ([Set up your computer](set-up-your-computer.md)): Docker, WSL2 on Windows, your fork cloned, and your agent opened on your fork's folder. Claude Code and OpenCode are equal partners, and you set up both in Step 00 (without a paid Claude plan, OpenCode alone is enough). Step 00's instructions 1 to 5 download several gigabytes, so do them at home on a good connection.
    ⚠️ Read [Claude may switch models while you work](when-claude-switches-models.md) too: its safety checks sometimes flag allowed security work, and this page says what to do. [Set up OpenCode](set-up-opencode.md) too: you may use it for every step, and we recommend it as the best agent for the security work ([why](set-up-opencode.md#why-opencode-is-our-pick-for-security-work)).
 3. **Bring to every class:** your laptop charged, the lab images already pulled, and your fork synced (**Sync fork**, then **Pull origin**).
-4. **Know how a class runs:** 15 minutes of explanation with AI closed, then you build: each step in its own thread, every command approved and explained, your design call committed first. You finish at home ([semester edition](semester-edition.md)).
+4. **Know how a class runs:** 15 minutes of explanation with AI closed, then you build: each step in its own thread, every command approved and explained, your design call committed first. You finish at home ([semester edition](semester-edition.md)): the rest of the step, its ten practice questions and `NOTES.md`. Half of the practice questions are on shared cases, where a fact in the case decides which answer is best ([how to answer them](https://agentfactory.panaversity.org/appendices/exams/case-based-questions/)). Answer them on [the step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/), which keeps the case on the screen beside its questions, or with the [practice-questions skill](practice-questions.md).
 5. **Know how you are graded:** per step out of 10 against the public rubric, seven recorded defences, an AI-closed check each milestone, and the rails, which fail the bootcamp if broken ([SUBMITTING.md](../SUBMITTING.md)).
 6. **Get help** in an [issue](https://github.com/panaversity/learn-ai-vs-ai-cybersecurity/issues), never with a secret or anything from a real system.
 
@@ -83,7 +83,7 @@ Steps 33. [Workspace](classes/class-15.md). Submit milestone 7 after it.
 
 ### After the last class
 
-Steps 34 to 36 at home: know the exams, revise your weak domains, sit the timed mocks, then PCCD-F. A pass on Paper N is your signal to book CCNA, and on Paper S to book SecAI+ ([PCCD-F exam guide](pccd-f-exam-guide.md)).
+Steps 34 to 36 at home: know the exams, revise your weak domains, sit the four timed mocks, each on its own page, on paper or with the skill, then PCCD-F. A pass on Paper N is your signal to book CCNA, and on Paper S to book SecAI+ ([PCCD-F exam guide](pccd-f-exam-guide.md)).
 
 ## Words you'll hear
 

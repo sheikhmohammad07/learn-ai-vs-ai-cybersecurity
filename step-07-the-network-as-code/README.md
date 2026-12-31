@@ -177,122 +177,177 @@ Be my teacher for this step. Ask me what I check before a change reaches the net
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-07.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The agent proposes a firewall change that looks right. What should happen before it is applied?
+> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. The agent applies it and watches for complaints.
-- B. A second AI agent reviews and agrees with it, and then it is applied automatically.
-- C. It is applied at night when traffic is low.
-- D. An automatic check proves the network's intents still hold, then a person approves.
+#### Case 1: Twelve depots, one record
 
-*Choose one.*
+> A bus company in Konya has twelve depots, each with one router. A central record holds all networks and settings. Every night at 02:00, a script builds the twelve configurations from the record and loads them, one depot after the other. A depot that fails its health check gets its old version back, and the run stops.
+>
+> An AI agent may read the record and propose changes to it. In all depots, staff use 10.30.0.0/17 and guests use 10.30.128.0/17. The ticket servers are in 10.9.1.0/24. The first buses need the network at 05:00.
+>
+> **Constraints**
+>
+> 1. The nightly run always covers all twelve depots, and it replaces whatever is on the routers.
+> 2. In an emergency, the engineer on call may change a router by hand. A change to the record needs the yes of the duty lead, who can be reached day and night.
+> 3. Guests never reach the ticket servers.
+> 4. All depots exchange data with each other from 05:00.
 
-**2.** What makes NetBox a source of truth rather than just documentation?
+**1.** At 22:40, the engineer on call repairs the router of depot 7 by hand. Buses run again. What else has to happen? *Choose one.*
 
-- A. It is stored in the cloud, so engineers can reach it from anywhere.
-- B. It draws network diagrams.
-- C. Only senior engineers can edit it.
-- D. Configurations are generated from it, so the network follows the record.
+- **A.** Save the router's running configuration as its startup configuration
+- **B.** Get the duty lead's yes tonight, and put the change in the record
+- **C.** Write a ticket, so that the day team adds the change to the record
+- **D.** Ask the agent to note the change for the next weekly review
 
-*Choose one.*
+**2.** Staff need the ticket printer service on 10.9.1.20, TCP port 9100. The agent proposes line 15, and the check says no:
 
-**3.** In controller-based networking, what is separated from the devices?
+```text
+  10 permit tcp host 10.30.4.9 host 10.9.1.10 eq 443
++ 15 permit tcp 10.30.0.0 0.0.255.255 host 10.9.1.20 eq 9100
+  20 deny   ip any 10.9.1.0 0.0.0.255
+  30 permit ip any any
 
-- A. The control plane, which decides where traffic goes.
-- B. The data plane, which forwards packets at line rate.
-- C. The power supply, for redundancy.
-- D. The management VLAN, for security.
+FAIL  guests never reach 10.9.1.0/24
+```
 
-*Choose one.*
+What should be done with the proposal? *Choose one.*
 
-**4.** Which data format do most network REST APIs return?
+- **A.** Give line 15 the wildcard 0.0.63.255
+- **B.** Give line 15 the wildcard 0.0.127.255
+- **C.** Move line 15 to a place below line 20
+- **D.** Let the check accept port 9100 for guests
 
-- A. JSON
-- B. CSV
-- C. PDF
-- D. YAML only
+**3.** Version 58 changes the settings of the tunnels between depots. A depot on 58 can't reach a depot on 57. At 02:30, the engineer reads:
 
-*Choose one.*
+```text
+02:00  depots 1 to 4   version 58 loaded, health check passed
+02:16  depot 5         version 58 loaded, health check failed
+02:18  depot 5         version 57 is back
+02:18  run stopped     depots 6 to 12 still on 57
+```
 
-**5.** Batfish reports that after a change a guest host can reach the ATM controller. What is the right next step?
+Nobody knows yet why depot 5 failed. What is the best plan for the morning? *Choose one.*
 
-- A. Apply it and add a monitoring alert.
-- B. Ask the agent whether the report is a false alarm and apply it if so.
-- C. Reject the change and fix the line that opened the path.
-- D. Apply it but only on one branch first.
+- **A.** Put depots 1 to 4 back on version 57
+- **B.** Load version 58 on depot 5 once more, then go on with 6 to 12
+- **C.** Leave all the depots as they are until the cause is found
+- **D.** Load version 58 on depots 6 to 12, and leave depot 5 out
 
-*Choose one.*
+#### Case 2: Two assistants for the ferries
 
-**6.** Why does `network/apply.ts` check OSPF neighbours and a ping after each router?
+> A ferry operator in Rach Gia has twelve switches and two AI assistants for its network team. One model runs on a server of the company. The other is an outside service, which the security lead has approved. Neither can change a switch.
+>
+> The ticket gates on the pier work only on Saturdays and Sundays. All port counters are set to zero every Monday at 06:00.
+>
+> **Constraints**
+>
+> 1. Passwords, keys and customers' names stay inside the company. Switch names, port names and private addresses may go to the outside service.
+> 2. The company's own model can take 300 lines of text at a time. The outside service has no such limit in daily work.
+> 3. An assistant's advice is a proposal. The person on shift compares it with what the devices show.
 
-- A. So it can roll back as soon as a change breaks something.
-- B. So it can measure the change's speed.
-- C. So Batfish can learn from the result and improve its model.
-- D. So the routers save their configuration.
+**4.** A link has failed again and again since midnight. The log has 2,400 lines, with switch names, port names, times and private addresses. The first failure is at line 40. The team wants help to find a pattern from the first failure to the last. What should it send? *Choose one.*
 
-*Choose one.*
+- **A.** The whole log in one piece, to the company's own model
+- **B.** The whole log, to the outside service
+- **C.** The last 300 lines, to the company's own model
+- **D.** The whole log and all configurations, to the outside service
 
-**7.** What does an MCP server give the agent that a long prompt with pasted data doesn't?
+**5.** On a Thursday, the team gives an assistant the port counters of all switches. The prompt says: "List the ports that nobody uses, so that we can shut them. One port per line." The answer names 41 ports, and three of them belong to the ticket gates. How should the team change its request? *Choose one.*
 
-- A. Permission to change any device.
-- B. Live, structured tools it can call, with described inputs.
-- C. A copy of the whole network in its memory, kept in sync.
-- D. A guarantee that its answers are correct.
+- **A.** Ask for a short reason behind each port
+- **B.** Ask it to act as a careful network engineer
+- **C.** Ask for a table with switch, port and speed
+- **D.** Send the counters as they stand on a Sunday evening
 
-*Choose one.*
+**6.** On a Monday, an assistant writes: "Port Gi1/0/7 has 1,096 CRC errors. Replace the cable today." The person on shift finds two readings of this port:
 
-**8.** Which statement about AI in network operations is closest to this step's approach?
+```text
+Sunday 22:00   1204 CRC errors   full duplex, 1 Gbit/s at both ends
+Monday 16:00   1096 CRC errors   full duplex, 1 Gbit/s at both ends
+```
 
-- A. AI should never touch configurations.
-- B. AI should apply changes because it is faster than people.
-- C. AI drafts and diagnoses; checks and a person decide.
-- D. AI should replace the change process.
+What should the person do? *Choose one.*
 
-*Choose one.*
+- **A.** Set speed and duplex by hand at both ends
+- **B.** Leave the cable, as the errors are getting fewer
+- **C.** Change the network card at the other end
+- **D.** Replace the cable today, as the assistant says
 
-**9.** Every config change is a commit in Git. What does that give an auditor?
+#### Single questions
 
-- A. Proof the change was correct.
-- B. Who changed what, when, and why, with the exact diff.
-- C. Encryption of the configs at rest, with keys per device.
-- D. Automatic rollback without a script.
+**7.** A hospital group in Kayseri lets an AI agent draft network changes. Selin asked it for a new route at one clinic. The route also carries the clinic's X-ray images. All automatic checks pass, and the clinic needs it by Friday. Today is Tuesday. Selin is the duty lead. The network owner is away until Monday and has named Baris in writing as deputy.
 
-*Choose one.*
+```text
+what the change touches       who approves (never the author)
+labels, comments              any member of the team
+routing at one site           the duty lead
+a path for patient data       the network owner, or a deputy named in writing
+```
 
-**10.** Which phrase best describes intent-based networking?
+Whose approval does this change need? *Choose one.*
 
-- A. Typing each command on each device according to what you intend.
-- B. Stating what the network must do, and letting checks and tools make the devices match.
-- C. Letting users choose their own VLANs.
-- D. Using AI to guess what users want.
+- **A.** That of any colleague of Selin's in the team
+- **B.** The network owner's own, on Monday
+- **C.** Baris's, as deputy of the network owner
+- **D.** Selin's, as duty lead for this one site
 
-*Choose one.*
+**8.** An observatory in Vicuna watches its routers from a server in the valley. The server asks each router for its values every five minutes. A link was down for 40 seconds last night, and nobody saw it. The radio path to the server loses single packets now and then. Every such failure must reach the server. The routers have memory to spare. What fits best? *Choose one.*
+
+- **A.** Faster polling
+- **B.** SNMP informs
+- **C.** Syslog over UDP
+- **D.** SNMP traps
+
+**9.** A rice mill in Long Xuyen uses an Ansible playbook to set VLANs, the time server and the log server on four switches. It is the second run this month. The result is:
+
+```text
+PLAY RECAP ***********************************
+sw1  : ok=5  changed=1  unreachable=0  failed=0
+sw2  : ok=5  changed=0  unreachable=0  failed=0
+sw3  : ok=0  changed=0  unreachable=1  failed=0
+sw4  : ok=3  changed=1  unreachable=0  failed=1
+```
+
+On which switches is there still work to do? *Choose one.*
+
+- **A.** sw2 and sw3
+- **B.** Only sw4
+- **C.** sw2, sw3 and sw4
+- **D.** sw3 and sw4
+
+**10.** A bakery chain in Valparaiso has 60 shops, each with an internet line, one router and one switch. It has no data centre and no servers. Shop staff can only plug in a cable. A replaced device should fetch its settings by itself, and two engineers want one view of all shops. No rule forbids keeping settings with a provider. Which way of management fits? *Choose one.*
+
+- **A.** Playbooks from an engineer's laptop
+- **B.** SSH to each device, with a saved copy
+- **C.** A management service in the cloud
+- **D.** A controller on the chain's own premises
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** AI proposes, a check proves, a person decides. A is wrong: users shouldn't be the test. B is wrong: agreement isn't proof. C is wrong: timing reduces impact; it doesn't check correctness. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
+**1. B.** At 02:00, the script loads what the record says (constraint 1). Without the change in the record, the fault is back before the first bus. (A) protects the change from a restart of the router. The nightly run replaces it all the same. (C) is good practice when the next run is days away. Here the run comes before the day team. (D) keeps a trace for later, but the record would still hold the old setting tonight. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Key concepts](#key-concepts)
 
-2. **D.** If configs come from the data, the data can't drift from reality without a diff. A is wrong: location doesn't make it the truth. B is wrong: diagrams are a by-product. C is wrong: permissions don't make data authoritative. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [NetBox documentation](https://netboxlabs.com/docs/netbox/).
+**2. B.** With 0.0.255.255, the line covers all of 10.30.0.0/16, and guests too. 0.0.127.255 ends at 10.30.127.255, which covers all staff and no guest. (A) ends at 10.30.63.255. The check would pass, but staff in the upper half of 10.30.0.0/17 could not print. (C) makes the check pass, but line 20 then stops the staff as well. (D) changes the rule to fit the mistake. Guests may not reach any ticket server (constraint 3). *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Cisco: Configure IP Access Lists](https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html)
 
-3. **A.** A controller makes decisions centrally; devices keep forwarding. B is wrong: devices still forward. C is wrong: not a networking plane. D is wrong: VLANs aren't planes. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**3. A.** At 05:00, all depots must reach each other (constraint 4). Only one version everywhere does that, and 57 is known to work in all twelve. (B) repeats a step that has failed for an unknown reason. If it fails again, the same split is there and less time is left. (C) is the calm choice when old and new versions work together. Here depots 1 to 4 would be cut off from the other eight. (D) leaves depot 5 alone on version 57, out of reach for the other eleven. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [What good looks like](#what-good-looks-like)
 
-4. **A.** REST APIs mostly exchange JSON objects. B is wrong: rarely used for APIs. C is wrong: not a data format for APIs. D is wrong: YAML is used for config files more than API responses. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [NetBox documentation](https://netboxlabs.com/docs/netbox/).
+**4. B.** The log holds nothing that must stay inside (constraint 1). The pattern runs over all 2,400 lines, and only the outside service can take them at once. (A) is eight times what this model can take (constraint 2). (C) keeps everything in the house. But the log may go out, and these lines leave out the first failure. (D) gives more context, but configurations hold passwords and keys, which must stay inside. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [The AI Agent Factory: Can this data go in?](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/can-this-data-go-in/)
 
-5. **C.** A failed intent blocks the change. A is wrong: alerting after the fact accepts the hole. B is wrong: a model's opinion doesn't overrule a check. D is wrong: a hole in one branch is still a hole. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Batfish documentation](https://batfish.readthedocs.io/en/latest/).
+**5. D.** On a Thursday, the counters go back only to Monday, and the gates were closed since then. On Sunday evening, they show almost a full week with the weekend. (A) helps a person to check the list. But the reason would be "no traffic", and in this data that is true. (B) can change the tone and the depth of an answer. It adds no traffic that the data doesn't show. (C) is a matter of form. The list would hold the same three gates. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [The AI Agent Factory: Claims, evidence, assumptions](https://agentfactory.panaversity.org/how-ai-works/critical-thinking/claims-evidence-assumptions/)
 
-6. **A.** Health checks after each step limit how far a bad change spreads. B is wrong: speed isn't the point. C is wrong: Batfish works on configs, not live results. D is wrong: saving is separate. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Batfish documentation](https://batfish.readthedocs.io/en/latest/).
+**6. D.** The counter went back to zero on Monday at 06:00. So all 1,096 errors of the second reading are new, made in ten hours. The two ends agree on speed and duplex, so the cable is the first suspect. (A) is right when the two ends don't agree. They show the same speed and duplex. (B) compares the two numbers as if they covered the same time. The first one took almost a week, and the second one ten hours. (C) is a later step, when a new cable has not helped. A cable is cheaper and quicker to change. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Cisco: Troubleshoot Switch Port and Interface Problems](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
 
-7. **B.** MCP exposes tools; the read-only token limits what they can do. A is wrong: access is whatever the token allows; here, read-only. C is wrong: it queries on demand. D is wrong: no tool guarantees correctness. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Chapter 17: Building Connectors](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/).
+**7. C.** X-ray images are patient data, so the last line of the table counts. The owner is away and has named Baris in writing. (A) is enough for labels and comments. The author is out of the question here, but the change is more than a label. (B) is allowed too, but it comes after Friday. The table gives a deputy the same right. (D) fits a route at one site that carries no patient data. And Selin asked for the change, so somebody else must approve it. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [The AI Agent Factory: Decide what it may do](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/envelope-brief-permissions/)
 
-8. **C.** The discipline is the same as for people, with a machine check in front. A is wrong: that wastes AI's speed at drafting and diagnosing. B is wrong: speed without checks is how outages spread. D is wrong: the process is what makes AI safe. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
+**8. B.** The router sends an inform by itself, and sends it again until the server confirms it. So one lost packet doesn't hide a failure. (A) finds more failures, and sees the state only at the moment of each poll. A short failure can still fall between two polls. (C) sends each message once too, without a confirmation. (D) come at once too, but nobody confirms them. If the radio path loses one, it is gone. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Cisco: Configuring SNMP Support](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html)
 
-9. **B.** History and diffs answer the audit question; tests answer correctness. A is wrong: history isn't proof of correctness. C is wrong: Git doesn't encrypt. D is wrong: rollback still needs a process. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
+**9. D.** Ansible never reached sw3. On sw4, one task failed, and the tasks after it did not run. (A) takes changed=0 for a problem. On sw2, all five tasks found the settings already right. And sw4 is missing. (B) looks only for the word "failed". On sw3 nothing failed, because nothing was tried. (C) has the right two, but adds sw2, where nothing was left to change. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Ansible: Error handling in playbooks](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_error_handling.html)
 
-10. **B.** Intent is the goal written so a machine can check and enforce it. A is wrong: that is manual configuration. C is wrong: that isn't what intent means. D is wrong: intent is written by the owner, not guessed. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**10. C.** The devices reach the service over the shop's internet line and get their settings there. The chain needs no server of its own. (A) repeat a change well on devices that they can reach. A new device in a shop can't be reached before it has settings. (B) is enough for a few devices that rarely change. With 120, there is no common view, and a new device has no settings yet. (D) gives one view as well, and keeps the settings in the house. But the chain has nowhere to run it. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Cisco Meraki: Meraki Cloud Architecture](https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_Cloud_Architecture)
 
 </details>
 

@@ -62,7 +62,7 @@
 
 > 🏦 **Valmora's ask:** Farah knows most break-ins end at the directory, where one over-privileged account opens everything. She wants passwords that resist guessing and a directory where no single account is a master key.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-17.html) and `NOTES.md`.
 
 ### In class
 
@@ -134,7 +134,7 @@ Your sign-in resists small-scale guessing (lockout and rate limits fire, hashes 
 
 > 🏦 **Valmora's ask:** Farah has to take your findings to the board and to the regulator. She needs a report that a non-technical director understands in the first page and a fixer can act on in the rest, with proof that what you reported is really fixed.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-18.html) and `NOTES.md`.
 
 ### In class
 
@@ -206,7 +206,7 @@ The report's first page would let Farah brief the board, every finding has evide
 
 > 🏦 **Valmora's ask:** In the rival bank's robbery, the attackers got onto a staff desktop and walked straight to the payments server. Farah wants a network where getting one desktop gets you almost nothing.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-19.html) and `NOTES.md`.
 
 ### In class
 

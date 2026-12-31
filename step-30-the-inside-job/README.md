@@ -178,122 +178,169 @@ Be my teacher for this step. Play an employee with a good excuse for skipping th
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-30.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** What does maker-checker prevent?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Two people approving the same change by mistake on the same day.
-- B. One person preparing and approving the same powerful change.
-- C. Staff working at night.
-- D. Customers changing their own limits.
+#### Case 1: Chlorine for half a city
 
-*Choose one.*
+> Banyu Randu supplies water to Semarang, Indonesia. Each pumping station has a limit for the chlorine that its pumps may add. Stations 3 and 5 feed one pipe, so their limits always change together. One person prepares a change of a limit, and another approves it.
+>
+> Sari and Bagus are engineers. Both may prepare changes, and Bagus may also approve them. Dewi leads operations and approves most changes. This week, Dewi is on leave, and Sari is the deputy. Yusuf looks after the computer accounts. An AI Worker writes a change when an engineer asks for it.
+>
+> Last year, the pumps' own log counted 318 changes. The approval system holds 312, each with two different people. Reviewed emergency access covers six more.
+>
+> ```text
+> Drill on a copy of the system. Yusuf plays a dishonest employee.
+> 16:02  Yusuf sets a new password for Sari's account
+> 16:03  Yusuf sets a new password for Bagus's account
+> 16:05  change 88 prepared from Sari's account
+> 16:06  change 88 approved from Bagus's account
+> ```
+>
+> **Constraints**
+>
+> 1. The person who prepared a change never approves it. A change by the Worker counts as prepared by the person who asked.
+> 2. A deputy has the right to approve. The person on leave has no rights until they are back.
+> 3. In an emergency, an engineer may act alone for 60 minutes, for a reason written down first. Somebody who had no part in it reviews each use.
 
-**2.** A CISO tries to approve their own limit change. What should happen?
+**1.** Bagus asks the Worker for a lower limit at Station 2, and the Worker files the change. It should start today. Who should approve it? *Choose one.*
 
-- A. It is allowed, since the CISO is senior.
-- B. It is allowed with a comment.
-- C. It is refused; maker-checker applies to every role.
-- D. It is logged and allowed.
+- **A.** Sari, from engineering
+- **B.** Yusuf, from computer accounts
+- **C.** Dewi, from operations
+- **D.** Bagus, from engineering
 
-*Choose one.*
+**2.** Sari reviews last night's use of the emergency right:
 
-**3.** What makes break-glass access safe to have?
+```text
+02:10  Bagus opens emergency access: "chlorine too low at Station 3"
+02:14  Bagus raises the limit at Station 3
+02:16  Bagus raises the limit at Station 5
+02:58  Bagus sets Station 5 back to its old limit
+03:02  Bagus sets Station 3 back to its old limit
+03:24  emergency access ends
+```
 
-- A. It is kept secret from all staff, so an attacker can't learn it exists and target it.
-- B. It is logged, time-limited, needs a reason and is reviewed by someone else.
-- C. It never expires.
-- D. Only the person who used it reviews it.
+What should Sari look into first? *Choose one.*
 
-*Choose one.*
+- **A.** The end of access at 03:24
+- **B.** The change at Station 5
+- **C.** The change at Station 3
+- **D.** The missing call to Dewi
 
-**4.** Which counts as insider risk?
+**3.** Look at the drill. Which control would have stopped Yusuf before change 88 went through? *Choose one.*
 
-- A. A phishing email from outside the bank that tricks a staff member into giving a password.
-- B. A port scan from the internet.
-- C. A fake worker hired with AI-written answers, using legitimate access.
-- D. A vulnerable web library.
+- **A.** The owner's yes for each new password of an account
+- **B.** A check that maker and approver are not one account
+- **C.** A mail to Dewi's deputy each evening with all approvals
+- **D.** A second person's yes for each new account or role
 
-*Choose one.*
+**4.** An auditor asks if any limit was changed by one person alone last year. What should Dewi's team answer? *Choose one.*
 
-**5.** Why alert on admin actions rather than all user actions?
+- **A.** "None, because each change that we hold had two people"
+- **B.** "A few in emergencies, and one that we can't explain yet"
+- **C.** "Six against the rules, since only one person made them"
+- **D.** "Six in emergencies, and all the others had two people"
 
-- A. User actions can't be logged.
-- B. Admins ask to be watched.
-- C. It is cheaper to store.
-- D. Admin actions carry most power, so watching them protects most for least noise.
+#### Single questions
 
-*Choose one.*
+**5.** At a museum in Nafplio, Greece, a ticket price was set to zero one evening. Three people know the password of the account "desk1". The director wants to know who did it. The records show:
 
-**6.** An insider tries to disable the alert before acting. What should catch it?
+```text
+door     18:05  last badge out, all but one
+door     21:50  Nikos still inside, badge out at 23:10
+remote   22:11  desk1 signs in from outside, over the internet
+shop     22:14  desk1 sets ticket price to 0 (remote session)
+```
 
-- A. Nothing; disabled alerts are silent.
-- B. The customer's bank statement, which shows the transfers that went through unchecked.
-- C. The firewall.
-- D. Disabling a control is itself an admin action that raises an alert.
+What do these records support? *Choose one.*
 
-*Choose one.*
+- **A.** A stranger, as the session came from outside
+- **B.** Somebody inside who had come in without a badge
+- **C.** Nikos, the only one in the museum at 22:14
+- **D.** Somebody with desk1's password, over the internet
 
-**7.** What is segregation of duties?
+**6.** At a coffee exporter in Rubavu, Rwanda, a second person approves every payment: about 240 a day, at seven seconds each. Six wrong payments got through last year. All six went to a supplier whose bank account had just been changed. About nine payments a day are of that kind. The others repeat earlier ones, and the system refuses a higher amount. What should the exporter change? *Choose one.*
 
-- A. Splitting a powerful task so no single person controls it end to end.
-- B. Giving everyone admin rights.
-- C. Separating the network into VLANs so each department's traffic stays apart.
-- D. Keeping staff in different offices.
+- **A.** Let the second person approve one supplier at a time
+- **B.** Let a third person approve every payment as well
+- **C.** Make the second person spend two minutes on each one
+- **D.** Send only new or changed accounts to the second person
 
-*Choose one.*
+**7.** A ship broker on Chios, Greece, has a rule that looks for false remote workers. In June, it warns about Mara, a developer. The reviewer puts the warning beside the firm's records:
 
-**8.** Who should review a break-glass use?
+```text
+warning                                   record
+laptop is not at the contract's address   HR, April: Mara moved to Vancouver,
+                                          new address checked with papers
+works from 18:00 to 02:00 Greek time      in June, Vancouver is 10 hours
+                                          behind Greece
+remote control tool on the laptop         the firm's own help desk tool;
+                                          3 sessions, 3 matching tickets
+```
 
-- A. The person who used it.
-- B. Nobody, if it was used in a genuine emergency.
-- C. The model, automatically.
-- D. Someone other than the person who used it.
+What should the reviewer do? *Choose one.*
 
-*Choose one.*
+- **A.** Block the account until Mara proves who they are
+- **B.** Ask Mara's manager if Mara seems real on video
+- **C.** Close the warning, and name these records in it
+- **D.** Leave it open, and watch Mara's work for a month
 
-**9.** Why treat a stolen staff account as an insider threat?
+**8.** A clinic in Makassar gives two doctors emergency access to patient records, for one hour, with a written reason and an alert. On Sunday the clinic's sign-in service failed for three hours. Both doctors were there, but neither could open a record. What should the clinic change? *Choose one.*
 
-- A. The attacker has the same legitimate access the staff member had.
-- B. Stolen accounts can't be used.
-- C. Staff accounts have no rights of their own, so a stolen one can't move any money.
-- D. It is an external threat only.
+- **A.** Keep a sealed account that works without that service
+- **B.** Ask for the written reason after the emergency, not before
+- **C.** Let emergency access last for four hours, not for one
+- **D.** Give emergency access to two more doctors at weekends
 
-*Choose one.*
+**9.** At a private college in Malang, one finance clerk can both prepare and send the salaries until a new system comes in four months. A wrong payment of up to 120 million rupiah a month could go unnoticed. The policy says: "The head of a department may accept a risk of their department that can cost up to 500 million rupiah in all. Above that, the rector does. The security officer gives advice." Who should sign for this risk? *Choose one.*
 
-**10.** What makes insider controls fair to honest staff?
+- **A.** The security officer, with an end date
+- **B.** The clerk and the head of finance together
+- **C.** The head of finance, with an end date
+- **D.** The rector, with an end date
 
-- A. They apply to everyone by structure, not by suspicion of individuals.
-- B. Only new staff are checked.
-- C. Only staff from certain high-risk teams are checked, so most people are left alone.
-- D. Staff are secretly recorded.
+**10.** A travel agency on Santorini has an AI Worker that prepares refunds. A manager signs in to a page and presses "approve". The page then calls the payment service with the Worker's account. The auditor sees this:
 
-*Choose one.*
+```text
+refund  prepared by   approved by   amount
+5101    svc-worker    svc-worker    420
+5102    svc-worker    svc-worker    1,150
+5103    svc-worker    svc-worker    60
+```
+
+What should the agency change? *Choose one.*
+
+- **A.** Store with each approval which manager was signed in
+- **B.** Let the Worker write the manager's name in a note
+- **C.** Give the page a second service account for approvals
+- **D.** Let the managers sign a printed list every Friday
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** It is segregation of duties in practice. A is wrong: that's the point of it. C is wrong: unrelated. D is wrong: a different control. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [ISO/IEC 27001](https://www.iso.org/standard/27001).
+**1. A.** Sari is the deputy this week, so Sari may approve (constraint 2). Bagus asked for the change and counts as its maker (constraint 1). (B) had no part in it, but nobody gave them the right to approve a limit. (C) approves most changes, but is on leave this week and has no rights until they are back. (D) may approve changes that somebody else has asked for. The Worker only wrote down what Bagus wanted. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [The rails](#the-rails)
 
-2. **C.** No role is above segregation of duties. A is wrong: seniority doesn't remove the control. B is wrong: a comment isn't a second person. D is wrong: logging isn't approval. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/).
+**2. A.** Emergency access may last 60 minutes (constraint 3), so it should have ended at 03:10. The time limit didn't work, or somebody changed it. (B) isn't in the written reason. But the two stations feed one pipe and always change together, and it was set back. (C) had no second person, but that is what emergency access is for. It fits the reason and was undone. (D) would matter if a rule asked for a call. This one asks for a written reason and a review. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
-3. **B.** Emergency access must be visible. A is wrong: secrecy isn't safety. C is wrong: it must expire. D is wrong: self-review defeats the point. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework).
+**3. A.** Yusuf used the accounts of two real people, and nobody asked these two. With a new password only after the owner's yes, Yusuf can't get in alone. (B) is worth having, but it would have passed here: the two accounts have different names. (C) would have shown it in the evening, some hours after the change went through. (D) is right when somebody invents a second person. No account or role in this log is new. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
-4. **C.** Insiders have legitimate access, however they got it. A is wrong: outside attacker. B is wrong: outside attacker. D is wrong: a software flaw. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Anthropic: Detecting and countering misuse of AI (August 2025)](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025).
+**4. D.** 312 + 6 = 318, which is every change that the pumps counted. The six were made alone, as the rule for emergencies allows, and each was reviewed. (A) looks only at the approval system, which can't show a change that went around it. (B) sounds careful, and would be right if emergency access covered only five. Here every change is explained. (C) counts the emergencies as breaches. An engineer may act alone then (constraint 3). *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
-5. **D.** Focus monitoring where power is. A is wrong: they can. B is wrong: not the reason. C is wrong: cost isn't the main reason. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
+**5. D.** The change came in over the internet, with a password that three people know. The records don't show which person used it, or where they sat, so the report should stop there and say so. (A) goes too far, because the records show only the way in. Three members of staff know the password, and they can also sign in over the internet. (B) would fit a change made at the desk while the door log shows nobody. This one came over the internet. (C) goes too far. Nikos was in the building, but the session came over the internet, and nothing links the two. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
-6. **D.** Tampering with controls must be monitored. A is wrong: that's the gap to close. B is wrong: too late. C is wrong: unrelated. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
+**6. D.** With nine payments a day, the second person has time to check the new account with the supplier. All six mistakes were of that kind. (A) makes the work faster, not better. A changed account would still be one line among many. (B) adds another tired pair of eyes. A third person would have the same 240 a day. (C) takes 480 minutes, a full day of eight hours, and spends nearly all of it on payments that repeat. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Step 22, Key concepts](../step-22-detection-engineering/README.md#key-concepts)
 
-7. **A.** A governance control, checked by auditors. B is wrong: the opposite. C is wrong: that's network segmentation. D is wrong: physical location isn't it. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [ISO/IEC 27001](https://www.iso.org/standard/27001).
+**7. C.** Each of the three signs has a record that explains it. In Vancouver, those hours are 08:00 to 16:00. (A) is right when the signs stay unexplained and the access is dangerous. Here it would punish an honest move. (B) adds an opinion, and a video call can be faked. The records already answer the question. (D) puts a person under watch although nothing is left to find out. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
-8. **D.** Independent review. A is wrong: self-review. B is wrong: emergencies still need review. C is wrong: a person must own it. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework).
+**8. A.** Emergency access went through the same service that had failed. It needs a way of its own, still sealed, with an alert and a review. (B) saves a minute for somebody who can sign in. These doctors couldn't. (C) helps when a long emergency runs out of time. Here access never began. (D) is right when nobody with the right is there. Two were, and four would have failed too. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
-9. **A.** Controls must assume an account may not be its owner. B is wrong: they can. C is wrong: they have rights. D is wrong: it acts from inside. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework).
+**9. C.** 4 x 120 million = 480 million, which is under 500. It is the finance department's own risk, and it ends with the new system. (A) knows the risk best, but gives advice under this policy and doesn't accept risks for others. (B) lets the person whom the control should watch take part in accepting the gap. (D) is right above 500 million. Four months come to 480. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [NIST Cybersecurity Framework 2.0 (PDF), Govern](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)
 
-10. **A.** Structure, not suspicion. B is wrong: selective. C is wrong: selective. D is wrong: not the approach. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/).
+**10. A.** People do approve, but the record can't show it. The page knows which manager has signed in, and that is the fact to keep. (B) puts a name there, but it comes from the Worker, whose work is being checked. (C) makes the two columns differ, but a service account still doesn't say which person agreed. (D) gives names, but days after the money has gone, and a list doesn't show who pressed the button. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Sentinel: the architecture: The rules Sentinel lives by](../docs/sentinel-architecture.md#the-rules-sentinel-lives-by)
 
 </details>
 

@@ -192,122 +192,164 @@ Be my teacher for this step. Pick one weakness that I found in the practice app.
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-16.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** What is the right fix for SQL injection?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Escaping every quote in the input before it is added to the query string.
-- B. Blocking the word SELECT.
-- C. Parameterised queries that separate code from data.
-- D. Hiding the error messages.
+#### Case 1: Tickets for the island boats
 
-*Choose one.*
+> Inishgal Ferries in Ireland sells boat tickets on its website. An outside firm wrote the site. One Monday, a tester reported three holes. On the timetable page, the browser sends a field `o`. It holds the harbour that a visitor typed, in English or Irish, whole or in part. The code puts it straight into the database query. The staff's refund form has an injection hole too. On the ticket page, anybody who is signed in can open any ticket by changing its number.
+>
+> A family can share one account. One adult holds it, and each member has a sign-in of their own. On Thursday the new code went live. On Friday the tester repeated the three requests, with the same sign-in as before.
+>
+> ```text
+>                  sent to          first test          Friday
+> 1 timetable      public address   403 from firewall   403 from firewall
+> 2 refund form    inner address    200, all refunds    200, no refunds
+> 3 ticket page    inner address    200, other's ticket 302, to the sign-in page
+> ```
+>
+> **Constraints**
+>
+> 1. The outside firm changes the code only on Thursdays.
+> 2. The web firewall checks only what comes through the public address. The ticket offices use the inner address, which leads straight to the server.
+> 3. The holder sees every ticket in the family's account. Other members see only their own.
+> 4. Refunds may wait up to two weeks. The company can switch single pages off by itself.
 
-**2.** A user changes the id in a URL and sees another customer's statement. Which class is this?
+**1.** How should Thursday's new code handle the field `o`? *Choose one.*
 
-- A. Cross-site scripting.
-- B. Broken access control.
-- C. SQL injection.
-- D. A denial-of-service.
+- **A.** Match it to a fixed list of names
+- **B.** Bind it to the query as a parameter
+- **C.** Escape its quotes before it joins the query
+- **D.** Run the query as a user who can only read
 
-*Choose one.*
+**2.** What should the company do on that Monday about the hole in the refund form? *Choose one.*
 
-**3.** Why is hiding a link in the UI not an access-control fix?
+- **A.** Switch the form off until Thursday
+- **B.** Leave the form on, and read its log every evening
+- **C.** Block such requests with a rule in the web firewall
+- **D.** Put the refund form behind a second sign-in
 
-- A. Hiding links breaks the design.
-- B. The server must still refuse the request if it is made directly.
-- C. Links can't be hidden reliably in every browser, so users may still click them.
-- D. It slows the page down.
+**3.** Which check should the server make before it shows a ticket? *Choose one.*
 
-*Choose one.*
+- **A.** The person owns the ticket, or holds the account it is in
+- **B.** The person knows the ticket's long and random number
+- **C.** The person's own name is the name on the ticket
+- **D.** The person belongs to the account that the ticket is in
 
-**4.** Which pair of controls best stops cross-site scripting?
+**4.** For which holes do the tester's results show that the new code works? *Choose one.*
 
-- A. Output encoding and a Content-Security-Policy.
-- B. Blocking the word 'script' in all input fields, in any upper or lower case
-- C. A longer session timeout.
-- D. Rate limiting the login.
+- **A.** For the timetable and the refund form
+- **B.** For the refund form, and no other
+- **C.** For all three of the holes
+- **D.** For the refund form and the ticket page
 
-*Choose one.*
+#### Single questions
 
-**5.** Why run web attacks only against Juice Shop and the lab portal?
+**5.** A community radio station in Sousse has a page for each show. Presenters write the text in a small editor, with bold words, lists and links, and listeners see it that way. A tester found that a script in such a text runs in the listeners' browsers. What should the page's code do with these texts? *Choose one.*
 
-- A. They are faster to scan.
-- B. Other sites block ZAP.
-- C. They are yours; attacking other sites is a crime.
-- D. They have more bugs.
+- **A.** Clean them with a sanitizer that keeps a few tags
+- **B.** Encode them for HTML at the place where they are shown
+- **C.** Refuse a text when the word "script" appears in it
+- **D.** Send a policy that lets only the station's scripts run
 
-*Choose one.*
+**6.** A university in Baguio wants the browser to stop a foreign script, even when a page's code lets one in. A tester put a harmless inline script into a page:
 
-**6.** A web firewall rule blocks an attack but the code is still vulnerable. What is the risk?
+```text
+Header:   Content-Security-Policy-Report-Only:
+          script-src 'self'; report-uri /csp
+Browser:  the inline script ran
+/csp:     1 report today: inline script, script-src
+          0 other reports in the last 30 days
+```
 
-- A. None; the firewall is enough.
-- B. A small change to the attack, or a regressed rule, reopens the hole.
-- C. The firewall will slow the site to a stop if it also has to block injections forever.
-- D. The code can't be fixed later.
+What should the team change? *Choose one.*
 
-*Choose one.*
+- **A.** Add the university's own address to script-src
+- **B.** Send it in the header that enforces it
+- **C.** Watch the reports for another 30 days first
+- **D.** Stop allowing inline scripts in this policy
 
-**7.** What does ffuf help a tester find?
+**7.** An airline's office in Clark has an AI assistant. Its answers go to three places. A tester gave a test passenger the name `<b>Rosa</b>` and asked for the bookings of that day:
 
-- A. SQL injection payloads sent to every form on the site, one after another
-- B. Weak TLS ciphers.
-- C. Hidden paths and parameters by trying many names.
-- D. Open network ports.
+```text
+Chat window      Passenger: <b>Rosa</b>
+Printed list     Passenger: <b>Rosa</b>
+Evening e-mail   Passenger: Rosa   (in bold)
+```
 
-*Choose one.*
+Where does the team have to change something, so that such a name can't do harm? *Choose one.*
 
-**8.** A test for an injection fix should do what?
+- **A.** Where the program puts the answer into the e-mail
+- **B.** In the filter that reads the staff's questions
+- **C.** In the instructions that the model is given
+- **D.** Where the program puts the answer into the chat window
 
-- A. Send the injection and assert it no longer works.
-- B. Check the firewall is on.
-- C. Count the lines of code changed.
-- D. Confirm the scanner is quiet on the next run, since it found the original.
+**8.** An online shop for olive oil in Zarzis reads its web log. Staff may open all orders, and customers only their own.
 
-*Choose one.*
+```text
+time   address        signed in     request                 result
+09:14  203.0.113.9    nobody        search, SQL words x412  403, 0 KB
+09:20  192.0.2.44     customer 71   order 5210 (of 71)      200, 9 KB
+09:21  192.0.2.44     customer 71   order 5211 (of 64)      200, 9 KB
+09:31  198.51.100.3   customer 64   order 5211 (of 64)      200, 9 KB
+09:40  198.51.100.8   staff 3       order 5211 (of 64)      200, 9 KB
+```
 
-**9.** Why read output encoding, not input filtering, as the main XSS defence?
+Which line should the team follow up first? *Choose one.*
 
-- A. Input can't be filtered at all.
-- B. Filtering is slower.
-- C. Encoding blocks SQL injection too.
-- D. Safety depends on where the input is output.
+- **A.** The line of 09:21
+- **B.** The line of 09:31
+- **C.** The line of 09:14
+- **D.** The line of 09:40
 
-*Choose one.*
+**9.** A water company in Bacolod lets an AI agent run a scanner on its own test site. The scanner reports an injection hole in the report page, because its test input made the page wait.
 
-**10.** sqlmap is run with `--batch` against the lab portal. What does `--batch` do?
+```text
+Scanner:    test input, answer after 5.0 seconds
+By hand:    normal input, 5 tries: 4.8 to 5.3 seconds
+            test input,   5 tries: 4.9 to 5.2 seconds
+Code:       the input is bound as a parameter
+```
 
-- A. Attacks in larger batches for speed.
-- B. Sends results to a central server.
-- C. Limits it to safe payloads only, so nothing it sends can damage the target app.
-- D. Answers its prompts automatically so the agent isn't left waiting.
+What should the team do with this result? *Choose one.*
 
-*Choose one.*
+- **A.** Close it as a false alarm, with this evidence
+- **B.** Report it as proven, and fix it in the code
+- **C.** Keep it open until the scanner finds nothing
+- **D.** Add a firewall rule, and fix the code later
+
+**10.** A trade union in Limerick has an injection hole in one form field, the member number. The number always has six digits. The code will be fixed in May. Until then, a firewall rule refuses any request on the site with the words "select" or "union". Each week it stops 40 honest letters from members. In a retest, an attack without either word got through. What should the rule do until May? *Choose one.*
+
+- **A.** Refuse more words of this kind on the whole site
+- **B.** Refuse the two words in the member number field only
+- **C.** Only log the two words, and refuse nothing
+- **D.** Let only six digits pass in the member number field
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** Parameterisation means input can never be read as SQL. A is wrong: escaping is fragile and often bypassed. B is wrong: keyword blocking misses most payloads. D is wrong: hiding errors hides the symptom, not the hole. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**1. B.** The field holds a value that people type in many forms. Bound as a parameter, it can never change the query, whatever is in it. (A) is right for a column to sort by, which can't be bound. Here people type parts of names in two languages, so a list would refuse honest searches. (C) leaves the value inside the query's text. Escaping by hand is easy to get wrong. (D) limits the harm as a second layer. The query could still be changed to read other tables. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
 
-2. **B.** The server didn't check the record belonged to the user. A is wrong: no script is involved. C is wrong: no query is injected. D is wrong: nothing is overloaded. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**2. A.** The staff's requests never pass the web firewall (constraint 2), and refunds can wait until Thursday (constraint 4). (B) is right when a form can't be missed and nothing can block the attack. Refunds can wait, and a log shows harm only afterwards. (C) is the usual way to buy time. Here the requests take the inner address, so the rule would never see them. (D) keeps some people out, but the hole stays open to everyone who passes. If it needs new code, it also comes on Thursday at the earliest (constraint 1). *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP Virtual Patching Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Virtual_Patching_Cheat_Sheet.html)
 
-3. **B.** Access control is enforced on the server, not in the browser. A is wrong: not the reason. C is wrong: they can be hidden, but it's beside the point. D is wrong: not the reason. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**3. A.** Constraint 3 gives two ways in: a member's own ticket, and every ticket for the holder. (B) makes guessing hard, and is a good extra. But a number can be passed on, and it doesn't say who may see the ticket. (C) is right when each person has an account alone. Here it would stop the holder from opening the children's tickets. (D) is right when all members may see everything. Here a member would see the other members' tickets too. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP IDOR Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html)
 
-4. **A.** Encode what you output, and restrict what scripts may run. B is wrong: filters are bypassed with other tags and encodings. C is wrong: timeouts don't stop XSS. D is wrong: rate limits don't stop XSS. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**4. B.** Only request 2 reached the code both times, and its result has changed. The firewall stopped request 1, and request 3 went to the sign-in page, so the ticket check never ran. (A) counts a request that the firewall stopped before and after. It never met the old code or the new. (C) counts every answer that shows no data. A test proves a fix only when it reaches the code. (D) takes the 302 for a refusal. The server only asked the tester to sign in again, which says nothing about a member who is signed in. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Testing targets](#testing-targets)
 
-5. **C.** Scope is the line between testing and crime. A is wrong: speed isn't the reason. B is wrong: not the reason. D is wrong: not the reason. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/).
+**5. A.** The listeners must see bold words, lists and links, so some tags have to stay. A sanitizer keeps those and takes out whatever can run. (B) is right for text without any formatting. Here listeners would see the tags as letters. (C) stops an honest text about film scripts, and misses script that comes in without that word. (D) is a good second layer in the browser. The unsafe text would still be in the page. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 
-6. **B.** Defence in depth: the code fix is primary, the firewall a backstop. A is wrong: edge rules are bypassable. C is wrong: not the main risk. D is wrong: it can be fixed. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**6. B.** The policy already forbids inline scripts, as the report shows. But this header only reports. For 30 days it reported none of the site's own scripts, so nothing should break. (A) changes nothing, because 'self' already stands for it. (C) is wise when a policy is new. This one has been watched for 30 days, and only the test came up. (D) is right when a policy allows inline scripts. This one doesn't, or there would be no report. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP Content Security Policy Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html)
 
-7. **C.** ffuf fuzzes URLs and parameters. A is wrong: that's sqlmap's job. B is wrong: that's a TLS scanner. D is wrong: that's nmap. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [ffuf](https://github.com/ffuf/ffuf).
+**7. A.** The e-mail showed the word in bold, so it took the name as HTML. The other two showed the letters as they are. (B) checks what the staff type. This name comes from the booking data, so the filter never sees it. (C) can ask for clean answers, but a model may still pass on the name. The program must treat every answer as untrusted text. (D) would be right if the word were bold there. The chat window shows the name as plain text. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [OWASP LLM05: Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/)
 
-8. **A.** The test proves the behaviour, failing before and passing after. B is wrong: that's a different test. C is wrong: line count proves nothing. D is wrong: a quiet scanner isn't proof of a specific fix. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**8. A.** Customer 71 opened an order of customer 64, and the server sent it. That is a real leak, and the check in the code is missing. (B) shows customer 64 opening an order of their own. (C) is the loudest line, but all 412 requests were refused and no data went out. (D) shows a person from the staff, who may open every order. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-9. **D.** Context at the output point decides how to encode. A is wrong: it can be filtered, but that's not enough. B is wrong: speed isn't the point. C is wrong: encoding is for output, not SQL. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Top 10](https://owasp.org/Top10/).
+**9. A.** The page takes about five seconds with any input, so the wait proves nothing. The code confirms it: the input can't change the query. (B) would be right if only the test input made the page slow. (C) seems careful, but the page stays slow, so the scanner will report the same each time. (D) is a way to gain time for a real hole. Nothing here shows one. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [NIST SP 800-115, Technical Guide to Information Security Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf)
 
-10. **D.** Non-interactive flags let an agent drive a tool without hanging. A is wrong: it's about prompts, not batch size. B is wrong: it sends nothing out. C is wrong: it doesn't limit payloads. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [sqlmap usage](https://github.com/sqlmapproject/sqlmap/wiki/Usage).
+**10. D.** The field has one known form, so everything else can be refused there. That stops the attack without the two words, and letters pass again. (A) catches more attacks and also more letters, and the next attack may use yet another word. (B) lets the letters through. But the attack without these words would still work. (C) ends the trouble for members, but leaves the known hole open until May. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP Virtual Patching Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Virtual_Patching_Cheat_Sheet.html)
 
 </details>
 

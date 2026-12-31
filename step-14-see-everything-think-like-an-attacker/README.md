@@ -197,122 +197,174 @@ Be my teacher for this step. Pick one attack path and walk it with me, one move 
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-14.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why does the lab bridge open only an outbound connection?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. So nothing on the internet can reach into the lab through it.
-- B. Outbound connections are faster.
-- C. Cloudflare doesn't accept inbound connections to Workers from home networks.
-- D. So alerts arrive in order.
+#### Case 1: A short night in Galle
 
-*Choose one.*
+> Ruhunu Parcels sorts parcels in Galle, Sri Lanka. All its logs go to one SIEM, and an AI worker writes the first account of each case. In the morning, the team finds these lines about one night. They are printed as each device wrote them.
+>
+> ```text
+> file server  01:52  sign-in by dilani from 10.8.5.20
+> router       20:34  sign-in by admin from 10.8.5.20, 1st try
+> sensor       20:28  10.8.5.20 scans ports on 14 machines
+> file server  02:09  new account svc2, group admins
+> file server  02:14  log of sign-ins emptied by svc2
+> ```
+>
+> **Constraints**
+>
+> 1. The router and the sensor write UTC. The file server writes local time, which is five and a half hours ahead.
+> 2. An agent on the file server tells the SIEM at once about new accounts and emptied logs. It sends all other lines at each full hour. The whole server is copied to a backup every ten minutes, at 02:00, 02:10 and so on.
+> 3. The sorting team works until 02:30 and uses the file server all night. Its computers are in 10.8.5.0/24.
+> 4. An inventory server, 10.8.9.5, scans all machines every hour. The admins sign in to the router only from 10.8.9.0/24.
 
-**2.** A log file on a server is deleted at 03:00 and nothing alerts. What is missing?
+**1.** In which order did these four things happen? *Choose one.*
 
-- A. A faster SIEM that stores more events before deleting the oldest
-- B. More disk space.
-- C. A second firewall.
-- D. File-integrity monitoring or a rule for log clearing.
+- **A.** File server sign-in, router sign-in, port scan, new account
+- **B.** File server sign-in, port scan, router sign-in, new account
+- **C.** File server sign-in, new account, port scan, router sign-in
+- **D.** Port scan, router sign-in, file server sign-in, new account
 
-*Choose one.*
+**2.** The team wants to see every sign-in to the file server in the eight minutes before the new account. Where should it look? *Choose one.*
 
-**3.** Which ATT&CK technique describes scanning for open services?
+- **A.** In the router's log of that time
+- **B.** In one of the server's backups
+- **C.** In the SIEM's own store
+- **D.** In the server's present log
 
-- A. T1110, Brute Force
-- B. T1566, Phishing
-- C. T1046, Network Service Discovery
-- D. T1486, Data Encrypted for Impact
+**3.** The AI worker writes: "An attacker on the internet guessed the router's password." What should the team write in its place? *Choose one.*
 
-*Choose one.*
+- **A.** A staff computer was used, with the right password
+- **B.** Dilani used a staff computer and signed in to the router
+- **C.** An attacker on the internet used the inventory server
+- **D.** The sentence can stay, but the time must be local time
 
-**4.** Wazuh labels a port scan as exfiltration. What should an analyst do?
+**4.** The team adds one alert rule. Which one would have fired first that night, and stays quiet on normal nights? *Choose one.*
 
-- A. Check the raw events, then correct the rule so the label is right.
-- B. Trust the label as it is, since the SIEM is the expert on technique mapping.
-- C. Delete the finding.
-- D. Turn off Suricata.
+- **A.** A sign-in to the file server after midnight
+- **B.** A sign-in to the router from outside 10.8.9.0/24
+- **C.** A log on the file server that is emptied
+- **D.** A port scan by any machine other than 10.8.9.5
 
-*Choose one.*
+#### Single questions
 
-**5.** What does an attack tree help a team decide?
+**5.** A port company in Paita sends its routers' logs to a SIEM. Failed sign-ins arrive there, but successful ones never do. One router shows:
 
-- A. Which attacker to arrest.
-- B. Where defences go, so each path to the goal is blocked or watched.
-- C. Which server to buy next.
-- D. How many analysts to hire.
+```text
+logging trap warnings
+logging host 10.20.0.5
 
-*Choose one.*
+local log:
+%SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: ops]
+%SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: ops]
+```
 
-**6.** Why collect router logs as well as server logs?
+The line to the SIEM is slow. Which change brings the missing messages, with as little else as possible? *Choose one.*
 
-- A. Routers have more disk space.
-- B. Servers can't send logs.
-- C. Routers are always attacked first, so their logs hold the earliest clues.
-- D. Network devices see traffic and logins that servers never do.
+- **A.** Send up to level 5, notifications
+- **B.** Open UDP port 514 along the whole way
+- **C.** Send up to level 3, errors
+- **D.** Send up to level 7, debugging
 
-*Choose one.*
+**6.** A dairy in Hamar has a small program that signs security findings, each with the time of signing, and sends them to its AI worker. The worker refuses a signature older than five minutes, so that nobody can send a stolen copy later. After a link failure of four hours, it refused 60 findings that had waited. What should the dairy change? *Choose one.*
 
-**7.** In the defender's chain, what comes after Detect?
+- **A.** Accept findings without a signature for an hour after a link failure
+- **B.** Accept a signature for a whole day, and refuse any finding that came before
+- **C.** Drop findings that have waited for more than five minutes at the sender
+- **D.** Sign each finding when it is sent, and keep the time it was seen inside
 
-- A. Recon
-- B. Steal
-- C. Prevent
-- D. Respond
+**7.** A private school in Tacna has listed its four main risks. It has money for one fix this year and wants the best yearly result after the price of the fix:
 
-*Choose one.*
+```text
+risk                  loss if it   chance    chance    price
+                      happens      now       after     of fix
+fake supplier bills   $30,000      40%       10%       $4,000
+files held to ransom  $400,000     5%        2%        $15,000
+web page down         $5,000       60%       20%       $1,000
+stolen laptop         $10,000      30%       10%       $500
+```
 
-**8.** Sentinel explains an alert and says a host is safe, but the raw events show a new admin account was created. What should the analyst trust?
+Which risk should it fix? *Choose one.*
 
-- A. Sentinel, because it reads everything.
-- B. The raw events, and record Sentinel's miss.
-- C. Whichever answer came first.
-- D. Neither until the vendor confirms.
+- **A.** Web page down
+- **B.** Fake supplier bills
+- **C.** Stolen laptop
+- **D.** Files held to ransom
 
-*Choose one.*
+**8.** A museum in Tromso wants an alert when somebody deletes logs to hide their tracks. One quiet day shows two normal deletions and one test by the team:
 
-**9.** Why turn on Wazuh's Suricata rules in this step?
+```text
+web-1  00:00:05  auth.log.8 deleted by /usr/sbin/logrotate
+web-2  04:00:05  auth.log.8 deleted by /usr/sbin/logrotate
+web-2  04:02:40  auth.log.1 deleted by /usr/bin/rm      (test)
+```
 
-- A. They make Wazuh use less memory.
-- B. Suricata won't start without them.
-- C. Wazuh 5 ships them switched off, so network alerts stay silent.
-- D. They replace the need for agents.
+Which rule should the museum use? *Choose one.*
 
-*Choose one.*
+- **A.** Alert if any log is deleted, whatever program does it
+- **B.** Alert if any program but logrotate deletes a log
+- **C.** Alert if two logs are deleted on one server in a minute
+- **D.** Alert if a log is deleted at an hour other than midnight
 
-**10.** Which is the best reason to rank risks before fixing them?
+**9.** A bus company in Kurunegala tests its AI worker at four settings. It gets 10,000 alerts a day. A person checks every alert that the worker marks as serious, and has time for 45 a day. The few real attacks can be left out of this sum.
 
-- A. Effort goes where it removes the most harm.
-- B. It looks good in the report.
-- C. It lets you skip testing the low-risk fixes, which saves time for the big ones.
-- D. It makes the SIEM faster.
+```text
+setting   harmless alerts marked serious   real attacks marked
+1         2 percent                        100 of 100
+2         0.9 percent                      98 of 100
+3         0.4 percent                      95 of 100
+4         0.05 percent                     60 of 100
+```
 
-*Choose one.*
+Which setting should the company use? *Choose one.*
+
+- **A.** Setting 1
+- **B.** Setting 2
+- **C.** Setting 3
+- **D.** Setting 4
+
+**10.** A furniture maker in Trujillo draws an attack tree and can pay for one defence now:
+
+```text
+Goal: a supplier's payment goes to a false bank account
+  a  sign in as a clerk, with a stolen password
+  b  send a clerk a false letter about a new account
+  c  a clerk enters a new account for their own gain
+```
+
+Which defence stops the goal on the most branches? *Choose one.*
+
+- **A.** A filter marks mail that comes from outside the company
+- **B.** A second clerk calls the old number before any change
+- **C.** A list of all the changes goes to the owner each month
+- **D.** A code from the clerk's phone is needed at each sign-in
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** An inbound path would be a door into the lab. B is wrong: speed isn't the reason. C is wrong: not the reason. D is wrong: ordering isn't the reason. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Cloudflare Workers](https://developers.cloudflare.com/workers/).
+**1. B.** In UTC, the file server's 01:52 is 20:22 and its 02:09 is 20:39. The scan at 20:28 and the router at 20:34 lie between them. (A) follows the order in which the lines are printed. (C) sorts the printed times from low to high, without a look at the time zones. (D) takes all the times as one clock, with the evening before the night. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 06, Why this step matters](../step-06-network-services-and-security/README.md#why-this-step-matters)
 
-2. **D.** Attackers clear logs to hide; defenders watch for that. A is wrong: speed doesn't help. B is wrong: unrelated. C is wrong: unrelated. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Wazuh documentation](https://documentation.wazuh.com/current/index.html).
+**2. B.** Those minutes run from 02:01 to 02:09. The copy of 02:10 has them, and it was made before the log was emptied at 02:14. (A) shows sign-ins to the router, not to the file server. (C) is the usual place. But these lines were due at 03:00, and by then the log had been emptied (constraint 2). (D) starts again at 02:14, after it was emptied. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-3. **C.** Service scanning is discovery. A is wrong: that's guessing passwords. B is wrong: that's lures. D is wrong: that's ransomware. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+**3. A.** The sign-in came from 10.8.5.20, a computer of the sorting team, and it worked at the first try. That is not guessing from outside. (B) blames a person. The lines show Dilani's account on that computer, not who sat there or who ran it from afar. (C) mixes up two addresses. The scan came from 10.8.5.20, and the inventory server is 10.8.9.5. (D) is right when the source is an outside address with many failed tries before. Neither is true here. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-4. **A.** Labels are only as good as rules; wrong labels mislead responders. B is wrong: tools are wrong sometimes. C is wrong: that destroys evidence. D is wrong: that removes the source. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Wazuh documentation](https://documentation.wazuh.com/current/index.html).
+**4. D.** The scan at 20:28 UTC is the first step that no normal night has. Only the inventory server scans (constraint 4). (A) also fires on every normal night, because the sorting team works until 02:30 (constraint 3). (B) is quiet on normal nights too, but it fires six minutes later. (C) is a good rule as well. That night it would have come last, 16 minutes after the scan. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-5. **B.** Each branch is a path; defences go on branches. A is wrong: not its purpose. C is wrong: not its purpose. D is wrong: not its purpose. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+**5. A.** A router sends the level that is set and all lower numbers. Warnings is 4, and a successful sign-in is logged at level 5. (B) is right when nothing arrives at all. The failed sign-ins use the same way, so it is open. (C) goes the wrong way. A lower number means more serious, so the failed sign-ins would stop too. (D) brings them too, with every message of levels 6 and 7 on a slow line. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Step 06, Key concepts](../step-06-network-services-and-security/README.md#key-concepts)
 
-6. **D.** Weak logins on network devices are a known door, as the FortiGate case showed. A is wrong: not the reason. B is wrong: they can. C is wrong: not always. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [AWS Security Blog: AI-augmented threat actor accesses FortiGate devices at scale](https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale/).
+**6. D.** The signature then is always fresh, the five-minute rule stays, and the worker still learns when the finding was seen. (A) lets anyone send false findings in that hour, and an attacker can cause a link failure. (B) is right when the sender can't sign again. Here it gives a stolen copy a whole day if the first one never arrived. (C) keeps the rule, and loses four hours in which nobody was watching. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [The rails](#the-rails)
 
-7. **D.** Prevent, Detect, Respond. A is wrong: that's the attacker's first step. B is wrong: that's the attacker's last step. C is wrong: that comes first. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework).
+**7. B.** The fix takes 30 points off a $30,000 loss. That is $9,000 a year, and $5,000 after its price. (A) happens most often. Its fix saves $2,000 and costs $1,000, so $1,000 is left. (C) has the cheapest fix. It saves $2,000 for $500, so $1,500 is left. (D) is the largest loss, and its fix saves the most: 3 percent of $400,000 is $12,000. But that is less than its price of $15,000. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [NIST IR 8286A Rev. 1: Estimating Cybersecurity Risk](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.pdf)
 
-8. **B.** AI summaries are checked against evidence; misses are measured. A is wrong: it can be wrong. C is wrong: order isn't a test. D is wrong: the evidence is in front of them. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**8. B.** The program is what tells the test from the daily work. The rule catches the test and stays quiet about both normal deletions. (A) catches the test too, but it brings two false alarms every day, and people stop reading them. (C) misses the test. More than two minutes lie between the two deletions on web-2, and one log is enough to hide tracks. (D) raises a false alarm on web-2 each day, as that server cleans up at four. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-9. **C.** Found in testing on 20 December 2026. A is wrong: they use a little more. B is wrong: Suricata runs either way. D is wrong: agents are still needed. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Wazuh documentation](https://documentation.wazuh.com/current/index.html).
+**9. C.** At 0.4 percent, about 40 harmless alerts a day are marked, and the person can check 45. It finds the most attacks among the settings that fit. (A) finds every attack in the test, but marks about 200 alerts a day. Most of them would wait unread. (B) gives about 90 alerts a day, twice what the person can check. (D) leaves only five checks a day, and misses 40 of 100 attacks while the person has time to spare. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [The SOC: the job you are learning, and where Sentinel fits: What goes wrong](../docs/the-soc.md#what-goes-wrong)
 
-10. **A.** Ranking turns a long list into a plan. B is wrong: not the reason. C is wrong: testing is still needed. D is wrong: unrelated. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework).
+**10. B.** All three branches must change a bank account. The call by a second person stands at that point, whoever entered the change and why. (A) helps on branch b if the letter comes by mail. It does nothing on a and c. (C) sees all three, but only after up to a month, when the money has gone. (D) is a strong defence for branch a. On b and c, the clerk signs in as usual and has the phone. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

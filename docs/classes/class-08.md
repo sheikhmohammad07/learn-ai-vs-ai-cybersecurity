@@ -66,7 +66,7 @@
 
 > 🏦 **Valmora's ask:** Farah's rival bank was robbed through logins from thousands of addresses, and nobody saw the pattern because the logs were in forty places. She wants one place where everything is seen, a worker that reads it all night, and a ranked list of what to fix first.
 
-**In class:** instructions 1 to 5. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 5. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-14.html) and `NOTES.md`.
 
 ### In class
 
@@ -156,7 +156,7 @@ A scan from Kali becomes a Wazuh finding and then a Sentinel case with a plain-w
 
 > 🏦 **Valmora's ask:** Farah's board asked a simple question after the rival bank was robbed: "What are we exposed to, and what are we fixing first?" She wants a living answer, not a once-a-year scan.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-15.html) and `NOTES.md`.
 
 ### In class
 
@@ -252,7 +252,7 @@ The findings list is ranked by exposure, not just by score, and you can defend t
 
 > 🏦 **Valmora's ask:** Valmora's new customer portal was built fast. Farah wants to know, before customers do, whether a login box can be fooled into handing over someone else's account.
 
-**In class:** instructions 1 to 4. **At home:** the rest, the practice questions and `NOTES.md`.
+**In class:** instructions 1 to 4. **At home:** the rest, [the practice questions](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-16.html) and `NOTES.md`.
 
 ### In class
 

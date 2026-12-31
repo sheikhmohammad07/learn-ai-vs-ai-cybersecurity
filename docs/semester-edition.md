@@ -1,6 +1,6 @@
 # The semester edition: two paces
 
-The bootcamp is taught in classes of 3 hours, at one of two paces. Both cover the same steps, milestones and exams. Each class starts its steps in class, and you finish them at home. Practice questions and mocks are done at home, and the exam steps 34 to 36 come after the last class. On your own, you follow the same steps at your own pace and submit once at the end.
+The bootcamp is taught in classes of 3 hours, at one of two paces. Both cover the same steps, milestones and exams. Each class starts its steps in class, and you finish them at home. Practice questions and mocks are done at home, on [their own pages](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/) or with the [practice-questions skill](practice-questions.md), and the exam steps 34 to 36 come after the last class. On your own, you follow the same steps at your own pace and submit once at the end.
 
 ## Which pace to choose
 

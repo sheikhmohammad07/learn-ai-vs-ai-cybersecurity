@@ -99,7 +99,7 @@ I've written my design call for step 35 in the Decisions table of step-35-revise
 **3.** Plan revision from your baseline.
 
 ```text
-Read step-34-know-the-exams/work/baseline.md. Write step-35-revise-weak-domains/work/revision-plan.md: my weakest domains first, with the hours from my design call, and for each domain the kind of drill (fault drill, timed drill or scenario drill).
+Read step-34-know-the-exams/work/baseline.md and the Missed lines in my steps' NOTES.md files. Write step-35-revise-weak-domains/work/revision-plan.md: my weakest domains first, with the hours from my design call, and for each domain the kind of drill (fault drill, timed drill or scenario drill).
 ```
 
 **4.** Run CCNA fault drills on a throwaway branch.
@@ -108,7 +108,7 @@ Read step-34-know-the-exams/work/baseline.md. Write step-35-revise-weak-domains/
 Create a throwaway branch drill/<domain> in my fork, start the lab from it, and plant one fault in a weak CCNA domain without telling me what. I name every command; you only run it and show me the output. When I say done, reveal the fault and record my diagnosis, time and result in work/drills.md. Repeat for each weak CCNA domain, then delete the branch.
 ```
 
-**5.** Practise the AI basics: 40 questions on SecAI+ Domain 1 ([ai-basics](ai-basics/questions.md)). The steps practise this domain least, so do them even if your baseline looks fine.
+**5.** Practise the AI basics: 40 questions on SecAI+ Domain 1 ([ai-basics](ai-basics/questions.md)). The steps practise this domain least, so do them even if your baseline looks fine. Half of them are on six shared cases. Answer them on [their own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/ai-basics.html), which explains each answer and at the end gives you the lines for `work/ai-basics.md`. The next day, answer the ones you missed again, and add the result to that file. Or let your agent ask them:
 
 ```text
 Use the practice-questions skill on step-35-revise-weak-domains/ai-basics. Ask me the 40 questions one at a time, in as many sittings as I need. When I finish, write my score for each objective (1.1, 1.2 and 1.3) and the numbers I missed in work/ai-basics.md, with the source to read for each miss. The next day, ask me the missed ones again.
@@ -129,7 +129,7 @@ Give me timed subnetting drills and show-command reading drills (a routing table
 **8.** Measure again.
 
 ```text
-Give me a second timed practice set in the same shape as my baseline (40 questions, both papers in their weights), with questions I haven't seen in the baseline. Score it with my scorer and write work/progress.md comparing each domain with the baseline.
+Give me a second timed practice set in the same shape as my baseline (40 questions, both papers in their weights), with questions I haven't seen in the baseline. Keep the questions of a case together. Score it with my scorer and write work/progress.md comparing each domain with the baseline.
 ```
 
 **9. AI-closed check.** The fault drills are the AI-closed check: you name every command. Close the chat's suggestions: you name every command, your agent only runs it, and you read and explain the output yourself. Record it in `NOTES.md` (what you ran, what you found, how long it took).
@@ -165,122 +165,183 @@ Be my teacher for this step. Choose one of my weak objectives and have me teach 
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the PCCD-F style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-35.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why diagnose planted faults instead of rereading notes?
+> 📝 Ten scenario questions in the PCCD-F style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Rereading is against the rules.
-- B. Faults are more fun.
-- C. Retrieval and diagnosis build skill; rereading builds a feeling of knowing.
-- D. Notes are often wrong.
+#### Case 1: Two halls and a shop
 
-*Choose one.*
+> Yukimori Sake in Niigata has two brewing halls and a shop in the city. Three switches, S1, S2 and S3, form a triangle with one link between each pair. They run Rapid PVST+, and all VLANs have the same settings. All other machines use the switches' other ports.
+>
+> The link between S1 and S3 is a copper cable of 130 metres, Category 6. Both switches have a free slot for a fiber module. A router at the brewery, R1, reaches the shop's network, 10.60.0.0/16, over three lines. The fiber line and the mobile line have static routes. A slow radio line uses OSPF. When a line fails, its route goes too.
+>
+> ```text
+> switch   priority          link       speed       cost
+> S1       24576             S1 - S2    1 Gbps      4
+> S2       28672             S2 - S3    1 Gbps      4
+> S3       32768             S1 - S3    100 Mbps    19
+> ```
+>
+> **Constraints**
+>
+> 1. The mobile line costs money for every gigabyte. It may carry traffic only while the fiber line is down. The radio line comes last.
+> 2. The brewery may stand still only on Sundays.
 
-**2.** Why plant faults on a throwaway branch?
+**1.** It is Tuesday. A technician wants to unplug one of the three links for an hour. Which one can go without changing the path of any user's traffic? *Choose one.*
 
-- A. Branches make the lab start faster, because each one keeps its own copy of the routers.
-- B. So planted faults can never end up in your real work.
-- C. Faults can't be planted on main.
-- D. Graders read only branches.
+- **A.** S2 to S3
+- **B.** S1 to S2
+- **C.** S1 to S3
+- **D.** None of them
 
-*Choose one.*
+**2.** The slowest link should run at 1 Gbps, without errors. Today, S3 shows for it:
 
-**3.** Show `ip ospf neighbor` lists a neighbour stuck in INIT. What does that tell you?
+```text
+GigabitEthernet1/0/2 is up, line protocol is up (connected)
+  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX
+  48211 input errors, 48190 CRC, 0 frame
+```
 
-- A. The adjacency is fully formed.
-- B. Hellos are arriving from it, but it isn't seeing yours.
-- C. The link is down.
-- D. The neighbour has the same router ID as you.
+What should the brewery do on Sunday? *Choose one.*
 
-*Choose one.*
+- **A.** Lay a new copper cable of Category 6A
+- **B.** Set both of the ports to 1 Gbps, full duplex
+- **C.** Replace the cable with a crossover cable
+- **D.** Lay a fiber, and use a module at both ends
 
-**4.** A host is in 192.168.10.130/26. What is its broadcast address?
+**3.** The bill for the mobile line is high, although the fiber line was never down. R1 has these lines:
 
-- A. 192.168.10.191
-- B. 192.168.10.127
-- C. 192.168.10.255
-- D. 192.168.10.159
+```text
+ip route 10.60.0.0 255.255.0.0 172.16.1.2     (fiber)
+ip route 10.60.0.0 255.255.0.0 172.16.9.2     (mobile)
+```
 
-*Choose one.*
+What should be changed? *Choose one.*
 
-**5.** A Sentinel finding says a host is clean, but the evidence lists a new admin account. Which SecAI+ skill is this drill practising?
+- **A.** Give the mobile route a distance of 100
+- **B.** Write the mobile route as 10.0.0.0/8
+- **C.** Give the mobile route a distance of 120
+- **D.** Give the fiber route a distance of 100
 
-- A. Configuring VLANs and trunks on the access switches in the branch offices.
-- B. Writing SQL queries.
-- C. Checking AI-assisted security output against evidence.
-- D. Subnetting.
+#### Case 2: Questions about pumps and prices
 
-*Choose one.*
+> Oued Water in Oujda gives its 300 staff an AI assistant. It searches the firm's documents, and a model writes an answer from the passages that it finds. A program copies all passages into a search index each night at 02:00.
+>
+> Every document has a label: "all staff" or "plant team". The index keeps the label that a document had at 02:00, and each person gets only passages that this label lets them see. Passages for all staff go to a model in the cloud. Passages for the plant team go to a model on the firm's own server. The staff ask for old price lists every day, because old contracts keep their old prices.
+>
+> **Constraints**
+>
+> 1. A document's owner may change its label at any time. The new label counts from 06:00 the next morning. If it is urgent, the owner calls the help desk, which takes the document out of the search.
+> 2. Passages for the plant team may never go to the cloud. There are no exceptions.
+> 3. A written answer is shown only with the passages on which it is based.
 
-**6.** Your times on subnetting drills stop improving. What should you change?
+**4.** At 10:00, an owner changes the label of a pump plan from "all staff" to "plant team". The owner calls nobody. At 14:00, a clerk in the office gets a passage from it. What do the firm's rules ask for? *Choose one.*
 
-- A. Stop drilling subnetting, since it's only a small part of the Paper N blueprint.
-- B. Target the specific question types you get wrong, not more of the same.
-- C. Use a calculator in the exam.
-- D. Only do easy questions.
+- **A.** Leave the index, and remind owners whom to call
+- **B.** A second build of the index each day, at noon
+- **C.** An order to the model to leave out the plant team's plans
+- **D.** A look at each document's present label at every search
 
-*Choose one.*
+**5.** In June 2026, a clerk asks for the price of a new water connection. The log shows:
 
-**7.** A tool's description changed since it was approved. Which control should have caught it?
+```text
+passages found   1  Price list 2025: connection 4,200 dirhams
+                 2  Price list 2026: connection 4,650 dirhams
+answer           "A connection costs 4,200 dirhams." (source: passage 1)
+```
 
-- A. Rate limiting.
-- B. Disk encryption.
-- C. DMARC.
-- D. Tool pinning by hash.
+A new list comes every January. What should Oued Water change? *Choose one.*
 
-*Choose one.*
+- **A.** Check each number against its own passage
+- **B.** Train the model on the firm's latest prices
+- **C.** Search by the date for which a price is asked
+- **D.** Pass on only the newest list that is found
 
-**8.** Which show command best confirms which VLANs a switch port carries as a trunk?
+**6.** The firm's own server is down for two days. The plant team needs its documents for a repair. The search still works. What may the assistant do for the team? *Choose one.*
 
-- A. `show interfaces trunk`
-- B. `show ip route`
-- C. `show vlan brief`
-- D. `show running-config | include hostname`
+- **A.** Show the passages, but write no answer
+- **B.** Give no results until the server is back
+- **C.** Use the cloud, with the plant lead's approval
+- **D.** Use the cloud, with all names taken out
 
-*Choose one.*
+#### Single questions
 
-**9.** An audit trail shows an action with no matching approval. What is the governance finding?
+**7.** A museum in Salzburg uses DHCP snooping and Dynamic ARP Inspection in VLAN 40. All ports in its public halls are untrusted. A new ticket printer in a hall can't use DHCP, so it has a fixed address. Nobody can reach it. The switch shows:
 
-- A. The audit trail is too long.
-- B. The model was too slow, so the action ran before the approval could reach it.
-- C. Nothing; approvals are optional.
-- D. A control failed: an action ran without the required approval.
+```text
+%SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Req) on Gi1/0/9, vlan 40.
+([0000.5e00.5309/192.168.40.9/0000.0000.0000/192.168.40.1/...])
+```
 
-*Choose one.*
+What should the museum add? *Choose one.*
 
-**10.** After revision, one domain improved and another fell. What should your plan do next?
+- **A.** Port security with the printer's MAC on port Gi1/0/9
+- **B.** A DHCP reservation for the printer's MAC address
+- **C.** The trust setting for ARP inspection on port Gi1/0/9
+- **D.** An ARP access list with the printer's two addresses
 
-- A. Shift time to the domain that fell, while keeping the improved one fresh.
-- B. Stop revising and book both exams.
-- C. Only revise the improved domain, because that's where marks come most easily.
-- D. Ignore it; it's random.
+**8.** A bus company in Sendai watches 400 switches. Its station asks each one for its values over SNMPv3 every five minutes. Yesterday, a link went down for 40 seconds, and nobody noticed. The team wants to know about each such event, without much more traffic. What should it add? *Choose one.*
 
-*Choose one.*
+- **A.** Traps from the switches when a link changes
+- **B.** Encryption for the values of the switches
+- **C.** A question to each switch every 20 seconds
+- **D.** A question to each switch every 60 seconds
+
+**9.** A furniture maker in Dornbirn has an AI agent for its order system. Managers may give discounts, and clerks may not. Both use the agent, and managers give discounts through it every day. The log shows:
+
+```text
+10:12  chat         user: lena (clerk)   "Give order 881 ten percent off."
+10:12  agent        calls set_discount(order 881, 10)
+10:12  order system signed in as: agent-service (may give discounts)
+10:12  order system discount saved
+```
+
+What should be changed? *Choose one.*
+
+- **A.** The agent's instructions name who may ask for them
+- **B.** The log keeps the person's name with each discount
+- **C.** The tool checks the role of the person signed in
+- **D.** The agent's account loses the right to discounts
+
+**10.** A theatre in Osaka closed the account of a former employee. An AI tool reports: "The account was used the day before it was closed." The logs show:
+
+```text
+staff system   2 Dec 09:00   account closed          (Japan time, UTC+9)
+VPN            1 Dec 23:40   account signs in        (UTC)
+VPN            2 Dec 00:20   account's session ends  (UTC)
+```
+
+What really happened? *Choose one.*
+
+- **A.** The session began after the closing and never ended
+- **B.** The session began before the closing and ended after it
+- **C.** The session began and ended before the account's closing
+- **D.** The session began and ended after the account's closing
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** Practice that makes you recall and apply works best. A is wrong: it isn't banned, just weak. B is wrong: not the reason. D is wrong: not the reason. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [CompTIA SecAI+ (CY0-001)](https://www.comptia.org/en-us/certifications/secai/).
+**1. C.** S1 has the lowest priority number, so it is the root. S3 reaches it over S2 at a cost of 4 + 4 = 8, against 19 on the direct link. So spanning tree blocks the direct link. (A) carries all of S3's traffic to the root. It would be the blocked one only if the direct link were as fast as the others. (B) is S2's own way to the root, and S3 uses it too. (D) is right for a triangle without spanning tree. Here one link is always blocked. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Step 03, Key concepts](../step-03-switching/README.md#key-concepts)
 
-2. **B.** Isolation of practice from real work. A is wrong: unrelated. C is wrong: they could, which is the risk. D is wrong: they read your tags. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/).
+**2. D.** Copper Ethernet at these speeds is made for 100 metres at most, and this cable has 130. Fiber goes much further, and both switches have the slot. (A) is the usual cure for CRC errors on a bad cable. A better category doesn't make 130 metres allowed. (B) asks more of a cable that already fails at 100 Mbps. (C) changes the order of the wires. The link is up, so the order is not the problem. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Cisco: Troubleshoot Switch Port and Interface Problems](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
 
-3. **B.** INIT means one-way: we hear them, they don't list us yet. A is wrong: that's FULL. C is wrong: no hellos would arrive at all. D is wrong: a duplicate ID causes other errors. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* Read: [FRRouting: OSPFv2](https://docs.frrouting.org/en/latest/ospfd.html).
+**3. A.** Both static routes have distance 1 today, so R1 uses both lines. With 100, the mobile route waits behind the fiber route with 1, and still comes before OSPF with 110 (constraint 1). (B) makes the mobile route wait too, since its prefix is shorter. But the radio line's longer prefix would then also come first. (C) is the usual value for a backup behind OSPF. Here the radio line with 110 would then come before the mobile line. (D) turns the order around. The lower distance wins, so all traffic would use the mobile line. *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* *Read:* [Step 05, Key concepts](../step-05-routing-between-sites/README.md#key-concepts)
 
-4. **A.** /26 blocks of 64: 128 to 191. B is wrong: that ends the previous block. C is wrong: that's the /24. D is wrong: that's a /27 boundary. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**4. A.** The new label counts only from the next morning, and by then the index has been built again. For an urgent change, the owner should have called the help desk (constraint 1). (B) makes the gap shorter, but the rules allow the gap. They have another way for urgent cases. (C) leaves the decision to a model. At 14:00, the plan still counts as open to all staff. (D) is right when a new label counts at once. Here it counts from 06:00, and the build at 02:00 is early enough. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 11, Key concepts](../step-11-companies-people-and-records/README.md#key-concepts)
 
-5. **C.** AI-assisted security (domain 3): verify the AI's conclusion. A is wrong: network topic. B is wrong: unrelated. D is wrong: network topic. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**5. C.** The answer repeats its source correctly, but the source belongs to another year. With a date on each list, the search gives the model only the list that holds for the question. (A) catches a number that the model made up. This number is exactly the one in passage 1. (B) puts the prices into the model, where they grow old in the same way and have no source. (D) would give the right price here, and is right when the newest list holds for everybody. But old contracts keep their old prices, and staff ask for those every day. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [OWASP LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/)
 
-6. **B.** Aim practice at mistakes. A is wrong: it's 25% of Paper N's domain 1. C is wrong: calculators aren't allowed. D is wrong: easy questions don't build speed on hard ones. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**6. A.** No model is needed to show a passage that the team may see anyway. Nothing goes to the cloud (constraint 2), and no written answer is shown without its source. (B) keeps every constraint, and stops a repair for no reason. The search works without the model. (C) is right for a rule that a named person may open for a time. This one has no exceptions. (D) lowers the harm of a leak, but the passages would still go to the cloud. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Lesson 10.2: Can this data go in, and by which route?](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/can-this-data-go-in/)
 
-7. **D.** Hash pinning catches rug pulls. A is wrong: unrelated. B is wrong: unrelated. C is wrong: unrelated. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10?tab=top10).
+**7. D.** The inspection compares ARP with the table that DHCP snooping fills, and the printer never asked DHCP. An ARP access list tells the switch which IP and MAC address belong together. (A) limits who may use the port. The switch would still drop the printer's ARP. (B) is right for a printer that can use DHCP. This one can't. (C) would make the printer work. But the port is in a public hall, and any device plugged in there could send false ARP. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Dynamic ARP Inspection](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dynamic-arp-inspection.html)
 
-8. **A.** It lists trunk ports and their allowed and active VLANs. B is wrong: that's routing. C is wrong: it lists access ports per VLAN, not trunks. D is wrong: irrelevant. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**8. A.** With a trap, the switch reports by itself at the moment of the change. It sends nothing while nothing happens. (B) protects the values on their way. It doesn't make them come earlier. (C) would see a drop of 40 seconds. But it brings 15 times as many questions to 400 switches. (D) is right for finer traffic graphs. A drop of 40 seconds can still fall between two questions. *PCCD-F Paper N, Domain 5 (CCNA 5: AI, and network operations and management).* *Read:* [Cisco: Configuring SNMP Support](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-17-x/snmp-xe-17-book/nm-snmp-cfg-snmp-support.html)
 
-9. **D.** Zero unapproved actions is a must. A is wrong: length isn't it. B is wrong: speed isn't it. C is wrong: they're required. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/).
+**9. C.** The order system sees only the agent's account, which may do more than the clerk. The tool must check the right of the person for whom the agent acts. (A) leaves the check to the model, which can be talked into a yes. (B) helps to find such cases later. The discount would still be saved. (D) is right when nobody needs discounts through the agent. The managers use it for them every day. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 11, Key concepts](../step-11-companies-people-and-records/README.md#key-concepts)
 
-10. **A.** Revision follows the measurements. B is wrong: the fall needs work. C is wrong: the wrong one. D is wrong: measure again before dismissing it. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [CompTIA SecAI+ (CY0-001)](https://www.comptia.org/en-us/certifications/secai/).
+**10. B.** In Japan time, the sign-in was at 08:40 on 2 December, and the end at 09:20. So the closing at 09:00 did not end the open session. (A) is right for a sign-in after 00:00 UTC without an end. The log shows both. (C) reads all three times as if they came from one clock. That is the AI tool's mistake too. (D) moves the times too far. 23:40 UTC is 08:40 in Japan, which is 20 minutes before the closing. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
 </details>
 

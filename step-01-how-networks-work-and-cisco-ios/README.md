@@ -168,122 +168,172 @@ Be my teacher for this step. Ask me to tell the story of one message from my cap
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-01.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A capture shows a client send SYN, the server reply SYN-ACK, and the client send ACK. What has happened?
+> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. A TLS session has been encrypted.
-- B. A DNS name has been resolved.
-- C. A TCP connection has opened.
-- D. A UDP stream has been acknowledged.
+#### Case 1: The router up at the leaf house
 
-*Choose one.*
+> A tea factory in Ilam has one Cisco router, GATE, in its leaf house on the hill. It links the factory to the internet. Bina, the engineer, works in the town below and reaches GATE with SSH through its internet port.
+>
+> The factory's power often fails for a minute, and GATE then restarts, which takes eight minutes. GATE's console port is in a locked box. Dorje, the mechanic, has the key and knows GATE well. Dorje works in the leaf house on Mondays, from 17:00 to 23:00. On other evenings nobody is there. GATE's configuration holds, among other lines:
+>
+> ```text
+> username bina privilege 15 secret 9 $9$...
+> username dorje privilege 15 secret 9 $9$...
+> line con 0
+>  login local
+> line vty 0 4
+>  password 7 ...
+>  login
+>  transport input telnet
+> line vty 5 15
+>  login local
+>  transport input ssh
+> ```
+>
+> **Constraints**
+>
+> 1. Remote sign-in is by SSH only, and each person uses their own name.
+> 2. Every day at 13:00, Bina saves the running configuration, if all works. Nobody saves it at another time.
+> 3. The factory's orders arrive by internet all night. A break may last 15 minutes at most.
 
-**2.** Which layer adds the source and destination MAC addresses?
+**1.** On Wednesday at 11:00, Bina gives GATE's inside port a new address. It works at once. At 14:20 the power fails for a minute. How does GATE come back? *Choose one.*
 
-- A. The network layer (IP).
-- B. The transport layer (TCP).
-- C. The data link layer (Ethernet).
-- D. The session layer (TLS).
+- **A.** With its first setup questions on the console
+- **B.** With the new address on its inside port
+- **C.** With no address on its inside port
+- **D.** With the old address on its inside port
 
-*Choose one.*
+**2.** The provider has given GATE a new internet address, and the old one works until Friday. Bina wants to change it with SSH on Monday at 20:00. A slip would cut Bina off. How should Bina make the change? *Choose one.*
 
-**3.** An engineer changes a router's configuration and the router reboots overnight. In the morning the change is gone. What was missed?
+- **A.** Save the running configuration, change, and save it again if SSH works
+- **B.** Change the address, and have it put back at the console if SSH fails
+- **C.** Change the address and save it at once, so that a power cut can't undo it
+- **D.** Schedule a restart in 10 minutes, change, and cancel it if SSH works
 
-- A. `copy running-config startup-config`
-- B. `show running-config`
-- C. `reload in 5`, then `write erase` to clear the old copy
-- D. `terminal monitor`
+**3.** A check from outside finds that GATE sometimes asks for a password without asking for a name. Which change closes this gap? *Choose one.*
 
-*Choose one.*
+- **A.** Give line con 0 a password and the command login
+- **B.** Give lines vty 0 to 4 the same settings as 5 to 15
+- **C.** Generate a new and longer RSA key for SSH on GATE
+- **D.** Give lines vty 5 to 15 the same settings as 0 to 4
 
-**4.** Which set of IOS commands lets a router accept SSH but refuse Telnet on its remote lines?
+#### Case 2: Silence at the radio station
 
-- A. `line console 0`, then `transport input ssh`
-- B. `line vty 0 4`, then `transport input ssh` and `login local`
-- C. `line vty 0 4`, then `transport input all`
-- D. `ip ssh version 2` with no line commands, since SSH turns itself on
+> Radio Bahari in Mombasa plays its night music from a web server at a partner, 198.51.100.7. The server offers plain HTTP only. One studio PC, 10.5.1.20, can't open it. The PC has the mask 255.255.255.0. Its router is 10.5.1.53, and its DNS server is 10.5.1.1. A second PC, 10.5.1.21, opens the same page at the same minute.
+>
+> All traffic to the internet goes through the router and then through a firewall. Aisha, the technician, takes this capture at the cable of the first PC:
+>
+> ```text
+> no  time   from           to             what
+> 1   0.000  10.5.1.20      10.5.1.1       DNS query, night.example.net
+> 2   0.002  10.5.1.1       10.5.1.20      DNS answer, 198.51.100.7
+> 3   0.003  10.5.1.20      198.51.100.7   TCP 80, SYN
+> 4   1.004  10.5.1.20      198.51.100.7   TCP 80, SYN (again)
+> 5   3.006  10.5.1.20      198.51.100.7   TCP 80, SYN (again)
+> ```
+>
+> **Constraints**
+>
+> 1. The firewall has a list of inside addresses that may open web pages. It drops everything else, and sends nothing back.
+> 2. The partner's server answers every packet that reaches it. For a closed port, it answers with RST.
 
-*Choose one.*
+**4.** Where should Aisha look first? *Choose one.*
 
-**5.** A router has a hostname and a local user, but `crypto key generate rsa` fails. What is most likely missing?
+- **A.** At the address that the DNS server gives out
+- **B.** At the web service on the partner's server
+- **C.** At the line that leads to the partner's server
+- **D.** At the firewall's list of inside addresses
 
-- A. A login banner, set with `banner motd`.
-- B. An enable secret.
-- C. A default route.
-- D. A domain name, set with `ip domain-name`.
+**5.** Aisha wants a filter for the next capture. It should keep packets 3 to 5, and leave out packets 1 and 2. The capture tool can only filter by one MAC address as the destination. Whose address should it be? *Choose one.*
 
-*Choose one.*
+- **A.** The one of 10.5.1.1
+- **B.** The one of 10.5.1.20
+- **C.** The one of 198.51.100.7
+- **D.** The one of 10.5.1.53
 
-**6.** What does a client send first when it opens a TLS 1.3 session after the TCP handshake?
+**6.** The PC works again. A listener complains that Juma, a presenter, opened the page /private on the partner's server. What is the most that a new capture at the PC's cable could prove about such a visit? *Choose one.*
 
-- A. A certificate.
-- B. A SYN.
-- C. A ClientHello.
-- D. A session ticket.
+- **A.** That this PC opened night.example.net
+- **B.** That this PC reached 198.51.100.7
+- **C.** That Juma opened the page /private
+- **D.** That this PC opened the page /private
 
-*Choose one.*
+#### Single questions
 
-**7.** Which address is an IPv6 link-local address?
+**7.** A cork factory in Santa Maria da Feira has a cutting machine on switch port 7. Files reach it very slowly. The machine's network card is fixed at 100 Mb/s, full duplex, and its maker allows no change. Port 7 is set to auto for speed and duplex. The switch shows:
 
-- A. `2001:db8::1`
-- B. `fd00::1`
-- C. `ff02::1`
-- D. `fe80::1`
+```text
+GigabitEthernet1/0/7 is up, line protocol is up (connected)
+  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX
+  0 runts, 0 giants, 0 throttles
+  0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+  2874 output errors, 6120 collisions, 1 interface resets
+  0 babbles, 2874 late collision, 0 deferred
+```
 
-*Choose one.*
+What should the technician change? *Choose one.*
 
-**8.** IPv6 has no broadcast. What does a host use to find a neighbour's MAC address?
+- **A.** Fix port 7 at 1000 Mb/s, full duplex
+- **B.** Replace the cable between port 7 and the machine
+- **C.** Set both ends to auto for speed and duplex
+- **D.** Fix port 7 at 100 Mb/s, full duplex
 
-- A. ARP requests to `ff:ff:ff:ff:ff:ff`.
-- B. Neighbor Discovery (neighbor solicitation).
-- C. DHCPv6 address requests.
-- D. Reverse DNS lookups.
+**8.** A clinic in Kisumu turns on IPv6 for its PCs. They should build their own addresses, as there is no DHCPv6 server. Each PC now has only an address that starts with fe80. A capture on a PC shows, every few minutes:
 
-*Choose one.*
+```text
+ICMPv6 Router Advertisement, from fe80::1 to ff02::1
+  M flag: 0   O flag: 0   router lifetime: 1800
+  Prefix: 2001:db8:12:5::/80
+    on-link: 1   autonomous: 1   valid: 86400
+```
 
-**9.** Which prompt shows that an IOS user is in privileged EXEC mode?
+What should be changed on the router? *Choose one.*
 
-- A. `R1>`
-- B. `R1(config)#`
-- C. `R1(config-if)#`
-- D. `R1#`
+- **A.** The length of the prefix that it announces
+- **B.** IPv6 routing, which has to be turned on first
+- **C.** The M flag, so that the PCs ask for an address
+- **D.** The router's own address, which starts with fe80
 
-*Choose one.*
+**9.** The fish market in Olhao wants a camera on the quay, 150 metres of cable away from its switch. The camera has a copper port and a fibre port. The only power socket on the way is in a kiosk, 70 metres from the switch. At the quay there is none. What should the market lay? *Choose one.*
 
-**10.** A DNS lookup in the capture goes to port 53 over UDP and gets an answer. When would the same lookup use TCP instead?
+- **A.** Copper of the best category in one piece to the camera
+- **B.** Fibre in one piece from the switch to the camera
+- **C.** Copper in one piece, with the port fixed at 100 Mb/s
+- **D.** Copper to a PoE switch in the kiosk, and on to the camera
 
-- A. When the answer is too large for one UDP response.
-- B. When the client wants the answer encrypted on the wire.
-- C. When the server is on another subnet.
-- D. Whenever the client is a Linux machine.
+**10.** A ferry office in Lamu moves its booking site to a new address on Saturday at 06:00. The site's DNS record has a TTL of 24 hours. The office will lower it to 5 minutes before the move. From 06:10 on Saturday, no visitor should still get the old address. Which is the latest of these times at which lowering the TTL still works? *Choose one.*
 
-*Choose one.*
+- **A.** Saturday at 05:50
+- **B.** Saturday at 04:30
+- **C.** Friday at 05:30
+- **D.** Friday at 18:00
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** SYN, SYN-ACK, ACK is TCP's three-way handshake; data flows only after it. A is wrong: TLS starts after the handshake, with a ClientHello. B is wrong: DNS usually runs over UDP port 53 with a query and a response. D is wrong: UDP has no handshake and no acknowledgments. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/).
+**1. B.** At 13:00 Bina saved the running configuration, and the new address was in it (constraint 2). After a restart, a router loads its startup configuration. (A) happens to a router that has no startup configuration at all. GATE has one. (C) takes the change for a deleted line. The saved configuration has an address for this port. (D) is right for a change that nobody has saved yet. The daily save came two hours after this one. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Key concepts](#key-concepts)
 
-2. **C.** MAC addresses are in the Ethernet header and change at every router hop. A is wrong: IP adds IP addresses, which stay the same end to end without NAT. B is wrong: TCP adds port numbers. D is wrong: TLS encrypts data; it adds no addresses. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/).
+**2. B.** Dorje is beside GATE on Monday evening and has the key to the console. A slip is undone within minutes, and the orders wait less than 15 minutes (constraint 3). (A) goes against constraint 2, and it doesn't help after a slip. Nothing loads the saved copy by itself. (C) goes against constraint 2, and it makes a slip permanent. Not even a restart would bring the old address back. (D) is the usual way when nobody is beside the router. Here 10 minutes and a restart of eight make a break of 18, and 15 are allowed. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Cisco IOS XE: device setup and scheduled reload](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-8/configuration_guide/sys_mgmt/b_178_sys_mgmt_9600_cg/performing_device_setup_configuration.html)
 
-3. **A.** Changes live in the running configuration until they are saved to startup. B is wrong: it only displays the configuration. C is wrong: it schedules a reboot; it saves nothing. D is wrong: it shows log messages on the session. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [FRRouting user guide](https://docs.frrouting.org/en/latest/).
+**3. B.** Lines 0 to 4 accept Telnet with one shared password, so a sign-in that lands there is asked for no name. That goes against constraint 1. (A) changes the local port. Nobody outside can reach it, and it already asks for a name. (C) helps when a key is short or has leaked. Telnet doesn't use the key at all. (D) makes all lines alike too, but it opens the good ones to Telnet and the shared password. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Configure SSH on Routers](https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html)
 
-4. **B.** VTY lines take remote sessions; `transport input ssh` allows only SSH and `login local` uses the local users. A is wrong: the console is the local cable port, not remote access. C is wrong: `all` still allows Telnet. D is wrong: it sets the SSH version but leaves the lines' transport as it was. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [FRRouting user guide](https://docs.frrouting.org/en/latest/).
+**4. D.** Three SYNs got no answer at all, not even a RST, while the second PC gets through. That fits a silent drop for this one address (constraint 1). (A) is right when the answer is missing or wrong. Packet 2 gives the partner's true address. (B) is right when a RST comes back: the server is reached, but nothing listens on that port. Here nothing came back. (C) is right when packets get lost for everybody. The second PC uses the same line at the same minute, and it works. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [RFC 9293: TCP, connection setup and reset](https://www.rfc-editor.org/rfc/rfc9293.txt)
 
-5. **D.** IOS names the RSA key from the hostname and domain name, so both must exist first. A is wrong: a banner is good practice but not needed for keys. B is wrong: the enable secret protects privileged mode; keys don't need it. C is wrong: routing has nothing to do with key generation. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [FRRouting user guide](https://docs.frrouting.org/en/latest/).
+**5. D.** 198.51.100.7 is outside the PC's own network, so the PC sends the frame to its router, 10.5.1.53. The IP packet inside still names the web server. (A) is the destination of packet 1, which has to stay out. The DNS server is in the same network, so the frame goes straight to it. (B) is the PC's own. It is the source of packets 3 to 5, and the destination of packet 2. (C) never appears on this cable. A frame's MAC addresses are good only for one network, and the server is in another one. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [RFC 1122: requirements for hosts, local or remote destination](https://www.rfc-editor.org/rfc/rfc1122.txt)
 
-6. **C.** The client starts TLS with a ClientHello listing its versions, ciphers and key share. A is wrong: the server sends the certificate. B is wrong: SYN belongs to TCP and came before. D is wrong: tickets come later, for resuming sessions. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/).
+**6. D.** The server offers plain HTTP only. The request, with the path of the page, travels inside TCP without encryption, so the capture shows it. (A) is right for a site with TLS, when the browser sends only the site's name in the clear. Here the whole request can be read. (B) is the most that is left when the names in DNS and in the request are encrypted too. Here nothing is. (C) names a person. The capture shows which PC sent the request, and not who sat in front of it. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Key concepts](#key-concepts)
 
-7. **D.** Link-local addresses are in `fe80::/10` and never leave the link. A is wrong: 2001:db8::/32 is the documentation prefix, global in form. B is wrong: fd00::/8 is a unique local address, routable inside an organisation. C is wrong: ff02::1 is the all-nodes multicast group. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/).
+**7. D.** The machine doesn't negotiate, so the switch found the speed but fell back to half duplex. One end is full and the other half. Only the switch can be changed. (A) gives the port a speed that the machine doesn't have, and the link would go down. (B) is right for a bad cable, which shows up as CRC errors. This port has none, and its late collisions fit the half duplex. (C) is the best cure for most ports. Here the machine's card can't be set to auto. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Cisco: Troubleshoot Switch Port and Interface Problems](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html)
 
-8. **B.** NDP, part of ICMPv6, sends a solicitation to a solicited-node multicast address. A is wrong: ARP is IPv4's method and uses broadcast. C is wrong: DHCPv6 gives addresses; it doesn't resolve MACs. D is wrong: DNS maps names, not link-layer addresses. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/).
+**8. A.** A PC adds a 64-bit part of its own to the prefix. 80 and 64 don't make 128, so it ignores the prefix. A /64 fits. (B) is right when no such message arrives. The router is already announcing itself. (C) sends the PCs to a DHCPv6 server, and the clinic has none. (D) looks strange, but it is normal. A router always announces itself from its link-local address. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [RFC 4862: IPv6 stateless address autoconfiguration](https://www.rfc-editor.org/rfc/rfc4862.txt)
 
-9. **D.** The `#` alone marks privileged EXEC. A is wrong: `>` is user EXEC. B is wrong: that is global configuration. C is wrong: that is interface configuration. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [FRRouting user guide](https://docs.frrouting.org/en/latest/).
+**9. D.** The two pieces are 70 and 80 metres, both under the 100 metres that copper allows. The switch in the kiosk can also send power to the camera. (A) is still limited to 100 metres. A better category doesn't make the run longer. (B) is the usual answer for more than 100 metres. But fibre carries no power, and the quay has no socket. (C) has the same limit of 100 metres as a port at 1 Gb/s. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* *Read:* [Cisco: switch installation, cable lengths and PoE](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst3650/hardware/installation/guide/Cat3650hig_book/HIGINSTL.html)
 
-10. **A.** DNS falls back to TCP for large answers, such as zone transfers or truncated replies. B is wrong: plain DNS over TCP is not encrypted; that takes DNS over TLS or HTTPS. C is wrong: distance doesn't change the transport. D is wrong: the operating system doesn't decide this. *PCCD-F Paper N, Domain 1 (CCNA 1: Network infrastructure and connectivity).* Read: [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/).
+**10. C.** A resolver that asked just before the change may keep the record, with its old TTL, for 24 hours. After a change on Friday at 05:30, the last such copy is gone on Saturday at 05:30. (A) counts with the new TTL. But copies that were taken before still live for 24 hours. (B) would do for an old TTL of one hour. (D) is only 12 hours before the move. Some resolvers would keep the old address until Saturday evening. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [RFC 1034: domain concepts, TTL before a change](https://www.rfc-editor.org/rfc/rfc1034.txt)
 
 </details>
 

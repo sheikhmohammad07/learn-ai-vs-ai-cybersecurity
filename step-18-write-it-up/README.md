@@ -170,122 +170,156 @@ Be my teacher for this step. Play Valmora's director, who has two minutes. Ask m
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-18.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** What belongs on the first page of a penetration-test report?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. The raw scanner output.
-- B. A list of every command run during the test, in order, with its full output.
-- C. The tester's tool versions.
-- D. An executive summary: what was tested, what matters most, what to do.
+#### Case 1: Cold rooms and four findings
 
-*Choose one.*
+> Banilad Cold Storage in Cebu keeps vaccines for three provinces. If a room stays warm for six hours, its stock is lost. An alarm goes over the office network to the person on call. A guard sits at the gate day and night. A testing firm has finished its work, with these findings:
+>
+> ```text
+> id  where                    CVSS base  what the test showed
+> F1  old training server      9.3        full control, by anybody who can reach it
+> F2  payment files            6.1        office users can change a file after approval
+> F3  alarm panel, cold rooms  5.3        office users can switch alarms off, no password
+> F4  guest wifi               5.1        guests can reach the office network
+> ```
+>
+> **Constraints**
+>
+> 1. The training server stands alone in a network that has no other machine and no way in from outside. It holds no real data, and belongs to the head of staff, Oscar Lim.
+> 2. Before the bank pays a file, it calls the finance head, who reads out each receiver and sum from paper.
+> 3. A risk may be accepted only by the owner of the system, in writing and with an end date.
+> 4. Hilom Pharma makes the vaccines. Its technicians put in the alarm panel and repair it. By contract, these technicians hear within five days of any danger to the stock. Steps that repeat an attack go only to the people who fix it.
 
-**2.** A finding is technically high but on a system with no real data. How should the report rank it?
+**1.** What should stand first on the page for the directors? *Choose one.*
 
-- A. Always at the top, because it is high.
-- B. Leave it out, since the data is low value.
-- C. By business impact, which may put it below a medium.
-- D. Let the scanner's order decide.
+- **A.** F3 together with F4
+- **B.** F1 together with F2
+- **C.** F1, on its own
+- **D.** F2, on its own
 
-*Choose one.*
+**2.** The IT lead wants to leave F1 as it is until the server is thrown away in June. The report should show this as an accepted risk. Whose decision does it need? *Choose one.*
 
-**3.** What is the purpose of a retest?
+- **A.** Oscar Lim's, in writing, until June
+- **B.** The directors', at their next meeting
+- **C.** The testing firm's, after a new score
+- **D.** The IT lead's, in writing, until June
 
-- A. To prove each reported finding is actually fixed.
-- B. To find new findings.
-- C. To re-run the whole scan from scratch and see whether anything new has appeared.
-- D. To bill the client again.
+**3.** Two days after the report, F3 is still open. What should the company send to the technicians of Hilom Pharma? *Choose one.*
 
-*Choose one.*
+- **A.** F3 in plain words, without the steps
+- **B.** The full report, after a promise of secrecy
+- **C.** The news that F3 is closed, after its retest
+- **D.** F3 in full, with the steps that repeat it
 
-**4.** Responsible disclosure of a flaw in someone else's system means what?
+**4.** The panel can only be repaired in March. The report should name one step that protects the stock best until then. Which one? *Choose one.*
 
-- A. Report it privately to the owner or a CERT and give time to fix.
-- B. Publish it at once so everyone can defend.
-- C. Exploit it first to measure the real impact, then report it with the evidence.
-- D. Sell it to the highest bidder.
+- **A.** The guard reads the room temperatures every two hours
+- **B.** Guests are kept out of the office network from tonight
+- **C.** The panel is cut off from the office network from tonight
+- **D.** Office users are told in writing not to touch the panel
 
-*Choose one.*
+#### Single questions
 
-**5.** Why write a finding for two readers?
+**5.** A group of vet clinics in Kilkenny was tested. An AI agent writes the report, and one sentence says: "The tester read all 4,200 customer records." The evidence shows:
 
-- A. To make the report longer.
-- B. Boards set priorities and engineers make fixes; each needs their part.
-- C. To hide the technical detail.
-- D. Because the regulator requires exactly two sections.
+```text
+Scope:     the tester may open two records as proof
+Query 1:   count of records that the hole gives access to: 4,200
+Query 2:   records 17 and 18 opened
+Web log:   no other use of the hole in the last 12 months
+           (the hole is 12 months old)
+```
 
-*Choose one.*
+What should the sentence say? *Choose one.*
 
-**6.** What are rules of engagement in a test report?
+- **A.** A stranger could read two records, which the tester opened as proof
+- **B.** A stranger has read 4,200 records in the last twelve months
+- **C.** A stranger could read all 4,200 records, and the tester opened two
+- **D.** The tester counted the records, and no customer data was at risk
 
-- A. The firewall rules in place on the day the test begins and ends
-- B. The order findings are fixed.
-- C. The tester's pay.
-- D. The agreed scope, timing and limits, written before the test.
+**6.** A chain of pharmacies in Gabes has one engineer with 10 hours before a holiday. The report gives four findings. A fix that is only half done doesn't help.
 
-*Choose one.*
+```text
+finding  likely loss per year   hours to fix
+P1       40,000 dinars          6
+P2       30,000 dinars          5
+P3       25,000 dinars          5
+P4        8,000 dinars          1
+```
 
-**7.** A finding's evidence is a single unlabelled screenshot. What should you do before it goes in the report?
+Which findings should be fixed before the holiday? *Choose one.*
 
-- A. Remove the finding.
-- B. Raise its severity so the missing proof matters less to the reader.
-- C. Trust it and move on.
-- D. Strengthen it: add the request, response and steps to reproduce.
+- **A.** P1 and P4
+- **B.** P2 and P3
+- **C.** P1 and P2
+- **D.** P2 and P4
 
-*Choose one.*
+**7.** The libraries of Athlone share one website. A scan and tests by hand show the same fault on 14 pages: a reader can open another reader's data. All 14 pages call one shared function, and that function doesn't check who is asking. How should the report show this? *Choose one.*
 
-**8.** Which sentence is a business-impact statement, not a technical one?
+- **A.** As one finding about the worst page, with 13 pages in a note
+- **B.** As one finding about the function, with the 14 pages listed
+- **C.** As three findings, for pages with high, middle and low scores
+- **D.** As 14 findings, one for each page, each with its own score
 
-- A. The login endpoint is vulnerable to SQL injection.
-- B. An attacker could transfer funds from any customer account.
-- C. The query concatenates user input.
-- D. The CVSS base score is 9.8.
+**8.** A TV station in Davao was tested. The report must say how well its monitoring worked. Davao is eight hours ahead of UTC.
 
-*Choose one.*
+```text
+Tester's notes (UTC)
+02:10  signs in as test-user
+02:25  copies the test file
+Monitoring (Davao time)
+10:02  alert: strange sign-in, m.reyes
+10:31  alert: strange sign-in, test-user
+```
 
-**9.** When should a finding be marked 'open' in the final report?
+Which sentence is true? *Choose one.*
 
-- A. When the client dislikes the fix.
-- B. When it is low severity, since low findings can be left in the report as accepted.
-- C. When the retest shows it isn't fixed, with the reason and interim risk.
-- D. When there wasn't time to test it.
+- **A.** The alert came 8 minutes before the sign-in, so it was a false alarm
+- **B.** The alert came 21 minutes after the sign-in, and after the copy
+- **C.** The alert came 6 minutes after the sign-in, and before the copy
+- **D.** No alert came for this test, as both belong to somebody else's work
 
-*Choose one.*
+**9.** Nour, a dental technician in Nabeul, saw by chance that an online service for dental labs shows other labs' patient files. Nour stopped at once. The maker abroad has not answered three letters in seven weeks. This week, a customer told Nour that strangers have used the hole. What should Nour do now? *Choose one.*
 
-**10.** Why follow published write-ups like Anthropic's or AWS's as models?
+- **A.** Warn the other labs in a public post
+- **B.** Collect some files as proof for the maker
+- **C.** Write to the maker, and give them 90 days
+- **D.** Report it in private to the national CERT
 
-- A. They show how to explain a real attack clearly to a mixed audience.
-- B. They reveal working exploit code that testers can copy for their own reports.
-- C. They are legally required reading.
-- D. They set the CVSS scores.
+**10.** A tour office in Tozeur sells desert tours online. A tester could change the price in the browser and book a tour of 300 dinars for one dinar. Each evening at eight, the office compares payments with prices and cancels wrong bookings. Most tours are booked in the morning and leave at noon. What should the report tell the owner about the harm? *Choose one.*
 
-*Choose one.*
+- **A.** The server trusts a price that comes from the browser
+- **B.** The office earns nothing online until the hole is closed
+- **C.** Guests can book for one dinar, but no money is lost
+- **D.** Guests can take a same-day tour for almost nothing
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Leaders read the summary; detail comes later. A is wrong: raw output is an appendix. B is wrong: commands are evidence, not the summary. C is wrong: versions go in scope or appendices. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST SP 800-115: technical guide to security testing](https://csrc.nist.gov/pubs/sp/800/115/final).
+**1. A.** A visitor on the guest wifi can reach the office network and switch off the alarms there. Two middle scores together can cost the whole stock, and nobody would be called. (B) follows the order of the scores, and leaves out the one loss that nobody would see in time. (C) has the highest score, but a base score knows nothing of the place. Here the server holds nothing and leads nowhere (constraint 1). (D) is about money, which directors care for. But the bank's call would find a changed receiver or sum (constraint 2). *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [CVSS v4.0 User Guide](https://www.first.org/cvss/v4-0/user-guide)
 
-2. **C.** Business impact leads the ranking for a board. A is wrong: severity isn't impact. B is wrong: it still belongs, ranked honestly. D is wrong: scanner order isn't risk. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [CVSS v4.0 specification (FIRST)](https://www.first.org/cvss/v4-0/).
+**2. A.** The server belongs to Oscar Lim, and only the owner may accept its risk, in writing and with an end date (constraints 1 and 3). (B) is usual in some companies for large risks. This company's rule names the owner of the system. (C) gives the tester a decision about somebody else's risk. A tester reports what is there. (D) has the right form. But the IT lead looks after the server and doesn't own it. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [The loop: find, attack, fix, prove, detect: FINDINGS.md](../docs/the-loop.md#findingsmd)
 
-3. **A.** A report without retests claims fixes it hasn't checked. B is wrong: that's a new engagement. C is wrong: a retest targets the findings. D is wrong: not the purpose. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST SP 800-115: technical guide to security testing](https://csrc.nist.gov/pubs/sp/800/115/final).
+**3. D.** Hilom's own technicians repair the panel, so they need the steps, and the five days are running (constraint 4). (A) is right for a customer who only has to know of the danger. These people have to repair the panel. (B) would hand over the steps for F1, F2 and F4 too. Hilom repairs none of these, with or without a promise. (C) is a good message for later. The stock is in danger now, and the contract gives five days. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Instructions](#instructions)
 
-4. **A.** Private report, reasonable time, no misuse. B is wrong: immediate full disclosure can cause harm. C is wrong: exploiting it is a crime. D is wrong: selling it is a crime. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [ISO/IEC 29147: vulnerability disclosure](https://www.iso.org/standard/72311.html).
+**4. A.** A room has to stay warm for six hours before its stock is lost, and a guard is always there. This works whoever has switched the alarms off. (B) closes F4 and is worth doing. But an office user, or somebody with their password, can still switch the alarms off. (C) keeps everybody away from it, but the alarms go out over that network, and then nobody is called. (D) is quickly done, but it stops nobody who wants to do harm. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-5. **B.** Each reader needs a different level of detail. A is wrong: length isn't the goal. C is wrong: detail is included, placed well. D is wrong: no such rule. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST SP 800-115: technical guide to security testing](https://csrc.nist.gov/pubs/sp/800/115/final).
+**5. C.** Query 1 shows how far the hole reaches, and query 2 what was really opened. A report has to keep the two apart. (A) takes the proof for the whole danger. The hole gives access to all 4,200. (B) tells of a real theft. The log covers the hole's whole life and shows no other use. (D) stops at the count. The data of 4,200 people lay open for a year. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-6. **D.** They define what was in and out of bounds. A is wrong: those are controls. B is wrong: that's remediation. C is wrong: not that. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST SP 800-115: technical guide to security testing](https://csrc.nist.gov/pubs/sp/800/115/final).
+**6. B.** P2 and P3 fill the 10 hours and take away 55,000 dinars of likely loss. No other choice within 10 hours takes away more. (A) starts with the largest loss, but takes away only 48,000 dinars and leaves three hours that fit nothing. (C) takes away the most, 70,000 dinars, but needs 11 hours. (D) takes away 38,000 dinars and leaves four hours unused. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-7. **D.** Evidence must let someone reproduce and verify. A is wrong: a real finding deserves good evidence. B is wrong: severity isn't a cover. C is wrong: thin evidence undermines the report. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST SP 800-115: technical guide to security testing](https://csrc.nist.gov/pubs/sp/800/115/final).
+**7. B.** The 14 faults have one cause, and one repair in the function closes them all. The list of pages tells the retest where to look. (A) names a page as the cause. An engineer might repair only that page. (C) sorts the pages by harm, but each group still hides the one cause. (D) is right when each page has a fault of its own. Here 14 people might get the same job. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [NIST SP 800-115, Technical Guide to Information Security Testing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf)
 
-8. **B.** Impact speaks in money, data and trust. A is wrong: that's the technical finding. C is wrong: that's the cause. D is wrong: that's the score. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [CVSS v4.0 specification (FIRST)](https://www.first.org/cvss/v4-0/).
+**8. B.** The sign-in at 02:10 UTC is 10:10 in Davao, and the copy is at 10:25. The alert for test-user came at 10:31. (A) takes the alert of 10:02, which names m.reyes. That one needs a look of its own. (C) counts from the copy at 10:25. The sign-in was 15 minutes earlier. (D) overlooks that the second alert names the tester's account. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 06, Why this step matters](../step-06-network-services-and-security/README.md#why-this-step-matters)
 
-9. **C.** Honesty about what's still open is part of the report. A is wrong: preference isn't the test. B is wrong: severity doesn't decide open or closed. D is wrong: then say it's untested, not closed. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST SP 800-115: technical guide to security testing](https://csrc.nist.gov/pubs/sp/800/115/final).
+**9. D.** The owner can't be reached, and people are being harmed now. A national CERT can reach the maker and warn others without making the hole known. (A) would warn the labs, but it would also show many more people where the files lie open. (B) means opening other people's patient files without any permission. (C) is the usual first step, and Nour has taken it three times. More waiting helps only the strangers. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [ETHICS.md: the pledge: The rules](../ETHICS.md#the-rules)
 
-10. **A.** Good public reports are templates for clarity. B is wrong: they don't hand out exploits. C is wrong: not required. D is wrong: they don't set scores. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Anthropic: Disrupting the first reported AI-orchestrated cyber espionage campaign](https://www.anthropic.com/news/disrupting-AI-espionage).
+**10. D.** The check comes at eight in the evening, and the tour left at noon. By then the guest has had the tour. (A) is the cause, and belongs in the part for the engineer. It doesn't tell the owner what can be lost. (B) makes it larger than it is. Honest guests still pay the full price. (C) would be right if tours left after the evening check. Most of these have already ended. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

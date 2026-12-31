@@ -179,122 +179,189 @@ Be my teacher for this step. Tell me that an attacker already has one staff lapt
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-19.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** What does a default-deny firewall stance mean?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Everything is blocked unless a rule explicitly allows it.
-- B. Everything is allowed unless a rule blocks it by name or by port.
-- C. Only inbound traffic is blocked.
-- D. Traffic is allowed during work hours only.
+#### Case 1: Between the office and the vats
 
-*Choose one.*
+> Ballyvourn Dairy, near Cork, has four zones, with one firewall between them: office 10.20.10.0/24, plant 10.20.20.0/24, guests 10.20.30.0/24 and servers 10.20.40.0/24. The office has 60 PCs, and staff open the server sites in a browser. The firewall reads its lines from the top, and the first line that fits decides.
+>
+> ```text
+> 1  allow  answers to connections that were allowed
+> 2  deny   10.20.30.0/24  ->  any
+> 3  allow  10.20.10.0/24  ->  10.20.40.0/28   tcp 443
+> 4  deny   10.20.10.0/24  ->  any
+> 5  allow  10.20.10.15    ->  10.20.40.20     tcp 22
+> 6  allow  10.20.20.0/24  ->  10.20.40.50     tcp 8883
+> 7  deny   any            ->  any             write to log
+> ```
+>
+> **Constraints**
+>
+> 1. Two machines in the same zone talk through the switch, and their traffic never passes the firewall.
+> 2. Line 4 must stay, because the auditor reads its counter every month.
+> 3. Each line may allow only what the dairy's work needs, and each has a written reason.
 
-**2.** Why does segmentation reduce the damage of a breach?
+**1.** Orla looks after the servers, from the machine 10.20.10.15. SSH to 10.20.40.20 doesn't open. What should the team change? *Choose one.*
 
-- A. It encrypts every file.
-- B. It stops the first foothold.
-- C. It makes passwords stronger.
-- D. An attacker on one machine can't reach other zones.
+- **A.** Let line 5 allow the whole office
+- **B.** Add a line for the way back to Orla
+- **C.** Put line 5 above line 4
+- **D.** Add port 22 to what line 3 allows
 
-*Choose one.*
+**2.** The payroll site moves from 10.20.40.12 to 10.20.40.22. The office has to reach it with HTTPS, as before. What must change? *Choose one.*
 
-**3.** What is the core idea of zero trust?
+- **A.** A new line for .22, above line 4
+- **B.** A new line for .22, below line 6
+- **C.** Line 3 gets the mask /24 for the servers
+- **D.** Nothing, as line 3 already fits .22
 
-- A. Trust everything inside the firewall.
-- B. Use one strong perimeter and trust the inside.
-- C. Trust no request for its location; check identity and device.
-- D. Remove all firewalls.
+**3.** The PC 10.20.10.31 has caught a worm. In ten minutes it tried to open file shares (tcp 445) on the addresses 10.20.40.60 to 10.20.40.99. The firewall's log shows nothing of it. What would have shown it to the team? *Choose one.*
 
-*Choose one.*
+- **A.** A sensor for traffic between office PCs
+- **B.** A log entry for what line 3 allows
+- **C.** An alert on what line 7 has logged
+- **D.** A log entry for what line 4 denies
 
-**4.** An analyst and an approver are on the same staff VLAN. Only the approver reaches the payments server. What made that possible?
+#### Case 2: The gate before the payments
 
-- A. A faster switch.
-- B. A separate VLAN for each person, so their traffic can be told apart by address.
-- C. Identity-aware access that checks who they are, not just their network.
-- D. A longer password for the approver.
+> Saging Tagum, a growers' cooperative in the Philippines, pays 3,000 families each week. The payments server used to be open to the whole staff network. Now a gate stands before it, which checks the person and the laptop. The gate has the address 10.9.0.5, and the staff network is 10.9.4.0/24. A managed laptop is one that the IT team looks after.
+>
+> ```text
+> Rule A  allow  group Approvers   if: managed laptop
+> Rule B  allow  group Finance     if: managed laptop, and staff network
+> Anyone else, or anything else: refused
+> ```
+>
+> **Constraints**
+>
+> 1. The gate checks person and laptop at the sign-in, which holds for 12 hours. It writes each request to its log.
+> 2. The accounts server makes the payment file at 02:00. The bank takes it until 11:00, and the approvers start at eight.
+> 3. The gate can check people only. It will be able to check programs next year. Nobody gets in because of an address alone.
 
-*Choose one.*
+**4.** On a Tuesday, four people open the payments page. Liza is in the group Approvers, and Ben in the group Finance:
 
-**5.** You turn on default deny and a branch's payroll upload stops working. What is the right response?
+```text
+1  Liza, managed laptop, wifi of a hotel
+2  Ben,  managed laptop, wifi of a hotel
+3  Liza, own tablet,     staff network
+4  Ben,  own phone,      staff network
+```
 
-- A. Turn default deny off.
-- B. Add that specific flow with a business reason, then re-test.
-- C. Allow the whole branch to reach everything until payroll is finished, then re-tighten.
-- D. Ignore it; payroll can wait.
+Who gets in? *Choose one.*
 
-*Choose one.*
+- **A.** Requests 3 and 4
+- **B.** Requests 1 and 2
+- **C.** Only request 1
+- **D.** Requests 1 and 3
 
-**6.** Which ATT&CK tactic does segmentation most directly hinder?
+**5.** In an agreed drill, an AI attacker works on a clerk's PC, which is managed. The team has two notes:
 
-- A. Initial access.
-- B. Lateral movement.
-- C. Reconnaissance.
-- D. Exfiltration over DNS.
+```text
+Attacker          14:19  finds Liza's sign-in for the gate on this PC,
+                         made at 05:10 today
+                  14:20  opens the payments page
+Payments server   14:20  payments page sent to 10.9.4.31
+```
 
-*Choose one.*
+Which change would have stopped this visit to the page? *Choose one.*
 
-**7.** What is microsegmentation?
+- **A.** A sign-in at the gate holds one hour
+- **B.** The server takes connections only from the gate
+- **C.** The gate asks for a longer password
+- **D.** Rule A asks for the staff network too
 
-- A. One firewall at the internet edge.
-- B. Splitting the network by floor of the building, one subnet per floor
-- C. Encrypting traffic between sites.
-- D. Rules fine enough to control traffic between individual services.
+**6.** After the drill's fixes, the nightly payment file no longer reaches the payments server. How should it get there this month? *Choose one.*
 
-*Choose one.*
+- **A.** The program gets an identity for this one task
+- **B.** The gate lets the accounts server's address pass
+- **C.** The program uses the sign-in of an approver
+- **D.** An approver sends the file by hand each morning
 
-**8.** How should firewall rule changes be made in this bootcamp?
+#### Single questions
 
-- A. Through reviewed files, so each change has a reason and a history.
-- B. By one-off commands for speed.
-- C. Only by the most senior engineer, verbally, so nobody else can make a mistake.
-- D. Automatically by Sentinel without review.
+**7.** A textile mill in Monastir plans default deny between its zones. An AI agent will read the firewall's log and draft one line for each flow that it finds. Logging began on 1 March, and today is 14 March. The stock count runs over the network on the last day of each month, and the tax upload on the last day of March, June, September and December. When should the mill switch over? *Choose one.*
 
-*Choose one.*
+- **A.** On 15 March, with the flows found until then
+- **B.** On 1 April, with the flows found until then
+- **C.** On 1 July, with the flows found until then
+- **D.** On 15 March, adding whatever breaks later
 
-**9.** A cross-zone move is blocked but raises no alert. What is missing?
+**8.** The fish auction in Killybegs has a Linux firewall with nftables. Port 5432 from the office to the database stays closed, although the team's file allows it. Two chains look at the same forwarded packets:
 
-- A. A detection rule for attempts to cross a boundary.
-- B. A faster firewall.
-- C. A second VLAN.
-- D. A stronger password policy.
+```text
+team's chain    priority 0    policy accept
+    office -> database, tcp 5432     accept
+    answers to open connections      accept
+maker's chain   priority 10   policy drop
+    office -> database, tcp 443      accept
+    answers to open connections      accept
+```
 
-*Choose one.*
+What opens the port, and nothing else? *Choose one.*
 
-**10.** Why test segmentation by trying to cross it, rather than reading the rules?
+- **A.** Set the maker's chain to policy accept
+- **B.** Give the team's chain the priority 20
+- **C.** Allow 5432 in the maker's chain too
+- **D.** Move the team's 5432 line to the top
 
-- A. Reading the rules is against policy, since it could reveal them to attackers.
-- B. Rules can look right and still leave a path; a test proves behaviour.
-- C. Tests are faster to write.
-- D. The firewall hides its rules.
+**9.** A shipyard in Subic has a rule that raises an alert for each denied connection between two zones. In a drill, an attacker made only three tries, from the scanner's own machine, at 11:00. The rule caught them, but nobody saw the alert among the others:
 
-*Choose one.*
+```text
+source                      alerts per day   when
+vulnerability scanner       560              01:00 to 02:00
+all other machines           12              all day
+```
+
+How should the rule change? *Choose one.*
+
+- **A.** Raise an alert only after 20 denied tries by one machine
+- **B.** Leave out the scanner's machine at any time of the day
+- **C.** Raise one alert each day, with a list of all denied tries
+- **D.** Leave out the scanner's machine between 01:00 and 02:00
+
+**10.** An insurance office in Sfax ran an agreed drill with an AI attacker. Staff save files on the file server all day. The backup server must reach every server. The person on call needs 15 minutes to cut off a PC.
+
+```text
+10:00  attacker on the reception PC, finds the sign-in of "localadmin"
+10:04  reception PC -> payments       denied, alert raised
+10:09  reception PC -> file server    signed in as localadmin
+10:12  file server -> backup server   signed in as localadmin
+10:15  backup server -> payments      connected, wrong password
+```
+
+Which change stops this attack the earliest, while the office can go on working? *Choose one.*
+
+- **A.** No way from the reception PC to the file server
+- **B.** A call to the person on call at the first alert
+- **C.** A different localadmin password on every machine
+- **D.** No way from the backup server to the payments
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** Default deny means you list what's allowed; the rest is blocked. B is wrong: that's default allow, the weaker stance. C is wrong: both directions are controlled. D is wrong: time isn't the basis. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page).
+**1. C.** Line 4 fits everything from the office that line 3 didn't allow, so line 5 is never reached. (A) opens the server to more people, and line 4 would still stop them first. (B) is right on a firewall that keeps no record of connections. Here line 1 already lets the answers through. (D) reaches only 10.20.40.0 to 10.20.40.15. The server .20 lies outside, and the whole office would get port 22. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Cisco: Configure IP Access Lists](https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html)
 
-2. **D.** It breaks lateral movement, the step after the foothold. A is wrong: it isn't encryption. B is wrong: it limits movement after, not the first foothold. C is wrong: unrelated to passwords. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+**2. A.** A /28 has 16 addresses, so line 3 ends at 10.20.40.15. The new line has to come before line 4, which stops the rest of the office's traffic. (B) would never be read for the office, because line 4 fits first. (C) makes the site work, but opens HTTPS on every server. The office needs one more (constraint 3). (D) is right for a new address up to .15. The address .22 is outside the /28. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Step 02, Key concepts](../step-02-address-plan-and-subnetting/README.md#key-concepts)
 
-3. **C.** Network location is not identity. A is wrong: that's the old perimeter model. B is wrong: that's the castle-and-moat model zero trust replaces. D is wrong: zero trust adds controls, not removes them. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/).
+**3. D.** The tries went from the office to the servers, so they came to the firewall. Line 3 allows only port 443, so line 4 denied them, and it writes no log. (A) is right for a worm that goes from one office PC to the next, because the firewall never sees that. These tries left the office zone. (B) would record visits to the server sites with HTTPS. Port 445 doesn't fit this line. (C) helps when somebody has to read a long log. Here line 7 logged nothing, because line 4 decided first. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Instructions](#instructions)
 
-4. **C.** Access depends on identity and device, not location. A is wrong: speed is unrelated. B is wrong: per-person VLANs don't scale and aren't the mechanism. D is wrong: password length isn't it. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/).
+**4. C.** Rule A asks for the group and a managed laptop, and says nothing about the place. The other three each miss something that their rule asks for. (A) trusts the staff network, as the old setup did. Both devices are private ones. (B) would be right if rule B didn't ask for the staff network. Ben is in a hotel. (D) looks only at the person. Liza's own tablet is not managed. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Cloudflare Access policies](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
 
-5. **B.** Default deny surfaces real flows you then allow explicitly. A is wrong: that abandons the control. C is wrong: too broad. D is wrong: breaking the business isn't acceptable. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page).
+**5. B.** The server sent its page to 10.9.4.31, a PC in the staff network, and not to the gate at 10.9.0.5. The attacker went around the gate, so no rule there could stop them. (A) is right when an old sign-in is used at the gate. Liza's was still good, but this visit didn't need it. (C) helps against guessing at the gate. Nobody guessed here, and the gate was not asked. (D) makes the gate stricter. The PC stands in the staff network anyway, and its visit never came to the gate. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [NIST SP 800-207, Zero Trust Architecture](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf)
 
-6. **B.** Segmentation stops moving between systems. A is wrong: that's the first foothold. C is wrong: scanning happens before. D is wrong: that's a different control. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+**6. D.** The gate can check only people for now (constraint 3). An approver starts at eight, and the bank takes the file until 11:00. (A) is the best way as soon as the gate can check programs. That comes next year. (B) works at once, but then anybody on that server gets in. The rule says that an address alone is not enough. (C) would write a person's name in the log for work that they didn't do, and give the program all of their rights. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-7. **D.** It goes below zones to service-level control. A is wrong: that's a perimeter. B is wrong: physical layout isn't the point. C is wrong: that's a VPN. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page).
+**7. B.** The stock count and the tax upload both run on 31 March. After that day, the log holds the rare flows too, and the agent can draft lines for them. (A) is right when every flow has run since 1 March. Two of them haven't, and they would fail on 31 March. (C) waits for a second tax upload. The first one already shows the flow. (D) is quick, but it finds out about the tax upload on the very day when it is due. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-8. **A.** Rules as code give a reason, a diff and a rollback. B is wrong: one-off commands leave no record. C is wrong: verbal changes aren't auditable. D is wrong: changes need a person. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page).
+**8. C.** In nftables, an accept ends only its own chain. The packet then goes on to the next chain, and there the policy drops it. (A) opens the port, but also everything else that the maker's chain now stops. (B) only changes the order. The maker's chain would then drop the packet first, and a drop is final. (D) helps when an earlier line of the same chain drops the packet. Here it passes the team's chain and is dropped after it. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [nft manual page, Overall evaluation of the ruleset](https://www.netfilter.org/projects/nftables/manpage.html)
 
-9. **A.** Blocking and detecting are both needed; a blocked attempt is still a signal. B is wrong: speed isn't it. C is wrong: VLANs don't detect. D is wrong: passwords aren't it. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [MITRE ATT&CK](https://attack.mitre.org/).
+**9. D.** That takes away 560 alerts that are known and planned. The 12 others stay, and so does a try from the scanner's machine at 11:00. (A) would miss the three tries, and still raise alerts for the scanner. (B) ends the noise too, but the attacker in the drill sat on that very machine. (C) is easy to read, but the team might hear of an attacker many hours later. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Sigma: conditions and filters](https://sigmahq.io/docs/basics/conditions.html)
 
-10. **B.** Behaviour, not intent, is what matters. A is wrong: reading is fine, but not proof. C is wrong: not the reason. D is wrong: rules are readable. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [nftables wiki](https://wiki.nftables.org/wiki-nftables/index.php/Main_Page).
+**10. C.** The sign-in from the reception PC worked on two more machines. With a different password on each, the attacker would have stayed on the reception PC at 10:09. (A) would stop the move at 10:09, but reception also saves its files there. (B) is right when somebody can act within minutes. From 10:04, the PC would be cut off at 10:19, after the last move. (D) comes at the last step only, and the backup server must reach every server. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Windows LAPS overview](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview)
 
 </details>
 

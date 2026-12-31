@@ -172,122 +172,176 @@ Be my teacher for this step. Ask me for the three machines an attacker would wan
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-13.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why build the asset list before testing anything?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. You can't defend, or scope a test of, what you don't know you own.
-- B. Scanners refuse to run unless an asset list is loaded into them first.
-- C. It makes the scan faster.
-- D. Auditors ask for it only at year end.
+#### Case 1: May's list, today's scan
 
-*Choose one.*
+> Samudra Tea Auctions in Colombo has one network for its servers, 10.4.10.0/24. In May, the team wrote a list of all its machines and hardened each one. Today they have scanned the network from the staff side. The addresses below are shortened.
+>
+> ```text
+> list from May                         scan of today
+> .11 files-1  MAC ..01  22, 445        .11  MAC ..01  22, 445
+> .12 print-1  MAC ..02  9100           .25  MAC ..02  80, 9100
+> .13 web-1    MAC ..03  22, 443        .13  MAC ..03  22, 443, 5432
+> ```
+>
+> **Constraints**
+>
+> 1. Every machine on this network has a fixed address below .20, set on the machine itself. The DHCP server gives .20 to .99 to anything that asks for an address.
+> 2. The staff's computers send their print jobs to .12.
+> 3. On web-1 run the auction site and its database, which listens on port 5432. Nothing else uses this database.
+> 4. In May, the team turned off the printer's web page on port 80 and changed its admin password.
 
-**2.** An nmap scan finds a database port open on the web server's address. What is the first question?
+**1.** What should the team do about the machine at .25? *Choose one.*
 
-- A. Which exploit fits it?
-- B. How fast is the database?
-- C. Is nmap's result wrong?
-- D. Does anything need it open there?
+- **A.** Set .12 on the machine again, and leave the list as it is
+- **B.** Reserve .25 for it on the DHCP server, and change the list
+- **C.** Write .25 into the list, and leave the machine as it is
+- **D.** Cut the machine off, and find out who has connected it
 
-*Choose one.*
+**2.** What should the team check next on the machine at .25? *Choose one.*
 
-**3.** Which change best applies least privilege to a file server's service account?
+- **A.** If its MAC address has been copied
+- **B.** If the maker's password works again
+- **C.** If port 9100 can be closed for the staff
+- **D.** If the DHCP server has free addresses
 
-- A. Make it a domain admin so it never fails on a share it hasn't been given.
-- B. Let it log in interactively for debugging.
-- C. Give it access only to the shares it serves.
-- D. Share its password with the help desk.
+**3.** What is the best change for port 5432 on web-1? *Choose one.*
 
-*Choose one.*
+- **A.** Add it to the list as a known service
+- **B.** Move the database to another port number
+- **C.** Let the database listen on 127.0.0.1 only
+- **D.** Let the firewall pass it only from .11
 
-**4.** What does `PermitRootLogin no` in SSH's configuration prevent?
+#### Case 2: A helper for three servers
 
-- A. Using sudo after signing in.
-- B. Any SSH sign-in at all.
-- C. Copying files over SSH.
-- D. Signing in directly as root over SSH.
+> Lechera Cumbemayo, a dairy cooperative in Cajamarca, lets a coding agent prepare the work on its three servers. The agent reads reports, writes scripts and tests, and suggests a plan. Two admins check each script and run it themselves.
+>
+> Tonight, all three get new packages: first files, then orders, then wages. After each update, a test shows if the server is healthy. If it isn't, the admins go back to the old state.
+>
+> **Constraints**
+>
+> 1. The work ends at 02:00. A server may be started only if its update, its test and the way back would all fit by 02:00 at the latest.
+> 2. Orders needs 30 minutes for update and test, and 40 to go back. Wages needs 45 minutes for update and test, and 30 to go back. The admins do one server at a time.
+> 3. Every night at 03:00, the backup server signs in to each server over SSH and copies one folder. Nobody is there at that hour. The servers answer SSH only from the backup server and the admins' two computers. The agent works on a computer of its own.
 
-*Choose one.*
+**4.** The files server took longer than planned, and it is now 00:50. The agent's plan still lists both of the others. What should the admins do? *Choose one.*
 
-**5.** A default password is removed. What completes the loop for this finding?
+- **A.** Update orders, and leave wages for another night
+- **B.** Update orders and then wages, as the plan says
+- **C.** Update wages, and leave orders for another night
+- **D.** Leave both of them for another night
 
-- A. A note in the asset list that the default password is still set, for the next audit.
-- B. An email to the vendor.
-- C. A test that fails if the default works, and a rule that flags its use.
-- D. Changing the server's hostname.
+**5.** The agent's script asks for a code from a phone at every SSH sign-in. The admins try it on files in the afternoon, and both can sign in as they should. What should they do next? *Choose one.*
 
-*Choose one.*
+- **A.** Ask for the code only once a month on each known computer
+- **B.** Leave it on files tonight, and run it on the others if all is well
+- **C.** Run it on the other two servers too, just as it stands
+- **D.** Change it for one account, which gets a key for one task
 
-**6.** Why use SSH keys instead of passwords for admins?
+**6.** The agent wrote a test that tries the maker's password on each server over SSH. An admin read it and started it on the agent's computer. It reports:
 
-- A. Keys can't be guessed or sprayed like passwords.
-- B. Keys never need to be protected.
-- C. Keys make each SSH session faster, because no password has to be typed.
-- D. Keys remove the need for sudo.
+```text
+files    refused    PASS
+orders   refused    PASS
+wages    refused    PASS
+3 of 3 passed
+```
 
-*Choose one.*
+What should the admins do with this result? *Choose one.*
 
-**7.** Lynis reports 40 warnings. How should a team start?
+- **A.** Run the test again from one of their own computers
+- **B.** Change the three passwords, and run the test again
+- **C.** Close the finding on all three, and keep the test
+- **D.** Have a second agent read the test, then close it
 
-- A. Fix them in the order the report lists them, so nothing is skipped.
-- B. Fix the few that remove the most risk first, then work down.
-- C. Ignore them until there's a breach.
-- D. Reinstall every server.
+#### Single questions
 
-*Choose one.*
+**7.** A boat builder in Stavanger had an agent harden the SSH settings on a Linux server. The admins restarted the service. The file now shows:
 
-**8.** What makes MFA effective against stolen passwords?
+```text
+12   PermitRootLogin yes          # from the installer
+13   PubkeyAuthentication yes
+..
+88   PermitRootLogin no           # added by the agent
+89   PasswordAuthentication no    # added by the agent
+90   KbdInteractiveAuthentication no   # added by the agent
+```
 
-- A. It makes passwords longer.
-- B. It encrypts the password before it leaves the user's device.
-- C. It blocks all remote sign-in.
-- D. The attacker also needs a second factor they don't have.
+There are no other lines on these settings. Who can still sign in directly as root? *Choose one.*
 
-*Choose one.*
+- **A.** Anyone who holds a key for root
+- **B.** Nobody, as passwords are off
+- **C.** Anyone who knows root's password
+- **D.** Nobody, as line 88 comes last
 
-**9.** Which belongs in a patch plan?
+**8.** A cinema group in Lima wants to know if any server still runs Remote Desktop, port 3389. The policy is to remove it. A scan from the office gives:
 
-- A. Only the list of packages.
-- B. Order by exposure, a test, and a way to roll back.
-- C. Only the date of the last patch.
-- D. A promise to patch everything at once, on one weekend, to save effort.
+```text
+10.7.2.11   3389/tcp   closed
+10.7.2.12   3389/tcp   filtered
+10.7.2.13   3389/tcp   closed
+10.7.2.14   443/tcp    open     (3389 closed)
+```
 
-*Choose one.*
+What should the team do next? *Choose one.*
 
-**10.** A server appears in a scan but isn't on the asset list. What is it called, and why does it matter?
+- **A.** Look on .12 itself to see if the service runs
+- **B.** Remove the service from .12, where it was found
+- **C.** Record that no server runs the service
+- **D.** Open the port to .12 for the office, then scan again
 
-- A. A honeypot: it is a trap set to catch attackers.
-- B. A backup: it is safe.
-- C. Shadow IT: nobody patches or watches it.
-- D. A DMZ: it is isolated.
+**9.** A TV studio in Bergen has one afternoon for one change. An AI assistant has read the audit and the network plan, and lists four:
 
-*Choose one.*
+```text
+1  camera recorder: maker's password still set.
+   Own network, no link to any other, screen in a locked room
+2  stream server: SSH takes keys and passwords, open to the
+   internet. All admins use keys
+3  VPN: certificate and password. Could add a phone code
+4  editing PC: 31 old packages. No link to the internet
+```
+
+Which one should the studio do? *Choose one.*
+
+- **A.** Allow only keys on the stream server
+- **B.** Update the packages on the editing PC
+- **C.** Change the password of the recorder
+- **D.** Add a phone code to the VPN sign-in
+
+**10.** A hotel group in Negombo wants an agent to collect the list of installed packages from 40 Linux servers each night. On these servers, every user can read that list. New packages are installed by the admins, by hand. Which account should the agent get on each server? *Choose one.*
+
+- **A.** Root, with a key that works only at night
+- **B.** A user who may run the package tool as root
+- **C.** An ordinary user, with a key of its own
+- **D.** The admins' account, with a log of each command
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** Inventory comes first in every framework. B is wrong: they don't. C is wrong: not the reason. D is wrong: it's needed all the time. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks).
+**1. A.** The MAC address ends in 02, so it is print-1. It has lost its fixed address and asked DHCP for one, while the staff still print to .12. (B) keeps the address stable, but it breaks the rule for this network, and the jobs still go to .12. (C) is right when the list is out of date. Here the machine has changed, and the print jobs go to an address that is now empty. (D) is right for a machine that nobody knows. This one is on the list, under its MAC address. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Key concepts](#key-concepts)
 
-2. **D.** Unneeded services are attack surface; close what nobody needs. A is wrong: defenders first ask whether it should exist. B is wrong: irrelevant. C is wrong: verify, but the question is need. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Nmap reference guide](https://nmap.org/book/man.html).
+**2. B.** The fixed address is gone and the web page is on again. That is what a reset to the maker's settings does, and it brings back the maker's password too. (A) is worth a look when two machines show one MAC address. Here .12 is empty and only one machine has it. (C) would stop the printing. Port 9100 is on the list, and the staff need it. (D) is right when a machine gets no address. This one got .25. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Instructions](#instructions)
 
-3. **C.** Only the access it needs. A is wrong: far too much. B is wrong: service accounts shouldn't log in. D is wrong: shared passwords break accountability. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks).
+**3. C.** The site and its database are on the same machine, and nothing else uses it (constraint 3). So it needs no door to the network at all. (A) makes the list true, but the door stays open for every staff computer. (B) hides nothing from the next scan, and the database can still be reached. (D) is the right kind of rule when another server needs the database. Here files-1 has no use for it. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Key concepts](#key-concepts)
 
-4. **D.** Admins sign in as themselves and escalate with an audit trail. A is wrong: sudo still works. B is wrong: other users can sign in. C is wrong: file copy still works. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks).
+**4. A.** There are 70 minutes left. Orders needs 30 + 40 = 70 at worst. Wages needs 45 + 30 = 75, so it can't be started now or later. (B) is too long even if nothing goes wrong: 30 + 45 = 75 minutes, and only 70 are left. (C) would end at 02:05 if the test fails and the admins go back. (D) is right as soon as less than 70 minutes are left. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-5. **C.** Fix, prove, detect. A is wrong: notes don't prove anything. B is wrong: not part of the loop. D is wrong: irrelevant. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks).
+**5. D.** The backup server signs in at 03:00, when nobody can type a code (constraint 3). Its account needs a key that can do the copy and nothing else. (A) makes it easier for people. The backup server would still be asked, and nobody is there to answer. (B) is a careful way to find problems. But this one is already known, and files would have no copy tonight. (C) is right when only people sign in. Here, all three copies would fail from tonight on. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [sshd manual: authorized_keys file format](https://man.openbsd.org/sshd#AUTHORIZED_KEYS_FILE_FORMAT)
 
-6. **A.** Password guessing is one of the commonest attacks. B is wrong: private keys must be protected. C is wrong: speed isn't the point. D is wrong: unrelated. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks).
+**6. A.** The servers refuse every SSH connection from the agent's computer (constraint 3). So the password itself was never tried. (B) repairs something that nobody has seen broken, and the test would still prove nothing. (C) is right when the test can reach the sign-in. From the agent's computer, a server with the maker's password would pass too. (D) may find faults in the script. But the script can be perfect, and the place where it ran is still wrong. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [The loop: find, attack, fix, prove, detect: Why every attack needs a test and a rule](../docs/the-loop.md#why-every-attack-needs-a-test-and-a-rule)
 
-7. **B.** Prioritise by risk; hardening is never finished in one go. A is wrong: order isn't risk. C is wrong: too late. D is wrong: costly and loses evidence. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* Read: [Lynis](https://cisofy.com/lynis/).
+**7. A.** For each setting, SSH uses the first value that it finds. So line 12 counts, and root may sign in. Passwords are off, so a key is needed. (B) forgets that keys are on in line 13. Lines 89 and 90 close only the other way. (C) overlooks lines 89 and 90. They are the only lines on typed passwords, so they count. (D) is how some programs read their files, but this one keeps the first value, not the last. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [sshd_config manual: the first value is used](https://man.openbsd.org/sshd_config)
 
-8. **D.** Something you have or are, beside something you know. A is wrong: not what it does. B is wrong: not what it does. C is wrong: remote sign-in still works with both factors. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST SP 800-63B: authentication](https://pages.nist.gov/800-63-4/sp800-63b.html).
+**8. A.** "Filtered" means that something on the way dropped the probe. The scan can't say if the service runs behind it. (B) takes "filtered" for "open". Nobody has found the service there yet. (C) is right for the three that said closed: they answered, and nothing listens there. Server .12 gave no answer. (D) would show it too, but it makes a hole in the firewall for a question that one look can answer. *PCCD-F Paper N, Domain 4 (CCNA 4: Network services and security).* *Read:* [Nmap: Port Scanning Basics](https://nmap.org/book/man-port-scanning-basics.html)
 
-9. **B.** Patching safely needs priority, proof and recovery. A is wrong: incomplete. C is wrong: incomplete. D is wrong: risky and unplanned. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks).
+**9. A.** Anyone on the internet can guess passwords there all day, and nobody would miss them. The other three are out of a stranger's reach or have a second barrier. (B) is worth doing, but an attacker first has to reach that PC. (C) is the classic first change. But this recorder has no link, and its screen is behind a locked door. (D) adds a third proof to a sign-in that already asks for two. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-10. **C.** Unknown machines go unpatched and unmonitored. A is wrong: it may be anything; assume nothing. B is wrong: unknown isn't safe. D is wrong: nothing says so. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks).
+**10. C.** The job only reads, and any user can read this list. So the account needs no special right at all. (A) limits the hours, but for those hours the agent could do anything. (B) is right when the agent installs packages too. Here it could change 40 servers, and the job never needs that. (D) mixes the agent's work with that of people, and gives it all their rights. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

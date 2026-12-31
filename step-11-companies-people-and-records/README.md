@@ -171,122 +171,179 @@ Be my teacher for this step. Play an analyst from another company, then an analy
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-11.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A developer forgets the `WHERE org_id = ...` clause in one query. With forced row-level security on, what happens?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. The database still returns only the current company's rows.
-- B. The query returns every company's rows, since the WHERE clause is gone.
-- C. The query fails with a syntax error.
-- D. The query returns no rows at all, ever.
+#### Case 1: One desk, twelve clinics
 
-*Choose one.*
+> A firm in Accra runs a security desk for twelve clinics. Each clinic's staff sign in and see only their own cases. All the cases stand in one Postgres table. A row-level security policy, forced for every role that the software uses, compares the row's clinic with a setting in the database.
+>
+> The software keeps a few database connections open and uses each one again and again, for any clinic. The old part of the software makes the setting for the whole connection. The new part makes it for one transaction only.
+>
+> **Constraints**
+>
+> 1. When the setting is empty, the policy shows no rows.
+> 2. The firm doesn't tell a clinic anything about the others, not even how many cases they have.
+> 3. Clinic staff give a case's number on the phone, so it must be short. A lower number must mean an older case.
 
-**2.** Where should Sentinel get the current company for a request?
+**1.** One connection was used for three requests, in this order:
 
-- A. From a tool argument.
-- B. From the verified sign-in token.
-- C. From a request header the client sets.
-- D. From the model's last answer.
+```text
+request 1  Asafo      old part   sets the clinic, reads 12 rows
+request 2  Nima       new part   sets the clinic, reads 5 rows
+request 3  Kaneshie   new part   forgets to set the clinic, reads
+```
 
-*Choose one.*
+What does request 3 return? *Choose one.*
 
-**3.** Why should the Worker's database role lack `BYPASSRLS`?
+- **A.** The 12 rows of Asafo
+- **B.** The rows of Kaneshie
+- **C.** The 5 rows of Nima
+- **D.** No rows at all
 
-- A. So queries run faster, since the planner can skip the policy checks.
-- B. So migrations can't run.
-- C. So D1 can't reach Neon.
-- D. So no bug in the Worker can switch the policies off.
+**2.** One clinic files case 1041 on Monday morning and its next case, 1058, that evening. It asks the firm whether the day was busy. What should the firm change? *Choose one.*
 
-*Choose one.*
+- **A.** Give each case a long random number
+- **B.** Number each clinic's cases by themselves
+- **C.** Leave a random gap after each new number
+- **D.** Answer "not found" for other clinics' numbers
 
-**4.** Which shows a confused-deputy problem?
+**3.** The team adds a table for notes, with three notes for each of two test clinics. All its tests pass:
 
-- A. A tool reads another company's case from a caller-supplied ID.
-- B. A user forgets their password.
-- C. An approver approves a valid action after checking it against policy.
-- D. A case is closed by its analyst.
+```text
+test  connection  what it does                 result
+1     c1          A reads A's notes            3 rows   PASS
+2     c2          B reads B's notes            3 rows   PASS
+3     c3          A reads B's notes            0 rows   PASS
+4     c4          B guesses id of A's note     0 rows   PASS
+```
 
-*Choose one.*
+One change to the tests is possible before the release. Which one shows the most? *Choose one.*
 
-**5.** Why is the audit log append-only?
+- **A.** Let B guess a hundred more ids of A's notes
+- **B.** Let the four tests share one connection, in turn
+- **C.** Let all twelve clinics take part, and not two
+- **D.** Let the four tests run at the same moment
 
-- A. So it uses less storage.
-- B. So nobody, even with the Worker's access, can hide what was done.
-- C. So it can be searched faster.
-- D. So it can be shared with other companies.
+#### Case 2: The night the trams stood
 
-*Choose one.*
+> A tram operator in Lodz has a security desk with three roles. An analyst reads cases and proposes actions. An approver may do the same, and approve actions. The head of security sets the policy and gives people their roles, but doesn't approve single actions.
+>
+> Passengers' names and complaints stand in many cases. Outside auditors read the whole audit trail twice a year.
+>
+> **Constraints**
+>
+> 1. Nobody approves an action that they have proposed themselves.
+> 2. A person's role is written into their sign-in token, which is valid for 60 minutes. The server reads the role from there.
+> 3. From 22:00 to 06:00, one approver is on duty. If this person made the proposal, or hasn't answered after 20 minutes, the night traffic manager may approve. They get the approver role for the night.
+> 4. Only the operator's own staff may see data about passengers. Every call, allowed or refused, gets a row in the audit trail.
 
-**6.** A cross-tenant test reports "case not found" for one id and "access denied" for another. What leaks?
+**4.** One morning, the trail shows:
 
-- A. Nothing; both are refusals.
-- B. The case's contents, because the error message includes the row.
-- C. The other company's name.
-- D. Whether the other company's case exists.
+```text
+08:50  Oskar signs in, role: analyst
+09:05  the head of security makes Oskar an approver
+09:20  Lena proposes: block address 198.51.100.7
+09:22  Oskar approves this proposal: refused, role
+```
 
-*Choose one.*
+What should happen so that Oskar can approve it? *Choose one.*
 
-**7.** Why does sign-in data live in D1 and cases in Neon?
+- **A.** Oskar signs in again, then approves it
+- **B.** The head of security approves it for Oskar
+- **C.** The head of security enters the role again
+- **D.** Oskar proposes it again, then approves it
 
-- A. D1 can't store text.
-- B. Neon can't store users.
-- C. Each store does one job: D1 for auth, Neon for business records.
-- D. Better Auth refuses to use Postgres.
+**5.** In the night, Lena is the approver on duty. At 23:10, Lena proposes to cut a ticket machine off the network. It is 23:12. Who may approve this, and from when? *Choose one.*
 
-*Choose one.*
+- **A.** The night traffic manager, from 23:30
+- **B.** The night traffic manager, now
+- **C.** The head of security, now, by phone
+- **D.** Lena, now, as the approver on duty
 
-**8.** Who should be able to change which alerts Sentinel may close on its own?
+**6.** An analyst writes a comment on a case. What should the row in the audit trail hold? *Choose one.*
 
-- A. Any analyst on shift.
-- B. The CISO role only.
-- C. Sentinel itself, from experience.
-- D. Anyone who can sign in.
+- **A.** Person, time, tool, case number and result
+- **B.** Person, time, tool and case number, if it was allowed
+- **C.** Role, time, tool, case number and result
+- **D.** Person, time, tool, result and the whole comment
 
-*Choose one.*
+#### Single questions
 
-**9.** Why does the cross-tenant suite run in every step from now on?
+**7.** A film archive in Gdansk has two MCP servers and one sign-in server. The case server gets a call with a token. Its signature is right, and it says:
 
-- A. Any later change could open a leak, so the proof must be repeated.
-- B. Because Neon resets its row-level security policies each night at midnight.
-- C. To slow down development.
-- D. Because Better Auth expires tests.
+```text
+iss   https://signin.example
+aud   https://reports.example/mcp
+sub   u_4471
+org   film-archive
+exp   in 7 minutes
 
-*Choose one.*
+this server:  https://cases.example/mcp
+```
 
-**10.** Why must the per-transaction setting use `set_config(..., true)`?
+What should the case server do? *Choose one.*
 
-- A. So the setting is saved for every future session on that pooled connection.
-- B. So it applies to every company at once.
-- C. So the company applies only to that transaction and can't leak onward.
-- D. So the policy is turned off.
+- **A.** Refuse the call, and ask for a new sign-in
+- **B.** Answer the call, as the archive is the company
+- **C.** Answer the call, but only with a short list
+- **D.** Send the token on to the reports server
 
-*Choose one.*
+**8.** A pilot service in Kuantan keeps the cases of several ports in one Postgres database. The nightly report sets one port, then reads all three tables. It uses the role that owns them, which is no superuser and has no BYPASSRLS. The tables show:
+
+```text
+table       policy on org_id   row security   forced
+cases       yes                enabled        yes
+evidence    yes                enabled        no
+audit_log   yes                enabled        yes
+```
+
+What should be changed, so that the report shows one port only? *Choose one.*
+
+- **A.** Set the port again before `evidence`
+- **B.** Enable row security on `evidence`
+- **C.** Force row security on `evidence`
+- **D.** Write a new policy for `evidence`
+
+**9.** A payroll firm in Cape Coast runs one tool server for four companies. It can serve 600 calls an hour. Each company has bought 150 calls in any hour. Last evening, one company's agent made 580 calls in an hour, and the others were refused. The companies have 3, 10, 40 and 60 users. Which limit keeps the promise to all four? *Choose one.*
+
+- **A.** 600 calls an hour for the server
+- **B.** 150 calls an hour for each company
+- **C.** 5 calls an hour for each user
+- **D.** 300 calls an hour for each company
+
+**10.** Halina works for two printing houses in Bydgoszcz, Alba and Brama. Both use the same case desk. Halina is an approver at Alba and an analyst at Brama. In a chat that is signed in for Brama, Halina asks to approve case B-12, a case of Brama that somebody else proposed. The desk never lets a company learn about another one's cases. What should the tool answer? *Choose one.*
+
+- **A.** "Please sign in for Alba to approve this."
+- **B.** "This needs the approver role at Brama."
+- **C.** "Approved by Halina, approver."
+- **D.** "There is no case with this number."
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** The policy filters every query on the table, so a missed clause doesn't leak. B is wrong: that's what RLS prevents. C is wrong: the query is valid SQL. D is wrong: it returns the current company's rows. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/).
+**1. A.** The setting of request 2 ended with its transaction, and the older one came back. The old part made that one for the whole connection, so it still says Asafo. (B) takes the forgotten line as if it were there. The database knows only the setting, not who is asking. (C) would be right if the old part had served request 2. The new part sets the clinic for one transaction only. (D) is what the policy does with an empty setting (constraint 1). This one isn't empty. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [PostgreSQL: SET](https://www.postgresql.org/docs/current/sql-set.html)
 
-2. **B.** Only the verified token can't be forged by the caller. A is wrong: callers control arguments. C is wrong: callers control headers. D is wrong: the model can be steered. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 18: Securing Connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/).
+**2. B.** The clinic can see that others filed 16 cases that day (constraint 2). Numbers of its own tell it nothing about them, and stay short and in order (constraint 3). (A) hides the others' cases too. But nobody wants to read it out on the phone, and it shows no order (constraint 3). (C) makes the count less exact. But a busy week would still show in how fast the numbers grow. (D) stops a clinic that tries out numbers. This one only looked at its own two cases. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-3. **D.** The role used at run time must be bound by the policies. A is wrong: speed isn't the reason. B is wrong: migrations use the owner role. C is wrong: unrelated. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Neon: row-level security](https://neon.com/docs/guides/row-level-security).
+**3. B.** In real use, one connection serves one clinic after another, and a setting can be left over from the one before. Four tests on four new connections can't see that. (A) tries the same wall more often. A leftover setting would still not show. (C) adds more names to the same tests. Each clinic would again get a clean connection. (D) is right when every request has a connection of its own, and many come at once. Each test would still begin with a clean one here. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [PostgreSQL: SET](https://www.postgresql.org/docs/current/sql-set.html)
 
-4. **A.** The server used its own power on behalf of someone who lacked it. B is wrong: that's an account issue. C is wrong: that's intended. D is wrong: that's intended if the role allows it. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 18: Securing Connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/).
+**4. A.** The token from 08:50 still says "analyst" and is valid until 09:50 (constraint 2). A new sign-in brings a token with the new role. (B) looks quick, but this role doesn't approve single actions. (C) is right when the change of 09:05 went wrong. It is in the trail, but Oskar's token is older. (D) changes who made the proposal, and then Oskar couldn't approve it even with the right role (constraint 1). *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-5. **B.** Evidence that can be edited isn't evidence. A is wrong: it uses more, not less. C is wrong: search speed isn't the reason. D is wrong: it is per company. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/).
+**5. B.** Lena made the proposal, so nobody has to wait for Lena's answer (constraint 3). (A) is right when somebody else proposed it and Lena doesn't answer. The 20 minutes are for that case. (C) has the highest role, but it sets the policy and doesn't approve single actions. (D) has the role and the duty, but it is Lena's own proposal (constraint 1). *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/)
 
-6. **D.** Different answers let an attacker map ids. Answer the same way whether or not it exists. A is wrong: the difference is the leak. B is wrong: contents aren't returned. C is wrong: the name isn't returned. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/).
+**6. A.** This says who did what, when and with which result. The comment itself may name passengers, and the auditors from outside read every row (constraint 4). (B) leaves out the refused calls, and those must have a row too (constraint 4). (C) protects the staff's names, but several people share a role, so the row can't say who did it. (D) makes the row complete, and is right when all its readers may see what stands in the cases. The auditors may not. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Instructions](#instructions)
 
-7. **C.** The stack keeps auth and business data apart. A is wrong: D1 stores text. B is wrong: it could; the split is a design choice. D is wrong: it supports several databases. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Better Auth documentation](https://better-auth.com/docs).
+**7. A.** The token was made for the reports server. If the case server took it, whoever gets hold of a token there could use it here. (B) would be right for a token made for this server. A real signature and the right company don't say which door it opens. (C) gives less away, but still to a token that wasn't made for this server. (D) uses the token where it belongs. But the caller asked for cases, and the reports server has none. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [MCP security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)
 
-8. **B.** Policy belongs to the most accountable role. A is wrong: analysts work within policy. C is wrong: an AI doesn't set its own authority. D is wrong: too broad. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/).
+**8. C.** In Postgres, a table's owner isn't bound by its policies unless row security is forced. So the report reads the evidence of every port. (A) changes nothing. The setting is right, but nothing compares it with the rows for this role. (B) is the first step for a table without row security. Here it is done, and it binds every role but the owner. (D) is right when the rule itself is wrong or missing. The policy is there, and the owner simply passes it. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [PostgreSQL: Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
 
-9. **A.** Isolation is a property every change must keep. B is wrong: policies persist. C is wrong: speed isn't the point. D is wrong: nothing expires tests. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/).
+**9. B.** 4 x 150 = 600, so each company can use its full share at any time, whatever the others do. (A) is the limit that the server had last evening, in fact. One company took nearly all of it. (C) stays under 600 for all 113 users. But the company with 3 users would get 15 calls. (D) lets a company go on while the others are quiet. But two busy ones use up all 600. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [18.12 What else carries the company?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-else-carries-the-company/)
 
-10. **C.** Local settings end with the transaction, which matters with pooled connections. A is wrong: the opposite. B is wrong: it sets one company. D is wrong: it sets, not disables. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Neon: row-level security](https://neon.com/docs/guides/row-level-security).
+**10. B.** The sign-in is for Brama, where Halina is an analyst. They may see the case, so the tool can say plainly what is missing. (A) would bring a token with the approver role, but for Alba, where this case doesn't exist. (C) takes the role from one company into another. A role counts only where it was given. (D) is right for a case of another company. This one belongs to Brama, and Halina can read it. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

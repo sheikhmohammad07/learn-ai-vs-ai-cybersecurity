@@ -182,122 +182,180 @@ Be my teacher for this step. Ask me what an attacker needs to crack a password h
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-17.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Which password rule follows current NIST guidance?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Force a change every 30 days.
-- B. Require three character types and a maximum of 12 characters.
-- C. Forbid spaces and pasting.
-- D. Allow long passphrases and don't force regular rotation.
+#### Case 1: Night on ward four
 
-*Choose one.*
+> Santa Ligaya Hospital in Iloilo has 600 nurses. They sign in to the patient system from computers on the wards, and from home to see their hours. Last month, somebody outside tried passwords on 90 accounts, from three in the morning until noon. The system locked each of them after five wrong tries, and the wards could not work.
+>
+> Nurses often mistype after a holiday. The old rule stays until the team has chosen a new one.
+>
+> **Constraints**
+>
+> 1. The hospital's website shows the nurses' names, and a sign-in name is made from the name.
+> 2. All the wards, and the visitors' wifi, go out through 198.51.100.20. Last month's attack came from 70 addresses in 203.0.113.0/24, where no nurse lives or works. Each address made fewer than ten tries an hour.
+> 3. Each ward computer holds a certificate that the sign-in page can check.
+> 4. Nurses carry their phones at work, and change wards every week. The ward computers have Bluetooth, but no open port and no card reader.
 
-**2.** Why store passwords with Argon2 or bcrypt rather than a fast hash like SHA-256?
+**1.** Which rule stops the guessing without stopping the wards again? *Choose one.*
 
-- A. A slow hash makes large-scale cracking far more expensive.
-- B. A slow hash can't be reversed, while a fast hash can be decoded directly.
-- C. Fast hashes are not allowed by TLS.
-- D. Slow hashes take less storage.
+- **A.** Lock for 30 minutes after ten wrong tries
+- **B.** Lock after five tries, but count ward computers apart
+- **C.** Wait longer after each wrong try, whoever makes it
+- **D.** Block an address for a day after 50 wrong tries in an hour
 
-*Choose one.*
+**2.** Weeks later, with a new rule in place, the log shows:
 
-**3.** What is Kerberoasting?
+```text
+02:10-02:40  212 accounts, one wrong try each, 9 addresses
+02:41        r.salas signs in from 198.51.100.20
+02:44        r.salas opens the list of patients
+03:05        m.dizon, 4 wrong tries from 203.0.113.44
+03:06        m.dizon signs in from 203.0.113.44
+03:08        m.dizon opens the page with their own hours
+```
 
-- A. Flooding an authentication server with thousands of login attempts.
-- B. Stealing a browser cookie.
-- C. Requesting a service ticket and cracking it offline.
-- D. Phishing an admin for their password.
+What should the engineer on call do first? *Choose one.*
 
-*Choose one.*
+- **A.** Set new passwords for all of the 212 accounts
+- **B.** End the sessions of r.salas, and lock the account
+- **C.** Block all of the 9 addresses, and watch the 212 accounts
+- **D.** End the sessions of m.dizon, and lock the account
 
-**4.** Why is unconstrained delegation dangerous?
+**3.** The hospital wants a second factor for the ward computers that a false sign-in page can't steal. Which one fits? *Choose one.*
 
-- A. It slows down Kerberos.
-- B. A compromised server can act as any user who connects to it.
-- C. It disables MFA.
-- D. It stores every delegated user's password in plain text on that server.
+- **A.** A six-digit code from a small device
+- **B.** A passkey stored on each ward computer
+- **C.** A USB or card key that each nurse carries
+- **D.** A passkey on each nurse's own phone
 
-*Choose one.*
+#### Case 2: Seven lines on the map
 
-**5.** How can account lockout be turned against your own users?
+> Karkoun Marine repairs boats in Bizerte. In their own lab copy of the directory, the team has drawn a map of who can reach what. Every person in the yard is in the group Staff. The map shows seven lines.
+>
+> ```text
+> 1  Staff             may reset password of   svc-scan
+> 2  svc-scan          is local admin on       print server
+> 3  print server      holds the sign-in of    adm-karim
+> 4  adm-karim         is member of            Directory admins
+> 5  Staff             may ask a ticket for    svc-db (weak password)
+> 6  svc-db            is member of            Server operators
+> 7  Server operators  are local admins on     print server
+> ```
+>
+> **Constraints**
+>
+> 1. Karim uses adm-karim on the print server each Monday, to add printers. An account with rights on that server alone would do.
+> 2. The boat database runs as svc-db, and the office programs ask for its tickets all day. Its password is built into the database program. Only the maker can change it, in three weeks.
+> 3. The database needs rights on its own server only. Server operators was added in 2019, for one installation.
+> 4. A server keeps a sign-in that was made on it until it is started again.
 
-- A. Lockout makes hashing slower.
-- B. Lockout tells the attacker which accounts have valid passwords, since only those lock.
-- C. Lockout disables MFA.
-- D. An attacker locks many accounts on purpose to deny service.
+**4.** The team can remove only one line of the map for now. Which one has to go, so that no way leads from Staff to Directory admins? *Choose one.*
 
-*Choose one.*
+- **A.** Line 6, the membership of svc-db
+- **B.** Line 3, the sign-in on the print server
+- **C.** Line 1, the right to reset svc-scan
+- **D.** Line 5, the weak password of svc-db
 
-**6.** What makes passkeys resistant to phishing?
+**5.** What can the team do this week, so that line 5 is worth less to an attacker? *Choose one.*
 
-- A. The credential is bound to the real site and can't be used on a fake one.
-- B. Passkeys are much longer than passwords, so they take far longer to guess.
-- C. They are stored on a server.
-- D. They expire every hour.
+- **A.** Raise an alert on every ticket for svc-db
+- **B.** Lock svc-db after five wrong passwords
+- **C.** Take svc-db out of the group in line 6
+- **D.** Give svc-db a password of 30 random characters
 
-*Choose one.*
+**6.** Karim has a new account for the printers. The team's record of the change says:
 
-**7.** BloodHound shows a path from a normal user to admin. What does cutting one edge achieve?
+```text
+Tue 10:00  Karim uses only the new account from now on
+Wed 09:00  new map: all seven lines are still there
+           sign-in of adm-karim began  Mon 08:12
+           print server last started   6 weeks ago
+```
 
-- A. It deletes the admin account that sat at the end of the path.
-- B. It resets every password.
-- C. It removes the user from the directory.
-- D. It breaks that path; you re-run to confirm no path remains.
+What should the team do next? *Choose one.*
 
-*Choose one.*
+- **A.** Find out who used adm-karim there after the change
+- **B.** Wait until next Wednesday, then draw the map anew
+- **C.** Start the print server again, then draw the map anew
+- **D.** Close the change, since the new account is in use
 
-**8.** Which belongs in the Windows-only 'Go further' track, not the graded Samba work?
+#### Single questions
 
-- A. Kerberoasting a service account.
-- B. LDAP enumeration of users.
-- C. Active Directory Certificate Services abuse (ESC1 to ESC8).
-- D. Unconstrained delegation.
+**7.** A bookshop in Quezon City keeps the passwords of 200,000 customers as fast, salted hashes. Most customers sign in about once a year. The owner wants a stolen copy of the table to be worth little by next week, and doesn't want to lock anybody out. What should the team do first? *Choose one.*
 
-*Choose one.*
+- **A.** Run each stored hash through Argon2, and delete the old one
+- **B.** Ask every customer to choose a new password by next week
+- **C.** Store an Argon2 hash for each customer when they next sign in
+- **D.** Let new customers have Argon2, and leave the others as they are
 
-**9.** Password spraying tries one common password against many accounts. Why does it beat lockout?
+**8.** A theatre in Waterford has a PIN for each of its 60 staff, which opens the stage door. The table of PINs was copied by a thief this morning.
 
-- A. It uses a faster hash.
-- B. It disables the directory's lockout policy for all accounts at once.
-- C. Each account sees one or two tries, under the lockout limit.
-- D. It targets passkeys.
+```text
+PIN:            6 digits, chosen at random
+Stored as:      Argon2, each with its own salt
+Thief's speed:  about 100 guesses per second
+Plan:           all PINs change today at 18:00
+Now:            10:00
+```
 
-*Choose one.*
+When should the PINs change? *Choose one.*
 
-**10.** A service account has a weak password and a service ticket can be requested for it. What is the fix?
+- **A.** Now, as one PIN falls in under three hours
+- **B.** At 18:00, as one PIN takes about 28 hours
+- **C.** At 18:00, as one PIN takes several days
+- **D.** Now, as one PIN falls in about 17 minutes
 
-- A. Add it to the domain admins group.
-- B. A long random password (or managed account), and watch ticket requests.
-- C. Disable Kerberos for everyone.
-- D. Shorten its password so it's easy to rotate.
+**9.** A carpet exporter in Kairouan reads which accounts asked the directory for service tickets last night, between 01:00 and 01:10:
 
-*Choose one.*
+```text
+account        different services   tickets   on other nights
+backup-svc     38                   38        35 to 40 services
+mail-svc       1                    900       1 service, 850 to 950
+a.mejri        27                   27        no tickets
+h.riahi        2                    3         1 to 3 services
+```
+
+Which account should the team look into first? *Choose one.*
+
+- **A.** mail-svc
+- **B.** a.mejri
+- **C.** h.riahi
+- **D.** backup-svc
+
+**10.** A college in Sligo has a web page where students see their own files. The web server signs in to the file server as the student, and the file server decides what that student may open. The web server's account may act for any user, toward any server. A test showed that whoever takes the web server can act as an admin who visits the page. What should change? *Choose one.*
+
+- **A.** It may no longer act for any user, on any server
+- **B.** It gets a long random password, changed every month
+- **C.** It reads all files with one strong account of its own
+- **D.** It may act for users toward the file server only
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Length beats complexity; rotate only on evidence of compromise. A is wrong: forced rotation leads to weak, predictable changes. B is wrong: short maximums and complexity rules weaken passwords. C is wrong: blocking spaces and paste hurts password managers. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST SP 800-63B: authentication](https://pages.nist.gov/800-63-4/sp800-63b.html).
+**1. B.** The sign-in page can tell a ward computer by its certificate (constraint 3). An outsider then locks only the way in from elsewhere, and the nurse on the ward can still sign in. (A) is common, but an outsider knows the names (constraint 1). In an attack of nine hours, they lock the same accounts again and again. (C) slows guessing well. But an outsider who goes on for nine hours keeps the wait at its longest for the nurse on the ward too. (D) works when one address makes many tries. Here each of the 70 stayed far below 50 an hour, and all the wards share one address (constraint 2). *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [NIST SP 800-63B-4, Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html)
 
-2. **A.** Deliberate slowness is the point for password storage. B is wrong: no good hash is reversible; speed is the issue. C is wrong: TLS is unrelated. D is wrong: storage is similar. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST SP 800-63B: authentication](https://pages.nist.gov/800-63-4/sp800-63b.html).
+**2. D.** The sign-in of m.dizon came from the network of last month's attack, where no nurse is (constraint 2). Somebody has found the password, and that session is open. (A) stops many nurses whose passwords were not found, and leaves the open session for later. (B) follows the line that comes right after the tries and shows patient data. But 198.51.100.20 is the hospital's own address, and nurses work at night. It needs a check, after the session that is surely false. (C) is right while nobody has got in. Here a session is open, and it may go on from another address. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [MITRE ATT&CK T1110.003, Password Spraying](https://attack.mitre.org/techniques/T1110/003/)
 
-3. **C.** A valid user can request tickets and crack weak service passwords away from the network. A is wrong: that's brute force. B is wrong: that's session theft. D is wrong: that's phishing. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [BloodHound Community Edition](https://bloodhound.specterops.io/).
+**3. D.** The phone is at hand on every ward and connects by Bluetooth (constraint 4). A passkey answers only to the real site, so a false page gets nothing. (A) works on every ward, but a nurse can type the code into a false page, which passes it on. (B) fits one person at one desk. These nurses change wards every week, and many of them share each computer. (C) is just as strong, and needs no phone. But these computers have no open port and no card reader for it. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [NIST SP 800-63B-4, Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html)
 
-4. **B.** Unconstrained delegation hands over others' tickets. A is wrong: speed isn't the issue. C is wrong: it doesn't touch MFA. D is wrong: it doesn't store passwords. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Samba as an Active Directory domain controller](https://wiki.samba.org/index.php/Setting_up_Samba_as_an_Active_Directory_Domain_Controller).
+**4. B.** Both ways lead over the print server and then over line 3: lines 1-2-3-4 and lines 5-6-7-3-4. Without it, neither of them ends at an admin. (A) closes the way over svc-db only, one step later than line 5. The way over svc-scan never uses it. (C) closes the way over svc-scan only. The way over svc-db stays open. (D) closes the way over svc-db only. The way over svc-scan stays open. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-5. **D.** Lockout policy must balance guessing defence against self-inflicted denial of service. A is wrong: unrelated. B is wrong: it reveals nothing. C is wrong: unrelated. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html).
+**5. C.** The password can't change for three weeks (constraint 2). But the group's rights aren't needed (constraint 3), so a cracked password will then open only the database server. (A) sounds watchful, but the office programs ask for these tickets all day (constraint 2), so the alert would never stop. (B) stops guessing at the sign-in. A ticket is cracked on the attacker's own machine, where no lock counts. (D) is the real cure, and it comes with the maker's visit. Today the boat database would stop. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [MITRE ATT&CK T1558.003, Kerberoasting](https://attack.mitre.org/techniques/T1558/003/)
 
-6. **A.** Origin binding defeats look-alike sites. B is wrong: length isn't the mechanism. C is wrong: the private key stays on the device. D is wrong: they don't expire hourly. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Passkeys (FIDO Alliance)](https://fidoalliance.org/passkeys/).
+**6. C.** The sign-in is from Monday, before the change, and the server keeps it until a restart (constraint 4). After that, a new map can show what is left. (A) is right when the sign-in began after Tuesday at ten. This one is from Monday. (B) changes nothing, because the server doesn't forget a sign-in by itself. (D) takes the new habit for the result. An attacker on the server could still use what it holds. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Testing targets](#testing-targets)
 
-7. **D.** Attack paths are chains; removing a link can break the chain. A is wrong: no account is deleted. B is wrong: no reset needed. C is wrong: the user stays. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [BloodHound Community Edition](https://bloodhound.specterops.io/).
+**7. A.** The team can put a slow hash around the hashes it already has, without the passwords. All 200,000 rows are covered at once, and a sign-in later replaces them. (B) makes the old hashes useless, but whoever misses the mail is locked out. (C) is the usual way, and the cleanest. With one sign-in a year, most fast hashes would still be there for months. (D) protects only the newest accounts. The 200,000 are what a thief would get. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 
-8. **C.** Certificate services and Group Policy abuse are Windows-specific. A is wrong: Kerberoasting works on Samba too. B is wrong: LDAP works on Samba. D is wrong: delegation works on Samba. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [GOAD installation](https://orange-cyberdefense.github.io/GOAD/installation).
+**8. A.** There are 1,000,000 PINs, and 1,000,000 / 100 = 10,000 seconds, which is about 2 hours and 47 minutes. A slow hash can't save such a short secret. (B) is ten times too long: 100,000 seconds are about 28 hours. (C) takes 10,000 seconds for 10,000 minutes, which would be almost seven days. (D) counts only 100,000 PINs, which take 1,000 seconds. Six digits give ten times as many. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-9. **C.** Spraying spreads attempts to stay under per-account limits; detection needs a cross-account view. A is wrong: hashing isn't involved. B is wrong: it doesn't disable anything. D is wrong: passkeys resist it. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [NIST SP 800-63B: authentication](https://pages.nist.gov/800-63-4/sp800-63b.html).
+**9. B.** One person's account asked for 27 different services in ten minutes, and it is silent on other nights. That fits somebody who collects tickets to crack them later. (A) has by far the most tickets, all for one service, and that is its normal number. (C) works late, as on other nights, and with the same few services. (D) asks for the most services. But it backs them all up, and does the same each night. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [MITRE ATT&CK T1558.003, Kerberoasting](https://attack.mitre.org/techniques/T1558/003/)
 
-10. **B.** Strong service-account secrets defeat offline cracking; monitoring catches attempts. A is wrong: that makes it far worse. C is wrong: Kerberos is needed. D is wrong: short passwords crack faster. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [BloodHound Community Edition](https://bloodhound.specterops.io/).
+**10. D.** The page needs to act for the student, but only on the file server. With that limit, a visit by an admin no longer opens the other servers. (A) is the safest setting where a server never acts for others. Here no student could open a file. (B) protects the account from guessing. A taken web server can still act for its visitors. (C) moves the decision away from the file server. A fault in the page would then show everybody's files. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

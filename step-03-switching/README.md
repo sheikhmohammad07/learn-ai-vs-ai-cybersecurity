@@ -169,122 +169,199 @@ Be my teacher for this step. Ask me what happens if somebody connects two switch
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-03.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Two switches with default priorities run spanning tree. Which becomes the root bridge?
+> 📝 Ten scenario questions in the CCNA style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. The one with the lower MAC address.
-- B. The one switched on first.
-- C. The one with more ports.
-- D. The one with the higher MAC address.
+#### Case 1: Three switches in the paper mill
 
-*Choose one.*
+> A paper mill in Viana do Castelo has three switches in a triangle: CORE, EAST and WEST. All run Rapid PVST+, and there is only one VLAN. No port cost has been changed. The servers are at CORE, so the mill wants CORE to be the root bridge. At the moment it is not.
+>
+> EAST belongs to the paper machine. Its maker looks after it, and will not change any setting before August. The mill's own team looks after CORE and WEST. On Thursday morning, it connects a fourth switch, NORTH, to port 14 of WEST, with one cable.
+>
+> ```text
+> switch   priority   MAC address
+> CORE     32768      0011.2200.0900
+> EAST     28672      0011.2200.0700
+> WEST     32768      0011.2200.0300
+>
+> link         speed       cost
+> CORE-EAST    1 Gb/s       20000
+> CORE-WEST    1 Gb/s       20000
+> EAST-WEST    100 Mb/s    200000
+> ```
+>
+> **Constraints**
+>
+> 1. All access ports have PortFast and BPDU guard.
+> 2. The mill's staff may not connect switches of their own. The team may add a switch when it needs one.
 
-**2.** A host in VLAN 10 and a host in VLAN 20 on the same switch can't ping each other. What is needed?
+**1.** On Wednesday, which link in the triangle carries no user traffic, because one of its ports is blocked? *Choose one.*
 
-- A. A trunk between the two access ports, carrying both VLANs
-- B. A router or layer-3 switch to route between the VLANs.
-- C. Spanning tree on both ports.
-- D. The same native VLAN on both ports.
+- **A.** CORE-WEST
+- **B.** EAST-WEST
+- **C.** None of the three
+- **D.** CORE-EAST
 
-*Choose one.*
+**2.** It is May. What should the team do, so that CORE becomes the root? *Choose one.*
 
-**3.** Why set the native VLAN on a trunk to an unused VLAN?
+- **A.** Set the priority of CORE to 28672
+- **B.** Set the priority of EAST and WEST to 61440
+- **C.** Set the priority of CORE to 24576
+- **D.** Set the priority of WEST to 61440
 
-- A. Untagged traffic lands nowhere useful, blocking VLAN-hopping tricks.
-- B. It makes the trunk faster.
-- C. It lets the trunk carry more VLANs than the 4,094 the standard allows.
-- D. It is required for spanning tree to work.
+**3.** CORE is the root now. On Thursday morning, the log on WEST shows:
 
-*Choose one.*
+```text
+%SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port
+  Gi1/0/14 with BPDU Guard enabled. Disabling port.
+%PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/14,
+  putting Gi1/0/14 in err-disable state
+```
 
-**4.** A port with BPDU guard receives a spanning-tree BPDU. What happens?
+What should the team do next? *Choose one.*
 
-- A. The port becomes the root port.
-- B. The BPDU is forwarded to the root.
-- C. The port is put into an error-disabled state.
-- D. The port's VLAN is changed to the native VLAN.
+- **A.** Set the port up as a link between switches, then enable it
+- **B.** Unplug what is on the port, then enable it with no change
+- **C.** Enable the port with no change, and see if it stays up
+- **D.** Turn spanning tree off at the other end, then enable the port
 
-*Choose one.*
+#### Case 2: Two switches at the beach hotel
 
-**5.** Which LACP mode pair will form a bundle?
+> A hotel in Diani has two switches, DESK and TOWER. Two cables of 1 Gb/s join them, as one LACP bundle that works as a trunk. VLAN 10 is for the office, VLAN 20 for guests, VLAN 30 for phones, and VLAN 99 is not used by anything. All four exist on both switches.
+>
+> The DHCP server for the guests is at DESK, in VLAN 20. Guests at DESK get an address, and guests at TOWER don't. The office works on both sides. Every night, 40 office PCs at DESK each copy their files to one server at TOWER, and both cables are then full.
+>
+> ```text
+> DESK   Po1  trunk  native 99  VLANs allowed 10,20,30
+> TOWER  Po1  trunk  native 99  VLANs allowed 10,30
+> ```
+>
+> **Constraints**
+>
+> 1. Only VLAN 99 may be the native VLAN of a trunk.
+> 2. Phones are in VLAN 30. The new phones tag their frames, and have a socket for a PC. The old phones can do neither.
+> 3. The server at TOWER has a port of 10 Gb/s. All free ports on both switches run at 1 Gb/s.
 
-- A. passive and passive
-- B. active and passive
-- C. on and active
-- D. desirable and passive
+**4.** What brings the guests at TOWER back? *Choose one.*
 
-*Choose one.*
+- **A.** Allow VLAN 20 on the bundle at TOWER
+- **B.** Make VLAN 20 the native VLAN at both ends
+- **C.** Set up a DHCP relay for VLAN 20 at TOWER
+- **D.** Allow VLAN 99 on the bundle at both ends
 
-**6.** Which IOS command makes a port carry only VLANs 10, 20 and 30 on a trunk?
+**5.** The nightly copy from DESK to TOWER takes too long. What makes it faster? *Choose one.*
 
-- A. `switchport access vlan 10,20,30`
-- B. `switchport trunk native vlan 10,20,30` on both ends
-- C. `vlan 10,20,30`
-- D. `switchport trunk allowed vlan 10,20,30`
+- **A.** Join the switches with a link of 10 Gb/s
+- **B.** Add a third cable of 1 Gb/s to the bundle
+- **C.** Set LACP to active at both ends of the bundle
+- **D.** Give the server a second card of 10 Gb/s
 
-*Choose one.*
+**6.** A lift at TOWER gets one of the old phones, for emergency calls. How should its port be set? *Choose one.*
 
-**7.** What is PortFast for?
+- **A.** Trunk, native 99, VLAN 30 allowed
+- **B.** Access VLAN 30, no voice VLAN
+- **C.** Access VLAN 10, voice VLAN 30
+- **D.** Access VLAN 99, voice VLAN 30
 
-- A. Making a trunk negotiate faster with the switch at the other end of the link.
-- B. Raising a port's speed to 10 Gbps.
-- C. Choosing the root bridge faster.
-- D. Letting an edge port forward at once, skipping listening and learning.
+#### Single questions
 
-*Choose one.*
+**7.** A trainer visits a training centre in Dhangadhi with their own laptop, and connects it to port 8. Visitors belong in the guest VLAN, and need only the internet. The laptop shows a link, but reaches nothing. Its address was typed in at another customer. The facts are:
 
-**8.** What does an 802.1Q tag add to an Ethernet frame?
+```text
+VLAN  name    ports          network          DHCP
+10    staff   Gi1/0/1-6      10.10.10.0/24    yes
+20    guest   Gi1/0/7-12     10.10.20.0/24    yes
 
-- A. A second destination MAC address.
-- B. A 4-byte field with the VLAN ID.
-- C. An encrypted copy of the payload.
-- D. The IP address of the next switch.
+laptop on Gi1/0/8:  10.10.10.40/24, router 10.10.10.1
+```
 
-*Choose one.*
+What should be changed? *Choose one.*
 
-**9.** Rapid spanning tree (802.1w) improves on the original 802.1D mainly by what?
+- **A.** The port, to be a trunk for VLANs 10 and 20
+- **B.** The router, to let VLAN 20 into VLAN 10
+- **C.** The port, to be in VLAN 10 like the address
+- **D.** The laptop, to get its address by DHCP
 
-- A. Converging in seconds rather than 30 to 50.
-- B. Removing the need to elect a root bridge at all
-- C. Allowing loops on access ports.
-- D. Running only on trunks.
+**8.** A bakery chain in Porto joins two Cisco switches with one cable. VLANs 10 and 20 exist on both, but only PCs in VLAN 1 reach each other. The house rule says that the mode of a port must not depend on what the other end is set to. Both ends show the same:
 
-*Choose one.*
+```text
+Name: Gi1/0/24
+Administrative Mode: dynamic auto
+Operational Mode: static access
+Access Mode VLAN: 1 (default)
+Trunking Native Mode VLAN: 1 (default)
+Trunking VLANs Enabled: ALL
+```
 
-**10.** Which tool lets a switch learn which device is on its neighbour port, using an open standard?
+What should be set on both ends? *Choose one.*
 
-- A. CDP
-- B. VTP
-- C. LLDP
-- D. DTP
+- **A.** The mode of the port to dynamic desirable
+- **B.** The access VLAN of the port to 10
+- **C.** The mode of the port to trunk
+- **D.** The list of allowed VLANs to 10 and 20
 
-*Choose one.*
+**9.** The port authority in Sines bundles two cables to a switch of its telecom provider. The bundle stays down. The provider has set its end to LACP passive, and says that this setting is the same for all customers. The port authority's switch shows:
+
+```text
+Group  Port-channel  Protocol    Ports
+1      Po1(SD)       LACP        Gi1/0/1(I)  Gi1/0/2(I)
+
+interface range Gi1/0/1-2
+ channel-group 1 mode passive
+```
+
+Which mode should the port authority use on its two ports? *Choose one.*
+
+- **A.** auto
+- **B.** desirable
+- **C.** active
+- **D.** on
+
+**10.** At the bus station in Nakuru, a device with the MAC address 0050.5600.1a2b sends far too much traffic. All ticket windows are at SW2. The windows must stay online. The technician finds:
+
+```text
+SW1# show mac address-table address 0050.5600.1a2b
+ 10   0050.5600.1a2b   DYNAMIC   Gi1/0/24
+SW1# show lldp neighbors
+ SW2      Gi1/0/24     (its port: Gi1/0/1)
+SW2# show mac address-table address 0050.5600.1a2b
+ 10   0050.5600.1a2b   DYNAMIC   Gi1/0/9
+SW2# show lldp neighbors
+ SW1      Gi1/0/1      (its port: Gi1/0/24)
+```
+
+Which port should be shut down first? *Choose one.*
+
+- **A.** Gi1/0/24 on SW1
+- **B.** Gi1/0/1 on SW2
+- **C.** Gi1/0/9 on SW1
+- **D.** Gi1/0/9 on SW2
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **A.** Bridge ID is priority then MAC; with equal priorities, the lower MAC wins. That's why you choose the root on purpose. B is wrong: boot order doesn't decide the election. C is wrong: port count isn't part of the bridge ID. D is wrong: lower wins, not higher. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**1. B.** EAST has the lowest priority, so it is the root. WEST reaches it through CORE for 20000 + 20000 = 40000, and directly for 200000. So WEST blocks its direct port. (A) counts the switches on the way and not the cost. The way through CORE has two links, but it is much cheaper. (C) would leave a loop. In a triangle, spanning tree always blocks one port. (D) looks for the root by the lowest MAC address, as if all priorities were equal, and forgets the slow link. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco IOS XE: configuring Spanning Tree Protocol](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9300_cg/configuring_spanning_tree_protocol.html)
 
-2. **B.** VLANs are separate layer-2 networks; moving between them is routing. A is wrong: access ports don't trunk to each other, and a trunk wouldn't route. C is wrong: spanning tree prevents loops; it doesn't connect VLANs. D is wrong: native VLAN applies to trunks, not access ports. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**2. C.** The lowest priority wins, and EAST has 28672. The next step below it is 24576. This needs no change on EAST. (A) only makes CORE equal to EAST. Then the lower MAC address decides, and that is EAST's. (B) would work, since 32768 is then the lowest. But nobody may change EAST before August. (D) puts WEST last, but WEST is not the root. EAST still has the lowest value. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco IOS XE: configuring Spanning Tree Protocol](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/lyr2/b_1717_lyr2_9300_cg/configuring_spanning_tree_protocol.html)
 
-3. **A.** Double-tagging attacks rely on the native VLAN; parking it on an unused VLAN defeats them. B is wrong: speed is unchanged. C is wrong: the allowed VLAN list sets that. D is wrong: spanning tree works with any native VLAN. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**3. A.** Port 14 is where the team itself has connected NORTH. A switch always sends BPDUs, so the port can't stay an access port with BPDU guard. (B) is the usual cure, and right for a switch that somebody has plugged in without permission. NORTH belongs there. (C) brings the port up for a moment. The next BPDU from NORTH shuts it down again. (D) stops the messages, but then nothing protects the network when NORTH gets a second cable. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: Recover Errdisable Port State](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html)
 
-4. **C.** BPDU guard assumes a switch was plugged into an edge port and shuts the port. A is wrong: root port selection is for switch-to-switch links. B is wrong: it is stopped, not passed on. D is wrong: VLANs don't change. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**4. A.** Both ends must allow a VLAN before its frames get through. DESK allows VLAN 20, and TOWER drops it. (B) goes against constraint 1. And a native VLAN also has to be on the list of allowed VLANs. (C) is right when the server is in another VLAN. Here it is in the guests' own VLAN, and only the trunk stands between them. (D) lets a VLAN through that nothing uses. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco IOS XE: Configure VLAN Trunking](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html)
 
-5. **B.** At least one side must actively send LACP; passive only answers. A is wrong: neither side starts the negotiation. C is wrong: `on` doesn't speak LACP, so it won't negotiate with active. D is wrong: `desirable` is PAgP, Cisco's older protocol, not LACP. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**5. B.** 40 PCs open 40 connections, and a bundle spreads them over its cables. The cables are full, so a third one adds room, and there are free ports for it. (A) would help even more, and it is the only cure when one connection has to be faster. But no port of 10 Gb/s is free (constraint 3). (C) decides who starts the talk about the bundle. The bundle is already up. (D) widens the way at the server. The copy is held up earlier, on two full cables of 1 Gb/s. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco IOS XE: EtherChannel Configuration Guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel.html)
 
-6. **D.** The allowed list limits which VLANs cross the trunk. A is wrong: access ports carry one VLAN. B is wrong: the native VLAN is a single VLAN. C is wrong: that creates the VLANs; it doesn't limit a trunk. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**6. B.** The old phone sends its frames without a tag (constraint 2). The port puts such frames into its access VLAN, so that must be 30. (A) expects a tag on the phone's frames. Without one, they land in VLAN 99. (C) is the usual setting for a desk with a phone and a PC. The old phone's frames would land in the office VLAN. (D) would also put the untagged frames into VLAN 99, which leads nowhere. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco IOS XE: Configure Voice VLAN](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-voice-vlan.html)
 
-7. **D.** Edge ports with one host don't need spanning tree's wait. A is wrong: it's for host ports, not trunks. B is wrong: it doesn't change link speed. C is wrong: root election is unrelated. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**7. D.** The port is in the right VLAN for a visitor. The address belongs to another network, so the laptop looks for a router that isn't in VLAN 20. (A) is for a link that carries several VLANs with tags. The laptop sends none. (B) opens the staff network to all guests, and the laptop would still have the wrong address. (C) would make the address fit. It is right for a PC of the staff, but it lets a visitor into the staff network. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Key concepts](#key-concepts)
 
-8. **B.** The tag is 4 bytes, holding a 12-bit VLAN ID and a priority. A is wrong: no extra MAC is added. C is wrong: tagging doesn't encrypt. D is wrong: layer 2 tags carry no IP addresses. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Linux bridge VLAN filtering (iproute2 bridge manual)](https://man7.org/linux/man-pages/man8/bridge.8.html).
+**8. C.** Two ports on dynamic auto wait for each other, so both stay access ports. A port in the mode trunk is a trunk, whatever the other end is set to. (A) would also bring up a trunk. But the port would become one only because the other end agrees, and the house rule forbids that. (B) lets VLAN 10 through, and nothing else. VLAN 20 needs the cable too. (D) is right when the trunk is up and leaves these VLANs out. Here there is no trunk, and the list already says ALL. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco IOS XE: Configure VLAN Trunking](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan-trunks.html)
 
-9. **A.** RSTP uses proposals and agreements to move ports quickly. B is wrong: RSTP still elects a root. C is wrong: loops are never allowed. D is wrong: it runs on all switch ports. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**9. C.** A passive port only answers. When both ends are passive, nobody sends the first LACP message. Only the port authority can change its end. (A) only answers, like passive, and in PAgP. (B) starts a talk too, but in PAgP, which is another protocol. The provider's end would not understand it. (D) builds a bundle without any protocol. It fits an end that is set to on as well, and the provider's end speaks LACP. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco IOS XE: EtherChannel Configuration Guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel.html)
 
-10. **C.** LLDP is the IEEE standard; CDP is Cisco's own. A is wrong: CDP is Cisco-proprietary. B is wrong: VTP shares VLAN databases. D is wrong: DTP negotiates trunking. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* Read: [Cisco CCNA 200-301 v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf).
+**10. D.** SW1 learned the address on port 24, but SW2 is behind that port. SW2 sees the device on its own port 9, and no other switch is there. (A) is where SW1 sees the device. But this is the cable to SW2, and all windows would go offline. (B) is the other end of the same cable, so it cuts off the windows too. (C) takes the port number from the wrong switch. SW1 sees the device on port 24. *PCCD-F Paper N, Domain 2 (CCNA 2: Switching and network access).* *Read:* [Cisco: tracing a MAC address through Catalyst switches](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol-stp-8021d/221722-troubleshoot-mac-flaps-loop-on-cisco-cat.html)
 
 </details>
 

@@ -175,122 +175,164 @@ Be my teacher for this step. Play a customer who is on the phone with a "bank of
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-28.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A fake support agent calls a customer and asks them to read out an OTP. What makes this attack fail?
+> 📝 Ten scenario questions in the SecAI+ style. They are tagged *Bootcamp only*, because no exam covers this step's subject. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. The OTP is six digits long.
-- B. The OTP arrives by SMS.
-- C. The OTP message names the amount and payee, and the code works only for that transfer.
-- D. The customer's password is strong and changed often, so an attacker can never reach the OTP step.
+#### Case 1: Seed money in harvest week
 
-*Choose one.*
+> Umurava Savings, a farmers' credit union in Musanze, Rwanda, has a phone app. Members add a payee in the app and send money at once. Each payment needs a six-digit code, which comes by SMS. The message shows the amount and the payee's name, and ends with "Never give this code to anyone".
+>
+> In harvest week, members pay many shops and workers for the first time. Last year, some members lost money after their number was moved to a thief's SIM. Each time, the thief had added a payee two or three weeks before, with a stolen password, and had sent it nothing until that day.
+>
+> ```text
+> time from sending a code to its use, last month
+>                     honest payments   thefts by phone call
+> under 1 minute                 93 %                   none
+> 1 to 2 minutes                  7 %                   none
+> 2 to 3 minutes                 none                   none
+> 3 to 4 minutes                 none             all five
+> ```
+>
+> **Constraints**
+>
+> 1. A code is good for one payment, for four minutes and for three tries. After the third wrong try, that payment is cancelled. A member can start ten payments a day.
+> 2. For 48 hours after a SIM change, each payee added since the change can receive 40,000 francs in total. Older payees keep the usual limit of 900,000 francs a day.
 
-**2.** Why store only a hash of each OTP?
+**1.** A member buys a new SIM on Monday. The app's log shows:
 
-- A. Hashes are shorter to send.
-- B. So customers can't read their own code, which stops them sharing it with a caller.
-- C. Because SMS needs hashes.
-- D. So a leaked database doesn't reveal valid codes.
+```text
+Mon 09:10  SIM change reported
+Mon 09:30  payee added: Seed shop
+Mon 10:00  35,000 to Seed shop, right code, paid
+Tue 08:00  300,000 to Brother (payee since 2023), right code
+Tue 08:30  9,000 to Seed shop, right code
+```
 
-*Choose one.*
+What should the app do with Tuesday's two payments? *Choose one.*
 
-**3.** What is a SIM swap?
+- **A.** Pay both of them, as the codes are right
+- **B.** Hold the 300,000, and pay the 9,000
+- **C.** Hold both of them until Wednesday 09:10
+- **D.** Pay the 300,000, and hold the 9,000
 
-- A. A customer upgrading their phone.
-- B. A bank moving its SMS sending to a new provider, so codes arrive from a different number.
-- C. Two customers sharing a SIM.
-- D. An attacker moving a customer's phone number to their own SIM to receive codes.
+**2.** Last month, five members were called by a false support agent. Each one read the whole message aloud, with the code. Which change would have helped these five most? *Choose one.*
 
-*Choose one.*
+- **A.** Put the warning in front of the amount and the name
+- **B.** Show the payee's full account number as well
+- **C.** Let each code expire after two minutes, not four
+- **D.** Cancel the payment after the first wrong try
 
-**4.** Why pause new payees after a SIM or device change?
+**3.** Thieves have the passwords of many members, but can't see their messages. So they start payments and guess the codes, all day long. Umurava can afford one change now. Which one cuts the chance of a right guess most? *Choose one.*
 
-- A. Attackers often add a payee right after taking over a number or device.
-- B. New phones can't make transfers.
-- C. Banks are required by every regulator to pause all activity on a new device for a day.
-- D. It stops phishing emails.
+- **A.** Stop an account after five wrong tries a day
+- **B.** Cancel a payment after one wrong try, not three
+- **C.** Let a member start four payments a day, not ten
+- **D.** Send codes of seven digits, not of six
 
-*Choose one.*
+**4.** The limit after a SIM change stopped none of last year's thefts of this kind. Which change would have stopped them, and delays the fewest honest payments? *Choose one.*
 
-**5.** An OTP is accepted for a different payee than it was issued for. What is wrong?
+- **A.** Limit each payee who had received nothing before the change
+- **B.** Limit each payee, old or new, for 48 hours after the change
+- **C.** Make each new payee wait two days before a first payment
+- **D.** Limit each payee added in the two days before the change
 
-- A. The code expired too late.
-- B. The SMS was delayed by the network.
-- C. The code isn't bound to the transaction.
-- D. The customer typed it wrong.
+#### Single questions
 
-*Choose one.*
+**5.** Customers of a pension fund in Volos, Greece, approve each transfer with a passkey. Their phone shows the payee's name and the amount. Nine customers lost money this year. Each used their own old phone, and added the payee themselves. A caller had told them that their savings would be safer in that account. Which change would have helped most? *Choose one.*
 
-**6.** Why limit OTP attempts?
+- **A.** Hold a large first payment to any new payee for a day
+- **B.** Ask for the passkey a second time on large transfers
+- **C.** Pause all transfers for a day after a change of device
+- **D.** Tie each approval to one payee and one exact amount
 
-- A. To save SMS costs.
-- B. So a code can't be guessed by trying many values.
-- C. To make codes longer each time a wrong one is typed, until the customer gets it right.
-- D. To stop the customer logging in.
+**6.** A school in Kigali pays its suppliers through an app and a website. The bursar was charged twice for one order. The server's log shows:
 
-*Choose one.*
+```text
+10:02:07.118  app   transfer T-88, code 1 of 1: right, not used yet
+10:02:07.121  web   transfer T-88, code 1 of 1: right, not used yet
+10:02:07.140  app   code marked as used, 80,000 francs paid
+10:02:07.144  web   code marked as used, 80,000 francs paid
+```
 
-**7.** Which sign-in method can't be read out to a fraudster over the phone?
+What should the developers change? *Choose one.*
 
-- A. An SMS OTP.
-- B. A passkey.
-- C. An email OTP.
-- D. A security question.
+- **A.** Shorten the life of the code to thirty seconds
+- **B.** Check the code and mark it as used in one step
+- **C.** Tie each code to one transfer and to one payee only
+- **D.** Cancel the transfer after a second wrong code
 
-*Choose one.*
+**7.** A wallet app in Yogyakarta sends its codes by SMS. In tests, nearly all users read the code from the notification and never open the message. A notification shows only the first 40 characters. Thieves trick users into approving payments to strangers. Which message protects these users best? *Choose one.*
 
-**8.** Which OTP message best helps a customer spot a relay attack?
+- **A.** Rp 4,500,000 to Toko Sari? Code 551204
+- **B.** Code 551204 for Rp 4,500,000 today. The payee is Toko Sari
+- **C.** Code 551204. Never give it to anyone. Rp 4,500,000 to Toko Sari
+- **D.** 551204 is your code to pay Rp 4,500,000. The payee is Toko Sari
 
-- A. "Code 482913 approves sending PKR 450,000 to account ending 7781. Never share it."
-- B. "Your code is 482913."
-- C. "Your login code is 482913."
-- D. "Use 482913 to verify your identity. The bank will never call you to ask for it."
+**8.** An online shop in Surabaya expects thieves to try stolen passwords on 50,000 of its accounts. The password will be right each time, so they have to guess the code. A guess is one code out of all the possible ones, and each account locks after a fixed number of tries. The owner accepts less than one account broken into. They also want as few honest users locked out as possible. Which setting fits? *Choose one.*
 
-*Choose one.*
+- **A.** Five digits, five tries
+- **B.** Six digits, 25 tries
+- **C.** Six digits, three tries
+- **D.** Six digits, ten tries
 
-**9.** A code expires after 24 hours. What is the risk?
+**9.** At a share-trading site in Thessaloniki, nine in ten customers use a passkey. The sign-in page also offers a code by SMS. A customer who has lost their passkey can get a new one at the office. Fourteen accounts were broken into. All 14 look like this:
 
-- A. Customers forget it.
-- B. A relayed or stolen code stays usable for far too long.
-- C. SMS costs rise.
-- D. The database of codes fills up and new customers can't be sent one until it's cleared.
+```text
+passkey on the account   yes, since 2025
+last SIM change          more than two years ago
+thief's sign-in          password, then code by SMS
+customer says            "I typed the code into a page that looked like yours."
+```
 
-*Choose one.*
+Which change would have stopped these 14? *Choose one.*
 
-**10.** Why does this step map to neither CCNA nor SecAI+?
+- **A.** Send the SMS code only after a right password
+- **B.** Pause trading for two days after a SIM change
+- **C.** Make the other tenth of customers add a passkey
+- **D.** Refuse SMS codes on accounts that have a passkey
 
-- A. It is too easy for the exams.
-- B. OTPs are obsolete.
-- C. It's bank fraud defence, which neither exam covers, but it protects customers.
-- D. It is optional.
+**10.** A gold savings firm in Medan wants to pause large withdrawals after a SIM change. Owners whose number was stolen nearly always notice and call within a few hours. The firm looked at its last 40 thefts of this kind:
 
-*Choose one.*
+```text
+first withdrawal after the SIM change    thefts
+within 6 hours                            28
+6 to 24 hours                              9
+24 to 72 hours                             1
+later than 72 hours                        2
+```
+
+The pause should cover at least nine in ten of these thefts, and be as short as possible for honest customers. How long should it be? *Choose one.*
+
+- **A.** One week
+- **B.** 72 hours
+- **C.** 24 hours
+- **D.** 6 hours
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **C.** Binding turns the code into a readable confirmation. A is wrong: length doesn't stop relay. B is wrong: the channel doesn't stop relay. D is wrong: the password isn't the issue. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**1. D.** The brother is an older payee, so the usual limit applies. The seed shop would reach 44,000 francs within the 48 hours, and the limit is 40,000 (constraint 2). (A) is right when the new payee stays within 40,000 in total. A right code doesn't lift the limit. (B) looks only at the size of each payment. The limit belongs to new payees, and it counts everything that they have received. (C) is right for a pause that covers every payee. This one leaves the older payees alone. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [Key concepts](#key-concepts)
 
-2. **D.** Treat codes like passwords at rest. A is wrong: not the reason. B is wrong: the customer gets the code itself. C is wrong: unrelated. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**2. C.** The table shows that the thieves needed more than three minutes to use a code. Every honest payment was done within two. (A) moves a line that all five had read anyway. They gave the code away all the same. (B) is right when members can compare the number with a bill. These five had a strange name in front of them, and read it aloud. (D) works against guessing. These thieves had been told the right code. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [OWASP Transaction Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)
 
-3. **D.** The attacker then receives the OTPs. A is wrong: that's a normal device change. B is wrong: unrelated. C is wrong: unrelated. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**3. D.** Ten payments with three tries make 30 guesses a day for each account. A seventh digit makes each guess ten times weaker, so they are worth only 3 of today's guesses. (A) is a strong limit, but it still leaves 5 guesses a day at today's strength. (B) leaves 10 guesses a day, one for each payment. (C) leaves 4 x 3 = 12 guesses a day, and it would stop many members in harvest week. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [NIST SP 800-63B: authentication](https://pages.nist.gov/800-63-4/sp800-63b.html)
 
-4. **A.** The cooling-off breaks the usual takeover sequence. B is wrong: they can. C is wrong: not a universal rule. D is wrong: unrelated. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**4. A.** The thieves' payees were weeks old, so the limit missed them (constraint 2). But they had never been paid, and few honest payees are like that. (B) would have stopped the thefts too. But it also delays payments to everybody whom a member has paid for years. (C) was over long before the thefts, and in harvest week it would delay most first payments. (D) misses payees that were added two or three weeks before. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [Key concepts](#key-concepts)
 
-5. **C.** Binding is the missing control. A is wrong: expiry doesn't bind payee. B is wrong: delivery isn't the issue. D is wrong: it was accepted, so typed right. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**5. A.** The customers saw the right details and agreed, because they believed the caller. Only time, away from the call, gives them a chance to doubt or to ask somebody. (B) asks the same person the same question, while the caller is still talking to them. (C) is right when the thief works from a phone of their own. These customers used their old ones. (D) stops a code or approval that is used for something else. Here the customer agreed to exactly this payee and amount. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [Key concepts](#key-concepts)
 
-6. **B.** Attempt limits defeat guessing. A is wrong: cost isn't the reason. C is wrong: unrelated. D is wrong: it limits guesses, not normal use. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**6. B.** Both requests read "not used yet" before either had marked the code. When checking and marking are one step in the database, only one request can win. (A) helps against a code that somebody uses later. These requests are three milliseconds apart. (C) is right when a code works for some other transfer. Both lines are about T-88. (D) limits guessing. Both codes here were right. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [OWASP Transaction Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)
 
-7. **B.** Passkeys have nothing to read out and are bound to the real site. A is wrong: can be read out. C is wrong: can be read out. D is wrong: can be read out. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [Passkeys (FIDO Alliance)](https://fidoalliance.org/passkeys/).
+**7. A.** This one fits into 40 characters, so the user sees the amount and the payee before the code is used. (B) has all the facts too, but the name is cut off. (C) spends the visible part on the code and a warning. Amount and payee come after the cut. (D) has all the facts, but the notification ends after the amount. The user never sees who gets the money. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [OWASP Transaction Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)
 
-8. **A.** The customer sees what the code approves. B is wrong: no context. C is wrong: wrong context. D is wrong: no transaction details. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**8. D.** 50,000 accounts x 10 tries / 1,000,000 codes = 0.5 accounts. That is under one, and it gives honest users the most room for mistakes. (A) gives 50,000 x 5 / 100,000 = 2.5 accounts. (B) gives 1.25 accounts, which is over the limit. (C) is safer still, at 0.15 accounts. But it locks out more honest users than the owner's limit asks for. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [NIST SP 800-63B: authentication](https://pages.nist.gov/800-63-4/sp800-63b.html)
 
-9. **B.** Short expiry limits the window for abuse. A is wrong: not the main risk. C is wrong: unrelated. D is wrong: minor. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**9. D.** The passkey protected nobody, because the thief could choose the weaker way. These accounts have a stronger one already, and the office helps when it is lost. (A) is how the site works already: the password came first, and the customer gave that away too. (B) is right when the thief has taken over the number. These numbers had not moved for years. (C) is a good next step, but all 14 customers had a passkey, and the thieves went around it. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html)
 
-10. **C.** It serves the bank's mission, not an exam. A is wrong: not the reason. B is wrong: they are widely used. D is wrong: it is required. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* Read: [OWASP Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html).
+**10. C.** 28 + 9 = 37 of 40 thefts came within 24 hours, which is 92.5 percent. (A) feels safest, but the goal is met long before, and every honest customer pays for the rest. (B) covers 38 of 40, or 95 percent. But honest customers would wait two more days for one theft. (D) covers 28 of 40, which is only 70 percent. *Bootcamp only: not on PCCD-F, CCNA or SecAI+.* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

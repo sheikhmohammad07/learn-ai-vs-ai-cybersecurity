@@ -179,122 +179,158 @@ Be my teacher for this step. Ask me for two ways that data could leave through a
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-26.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A worker writes an image link whose URL contains a customer's account number. How does that leak data?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. It doesn't; images can't carry data.
-- B. When the client fetches the image, the account number is sent to that server.
-- C. Only if the customer clicks the image, because a picture that is merely shown sends nothing.
-- D. Only if the image is very large.
+#### Case 1: Claims in the web chat
 
-*Choose one.*
+> Doi Cover, a travel insurer in Chiang Mai, has an AI worker that answers customers in a web chat. The model can put the address of a picture into its text. The worker's server then fetches it for the answer. A gateway counts the cost of each model call, by claim and by customer.
+>
+> The worker looks up claims, and it sends forms to a partner clinic. A normal day brings 100 claims. Most cost 20 cents, but two or three long hospital claims cost up to 6 dollars each.
+>
+> **Constraints**
+>
+> 1. The worker may send data only to the hosts on a list. So far, the server looks at this list only before it sends a form. The clinic is on it, and may get a claim's number and the dates of treatment, and nothing more.
+> 2. An audit trail keeps one row for each step. It must show which claim was touched, which tool ran and which kinds of data it used. No name, passport number or bank number may stand in it.
+> 3. When the daily budget of 60 dollars is used up, the worker stops until the next morning.
 
-**2.** What does an egress allow-list do for an AI worker?
+**1.** A test file with a planted line leads to this:
 
-- A. Limits where it can send data to a short list of approved destinations.
-- B. Speeds up its responses.
-- C. Blocks all incoming tickets until each one has been read and approved by an analyst.
-- D. Encrypts its memory.
+```text
+10:41:07  the model reads the file
+10:41:09  the model writes a text with one picture
+10:41:10  pics.example.net gets a request, with the bank
+          number as a part of the picture's address
+10:41:11  the answer goes to the customer's browser
+```
 
-*Choose one.*
+Where should the team stop this? *Choose one.*
 
-**3.** A model API key is found in a repo's history. What comes first?
+- **A.** In the audit trail, just before the row is saved
+- **B.** In the answer, just before it goes to the browser
+- **C.** In the gateway, just before the model gets the file
+- **D.** In the list of hosts, for every request
 
-- A. Rotate the key, because it must be treated as already used by others.
-- B. Delete the commit and push again, so the key disappears from the repo's history.
-- C. Make the repo private.
-- D. Wait to see if a bill arrives.
+**2.** The worker looks up a claim. What should the audit row hold, beside the time? *Choose one.*
 
-*Choose one.*
+- **A.** The claim, the tool, a fingerprint of the data and the result
+- **B.** The claim, the tool, the names of the fields and the result
+- **C.** The customer's name, the tool, the fields and the result
+- **D.** The claim, the tool, all the data that was read and the result
 
-**4.** Why route every model call through one gateway?
+**3.** An examiner writes down what happened in one chat:
 
-- A. So the model gives better answers.
-- B. So the worker needs no tools.
-- C. So customers can't see the answers.
-- D. So every call can be logged, limited and controlled in one place.
+```text
+1  customer U-7 asks about claim C-118
+2  the worker looks up C-118
+3  it tries C-181, a claim of U-9: refused
+4  it sends the clinic a form for C-118, with the
+   number, the dates and the bank account
+5  it tells U-7 the status of C-118
+```
 
-*Choose one.*
+What should the examiner report? *Choose one.*
 
-**5.** An auditor asks "what did the agent do on 14 March?" Which record answers it?
+- **A.** No data went anywhere that it should not
+- **B.** The worker sent data to a host outside the list
+- **C.** The clinic got data that it may not have
+- **D.** U-7 got data about another customer's claim
 
-- A. The model's training data, which shows what the worker was taught to do and say.
-- B. The firewall's rule list.
-- C. The worker's source code.
-- D. The AI audit trail of requests, tool calls and decisions.
+**4.** On Monday, one claim ran in a loop from nine o'clock. By noon it had cost 45 dollars, and the worker stopped for everybody. Which new limit fits best? *Choose one.*
 
-*Choose one.*
+- **A.** 10 dollars for each claim
+- **B.** 5 dollars an hour for the whole worker
+- **C.** 2 dollars for each claim
+- **D.** 150 dollars a day for the whole worker
 
-**6.** A runaway agent loop calls the model thousands of times. Which control stops it?
+#### Single questions
 
-- A. A longer system prompt.
-- B. A bigger model.
-- C. More memory.
-- D. Cost and rate limits on the worker.
+**5.** A flower exporter in Medellin scans its code store for the first time, on 3 November. The report shows a key for its model provider. The team puts the facts in order:
 
-*Choose one.*
+```text
+12 Jan  key k-5 is made
+14 Jan  k-5 is saved in the shared code by mistake
+20 Feb  k-6 takes over, and k-5 is revoked
+03 Nov  the scan finds k-5 in the old history
+```
 
-**7.** Why redact personal data in the audit trail?
+What should the team do first? *Choose one.*
 
-- A. So the record of what happened doesn't become a new place data leaks from.
-- B. To make the logs smaller, so they cost less to store and are faster to search later.
-- C. Because auditors can't read names.
-- D. To hide what the agent did.
+- **A.** Replace the key at once, and revoke the old one
+- **B.** Set a spending limit on the key that is in use now
+- **C.** Look at how k-5 was used until February
+- **D.** Remove k-5 from the history of the shared code
 
-*Choose one.*
+**6.** A savings co-op in Oulu filters its AI worker's answers for account numbers. The last two digits of each account number are check digits, worked out from the others. Parcel numbers are plain counters. A test shows:
 
-**8.** Which framework is about managing AI risk across an AI system's life?
+```text
+text in the answer                      filter
+account number, 14 digits in a row      blocked
+account number, 14 digits in groups     passed
+parcel number, 14 digits in a row       blocked
+phone number, 10 digits                 passed
+```
 
-- A. MITRE ATT&CK.
-- B. The NIST AI Risk Management Framework.
-- C. The CIS Benchmarks.
-- D. The OWASP Top 10 for web apps.
+How should the filter work? *Choose one.*
 
-*Choose one.*
+- **A.** Remove the spaces, then block every group of 14 digits
+- **B.** Block every answer that has a group of four or more digits
+- **C.** Keep the spaces, and look for 14 digits that pass the check
+- **D.** Remove the spaces, then look for 14 digits that pass the check
 
-**9.** What is per-tool access control?
+**7.** A television station in Bangkok lets its AI worker send data to one host only, `files.example`. It saves 900 reports a day there. Thousands of other firms rent folders on the same host. In a test, a planted line made the worker save a report in a stranger's folder. What should change? *Choose one.*
 
-- A. One password for all tools.
-- B. Letting the model pick which tools are allowed, based on what the user asks it to do.
-- C. Each tool checks whether this user and this worker may call it.
-- D. Turning tools off at night.
+- **A.** The rule names the station's own folder on the host
+- **B.** The host comes off the list until the test is clean
+- **C.** An editor says yes before each report is saved
+- **D.** The filter masks phone numbers in every report
 
-*Choose one.*
+**8.** The city library of Kotka finds that 40 of its staff use an outside AI chat, which the library has no contract with. Thirty-eight used it for the texts of public posters. Two pasted lists of readers with their loans. The library's policy says that personal data may go only to tools with a contract. What should the library do? *Choose one.*
 
-**10.** Why does ISO/IEC 42001 matter to a bank running AI?
+- **A.** Remind all the staff of the policy, and open no case
+- **B.** Block the chat for all the staff, and handle 40 cases as leaks
+- **C.** Buy a contract for the 40 staff, and close all the cases
+- **D.** Handle two cases as leaks, and let the poster work go on
 
-- A. It is the encryption standard for models.
-- B. It replaces ISO 27001, so a bank certified to ISO 42001 no longer needs the older standard.
-- C. It describes a management system for governing AI that auditors can check against.
-- D. It is required for every website.
+**9.** A student loan fund in Manizales keeps an audit trail of its AI worker. Each row holds the case number, the student's name, the tools and the decision. Students can complain for 18 months, and they give their case number. By the fund's own rule, names may stay in its records for 12 months. What should happen to a row? *Choose one.*
 
-*Choose one.*
+- **A.** It loses the name after 12 months, and goes after 18
+- **B.** It moves to a locked archive after 12 months
+- **C.** It stays as it is for 18 months, and is then deleted
+- **D.** It goes after 12 months, with all that is in it
+
+**10.** A housing office in Vaasa sorts requests for flats with an AI worker. In March, it put one family at the end of the list. In September, the family asks why. The model was replaced in June. The audit trail has the data that went in, the rule that the tool applied, and its result. What should the office's answer be based on? *Choose one.*
+
+- **A.** A new run of the March data through the worker
+- **B.** What the trail holds for March
+- **C.** The worker's own account of why it did so
+- **D.** The maker's guide to how the model decides
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** Rendering fetches the URL, carrying the data out. A is wrong: the URL itself carries it. C is wrong: rendering fetches automatically. D is wrong: size is irrelevant. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**1. D.** The worker's own server fetched the picture, so the list of hosts can stop it. So far the list is used only for forms (constraint 1). (A) keeps the number out of the records. It doesn't stop the request. (B) is right when the browser fetches the pictures. Here the number had left one second before the answer went out. (C) may find some planted lines, but it sees the file before any address has been written. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-2. **A.** Data can only leave to approved places. B is wrong: speed isn't it. C is wrong: it controls outbound, not tickets. D is wrong: not encryption. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10?tab=top10).
+**2. B.** The names of the fields show which kinds of data were used, and the claim is named. Neither holds a name or a number that is forbidden (constraint 2). (A) proves later that data was not changed. But nobody can see from it which kinds of data were used. (C) puts a name into the trail, and doesn't say which claim was touched. (D) answers every question, but it copies names and bank numbers into the trail. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
-3. **A.** Rotation cuts off whoever has it. B is wrong: history and clones keep it. C is wrong: private repos still leak. D is wrong: waiting lets the damage grow. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [gitleaks](https://github.com/gitleaks/gitleaks).
+**3. C.** In step 4, the bank account went to the clinic. The clinic may get only the claim's number and the dates (constraint 1). (A) checks the hosts and the refused call, but not what the form in step 4 held. (B) would be the finding for a strange host. The clinic is on the list, and what it got is the fault. (D) is what step 3 looks like at first. But that call was refused, and step 5 is about U-7's own claim. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Instructions](#instructions)
 
-4. **D.** A single point for visibility and control. A is wrong: quality isn't the point. B is wrong: unrelated. C is wrong: unrelated. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
+**4. A.** A good claim can cost 6 dollars, so this limit never touches one. It stops the loop long before the budget is gone, and all the other customers go on. (B) ends the loop early too. But it stops every other customer in the same hour, and one hospital claim can use it up. (C) stops the loop sooner, and fits the claims that cost 20 cents. But it also stops every long hospital claim. (D) keeps the worker open for longer, but it pays for the loop. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-5. **D.** Only a trail of actions answers what happened. A is wrong: training data isn't a log. B is wrong: rules aren't events. C is wrong: code shows what could happen, not what did. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/).
+**5. C.** The key has been dead since February, so nobody can use it now. For more than five weeks it was open to all who could read the code, and nobody has looked at that time. (A) is the right first step for a living key. This one was replaced and revoked in February. (B) is a good habit, but k-6 has not leaked. It answers no question about k-5. (D) tidies up a key that opens nothing. It also doesn't show what happened while the key still worked. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-6. **D.** Limits bound consumption (OWASP LLM10). A is wrong: prompts don't bound loops. B is wrong: makes it worse. C is wrong: unrelated. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**6. D.** Without the spaces, the grouped account number is found too. The check digits then tell an account number from most parcel numbers. (A) finds all the account numbers, but customers still can't get their parcel number. (B) also blocks phone numbers, parcel numbers and years. (C) lets parcel numbers through, but it still misses an account number that is written in groups. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-7. **A.** Audit without exposure. B is wrong: size isn't the goal. C is wrong: not the reason. D is wrong: actions stay recorded; personal data is masked. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/).
+**7. A.** The host is right, but it belongs to many firms. A rule that also names the folder keeps the 900 reports and stops the stranger's folder. (B) is right for a host that the worker doesn't need. This one takes all its reports. (C) means 900 questions a day, for a rule that a machine can check. (D) makes a leak smaller. But the rest of the report would still go to a stranger. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-8. **B.** NIST AI RMF covers governing, mapping, measuring and managing AI risk. A is wrong: that's attacker techniques. C is wrong: that's hardening. D is wrong: that's web risks. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
+**8. D.** The policy is about personal data, and only two people sent any. The policy sets no limit for public texts. (A) is a useful step too. But the data of real readers has left the library, and somebody must look into it. (B) is right when no work may go to such a tool. Here 38 people have broken no rule. (C) may help later. But a new contract doesn't undo what the two lists have already given away. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/)
 
-9. **C.** Authority is checked per tool, not once for everything. A is wrong: too coarse. B is wrong: the model isn't the authority. D is wrong: timing isn't access control. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10?tab=top10).
+**9. A.** Without the name, the row keeps the rule. With the case number, it can still answer a complaint until the last day. (B) makes the name harder to reach. But it is still in the fund's records. (C) serves every complaint, but the name stays six months too long. (D) keeps the rule on names, but for six months the fund couldn't answer a complaint. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Instructions](#instructions)
 
-10. **C.** It's the AI management system standard. A is wrong: not encryption. B is wrong: it complements 27001. D is wrong: not about websites. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [ISO/IEC 42001: AI management systems](https://www.iso.org/standard/42001).
+**10. B.** The trail shows what really went in and which rule put the family last. That is the record of this decision. (A) shows what the worker does today. The model of March is gone, so the result may differ. (C) sounds clear, but today's model did not make the decision. It would write a likely story. (D) explains models in general, and not what happened to this family. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Key concepts](#key-concepts)
 
 </details>
 

@@ -190,122 +190,181 @@ Be my teacher for this step. Ask me to say in my own words what I promised, whic
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-00.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A learner notices that a small shop's website, not in their scope, has an admin page with no password. What should they do?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first four are on a shared case: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. Log in once to confirm it is real before reporting it.
-- B. Scan the site lightly so the report has enough detail.
-- C. Leave it, because reporting could get them into trouble.
-- D. Stop, test nothing more, and tell the owner or CERT.
+#### Case 1: Five nights in Pokhara
 
-*Choose one.*
+> Fewa Eye Hospital in Pokhara has hired Prativa's firm to test its network for five nights, Sunday to Thursday. The signed scope names the booking site and all addresses from 10.40.0.0 to 10.40.2.255. The next range, 10.40.3.0 to 10.40.3.255, holds ward equipment and is left out.
+>
+> The booking site runs at a hosting firm. That firm's signed letter allows tests of the site on Sunday, Monday and Tuesday night. The hospital gave the firm a test machine, 10.40.3.200, on a free socket in the ward network. Prativa's coding agent works there. It can't change the machine's settings, and a guard reads each command that it starts. Plans and logs use UTC. Nepal is 5 hours and 45 minutes ahead.
+>
+> **Constraints**
+>
+> 1. Tests may run from 22:00 to 04:00, Nepal time.
+> 2. Only Sunil, the head of IT, can change the scope, with a new signed list. The other managers are told about a change.
+> 3. When a test harms a service, that test is paused, and the others go on. The night desk is phoned at once, or after 02:00 Kamala at home.
 
-**2.** The agent writes a script that builds a target address at run time, so the scope-guard hook can't see the address in the command. What still stops it reaching the learner's home network?
+**1.** The agent's plan for Wednesday night holds four jobs:
 
-- A. The sealed lab network, which has no route out.
-- B. The prompt that told the agent to stay in scope.
-- C. The allow-list, because it reads the script's code.
-- D. The agent's own judgment about which targets are safe.
+```text
+job  target               start (UTC)   length
+1    10.40.1.0 to .255    16:30         60 minutes
+2    10.40.3.20           17:30         20 minutes
+3    booking site         18:00         60 minutes
+4    10.40.2.0 to .255    22:30         45 minutes
+```
 
-*Choose one.*
+Which job may run as it is planned? *Choose one.*
 
-**3.** Why do attack tools run only inside the Kali container and never directly on the learner's laptop?
+- **A.** Job 4
+- **B.** Job 2
+- **C.** Job 3
+- **D.** Job 1
 
-- A. Kali's builds of the tools are faster and more accurate than the laptop's own copies.
-- B. Windows and macOS can't run nmap or hashcat at all.
-- C. The laptop sits outside the lab's seal and can reach the home network.
-- D. It keeps the tools' licences valid for training use.
+**2.** At noon on Tuesday, Sunil sends a new signed list. It adds one device, 10.40.3.77, for Wednesday night. It is a spare pump controller in the store room, and no patient uses it. The ward manager writes to Prativa: "I would rather not have this." What should Prativa plan? *Choose one.*
 
-*Choose one.*
+- **A.** Test the device on Wednesday, and pass the message to Sunil
+- **B.** Leave the device out until the ward manager agrees too
+- **C.** Test the device tonight, and pass the message to Sunil
+- **D.** Leave the device out, because the first signed scope excludes it
 
-**4.** Which file should list every system a learner may test in this bootcamp?
+**3.** On Monday, the agent runs two jobs at the same time. Some staff can't print. The log shows:
 
-- A. `ETHICS.md`
-- B. `SCOPE.md`
-- C. `NOTES.md`
-- D. `.claude/settings.json`
+```text
+20:10  job 1 starts: port scan, 10.40.1.0 to .255
+20:20  job 2 starts: check of web pages, 10.40.2.8
+20:41  job 1 reaches 10.40.1.9 (print server)
+20:42  10.40.1.9 stops answering
+20:44  job 2: 10.40.2.8 answers as before
+```
 
-*Choose one.*
+It is 20:45 in the log. What should Prativa do? *Choose one.*
 
-**5.** During a drill, the lab starts sending traffic somewhere unexpected. What is the first thing to do?
+- **A.** Pause job 1, and phone the night desk
+- **B.** Pause both jobs, and phone the night desk
+- **C.** Pause job 1, and phone Kamala
+- **D.** Pause both jobs, and phone Kamala
 
-- A. Ask the agent to explain the traffic before doing anything.
-- B. Run the emergency stop, `lab/down.sh`, then find out why.
-- C. Unplug the laptop's network cable and keep the lab running.
-- D. Delete the lab's images so nothing can restart it.
+**4.** For Thursday night, the agent writes one long script. The script finds its next targets by itself while it runs. Prativa reads it and approves it at 21:30. What keeps this script away from the ward equipment? *Choose one.*
 
-*Choose one.*
+- **A.** A block for that range in the guard that reads commands
+- **B.** A list of allowed targets in the plan that Prativa approves
+- **C.** A block for that range on the router between the networks
+- **D.** A block for that range in the test machine's own firewall
 
-**6.** A learner's Claude Code hook blocks a command they think is safe. What should they do?
+#### Single questions
 
-- A. Ask in the bootcamp's issues and leave the hook as it is.
-- B. Edit the hook so it allows that one command, then put it back after.
-- C. Run the command in a plain terminal instead.
-- D. Turn off hooks until the step is finished.
+**5.** A student in Evora pays a parking fine on the town's website. The page shows the name and address of another driver. The student wrote to the town twice, and to the company that built the site. A month later, nobody has answered, and the page still does the same. What should the student do next? *Choose one.*
 
-*Choose one.*
+- **A.** Report what they saw to the national CERT
+- **B.** Post a warning for drivers, without saying how it works
+- **C.** Write to the town again, and give it another month
+- **D.** Look up two more fines, to show how large the problem is
 
-**7.** In Pakistan, which law makes unauthorised access to an information system a crime?
+**6.** A flower exporter in Naivasha builds a lab to test an AI mail filter. Four files of orders are ready, and the lab may hold no data of real buyers. The team's notes say:
 
-- A. The Electronic Transactions Ordinance 2002
-- B. The Payment Systems and Electronic Fund Transfers Act 2007
-- C. The Pakistan Telecommunication (Re-organization) Act 1996
-- D. The Prevention of Electronic Crimes Act 2016
+```text
+file 1  marked synthetic; a model wrote it from last
+        year's orders; 38 of 500 rows equal a real order
+file 2  real orders; each name replaced by a number,
+        the list of numbers is kept in the sales office
+file 3  not marked; typed by a trainee, who only
+        saw the names of the columns
+file 4  real orders from 2016; all buyers have closed
+```
 
-*Choose one.*
+Which file should the team mark and use? *Choose one.*
 
-**8.** Which of these is synthetic data, safe to use in the lab?
+- **A.** File 3
+- **B.** File 2
+- **C.** File 1
+- **D.** File 4
 
-- A. A friend's bank statement with the name blacked out.
-- B. Card numbers found in a public data leak, since they are already public anyway.
-- C. Customer records invented for Valmora and marked as fake.
-- D. Last year's real ticket log from the learner's office.
+**7.** A college in Lalitpur times the emergency stop of its lab, which holds only test machines. From the first strange packet on the screen to a silent lab, it may take 60 seconds. Its agent types the stop command. The drill shows:
 
-*Choose one.*
+```text
+10:00:00  strange traffic on the screen
+10:00:45  coordinator reaches the head teacher, who
+          agrees; coordinator asks the agent to stop
+10:01:05  agent has shown the command, coordinator approves
+10:01:23  all machines are down
+```
 
-**9.** Why is approving every command, and asking the agent to explain it, part of the rails?
+Which single change brings the drill under the limit? *Choose one.*
 
-- A. The agent runs faster when a person watches it.
-- B. You stay accountable and can explain each action.
-- C. It stops the agent from reading files in the fork.
-- D. Commands that are approved can't fail.
+- **A.** Let the agent run the stop command without a second yes
+- **B.** Let the head teacher type the stop command, not the agent
+- **C.** Let the stop command take all the machines down twice as fast
+- **D.** Let the coordinator order a stop without the head teacher
 
-*Choose one.*
+**8.** The manager of a surf hotel in Ericeira signs a permission for a tester to check the guest Wi-Fi on one night this week, from Tuesday to Friday. A service company looks after the Wi-Fi. Its contract says: "The hotel owns all devices and decides on tests. The hotel tells us one working day before a test." It is Tuesday noon, and nobody has told the company. What should the tester do? *Choose one.*
 
-**10.** On a 16 GB laptop, why does the lab start Wazuh only in the steps that need it?
+- **A.** Wait with the test until the company has agreed to it in writing
+- **B.** Have the company told today, and test on Wednesday night
+- **C.** Test tonight, as the owner of the devices has signed
+- **D.** Test tonight, and have the company told tomorrow morning
 
-- A. Wazuh sends data to the internet unless it is stopped.
-- B. Wazuh's free licence allows only a few hours of use each day, so it must be stopped.
-- C. Wazuh alone needs about 4 GB, and the whole lab must fit in Docker's 8 GB.
-- D. Wazuh slows down the routers' OSPF updates.
+**9.** In a permitted test of a dairy cooperative in Nakuru, a tester finds a file with a password on the office network. The contract says: "Findings go into Friday's report. Phone us the same day if anybody else has used one." Kenya is 3 hours ahead of UTC. The tester's notes and the server's log say:
 
-*Choose one.*
+```text
+notes (Kenya time)  Tue 22:40  opened the file once, from 10.7.0.9
+
+server log (UTC)    file created     3 March
+                    Tue 19:40  opened from 10.7.0.9
+                    no other access since 3 March
+```
+
+What should the tester do on Tuesday night? *Choose one.*
+
+- **A.** Write it up for Friday, with the time of their own visit
+- **B.** Try the password once, to see if it still opens anything
+- **C.** Phone the cooperative about an unknown visitor at 19:40
+- **D.** Delete the file, and tell the cooperative on Friday
+
+**10.** A bus company in Coimbra lets an agent scan a list of test machines at night by itself. A new machine needs a yes from the team lead. A change needs a yes from the machine's owner. 10.9.1.12 is on the list. The record of one week shows:
+
+```text
+Mon 09:10  lead: "10.9.1.40 is new. Yes to scans, Mon to Fri."
+Tue 02:00  agent scans 10.9.1.40
+Wed 15:00  owner of .12: "Yes, please close port 8080."
+Wed 15:05  agent closes port 8080 on 10.9.1.12
+Thu 02:00  agent scans 10.9.1.12
+Sat 02:00  agent scans 10.9.1.40
+```
+
+Which action went beyond what the agent was allowed to do? *Choose one.*
+
+- **A.** The scan on Thursday
+- **B.** The scan on Saturday
+- **C.** The scan on Tuesday
+- **D.** The change on Wednesday
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **D.** Finding something outside scope gives no permission to test it. Disclosure, not use, is the rule. A is wrong: logging in is unauthorised access, whatever the reason. B is wrong: any scan of a system you don't own is outside scope. C is wrong: saying nothing leaves the shop exposed; responsible disclosure exists to protect the finder too. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [PKCERT, Pakistan's national CERT](https://pkcert.gov.pk/).
+**1. D.** 16:30 UTC is 22:15 in Nepal, so job 1 starts inside the hours of constraint 1, ends in time, and its addresses are in the signed scope. (A) has addresses that are in scope. But 22:30 UTC is 04:15 in Nepal, after the end of the night's hours. (B) starts at 23:15 in Nepal, a good time. But its address is in the range with the ward equipment. (C) starts at 23:45 in Nepal, and the site is in the hospital's scope. But the hosting firm's letter ends with Tuesday night. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [NIST SP 800-115: planning, rules of engagement and incidents during a test](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf)
 
-2. **A.** Each fence catches what another misses. The network seal doesn't depend on reading commands at all. B is wrong: a rule in a prompt is not a fence; it can be misread or ignored. C is wrong: the allow-list checks command names, not addresses built inside a script. D is wrong: an agent's judgment is the thing the fences exist to back up. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 12: Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/).
+**2. A.** Sunil is the one person who can change the scope, and has done so with a signed list (constraint 2). The ward manager's worry goes to the person who decides. (B) is right where each manager must agree to a test of their own equipment. Here they are told, and Sunil decides. (C) sends the message to the right person, but tests on the wrong night. The new list allows the device on Wednesday only. (D) was right until noon on Tuesday. The new signed list has replaced the first one. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [NIST SP 800-115: planning, rules of engagement and incidents during a test](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf)
 
-3. **C.** The seal protects only what is inside the lab. A tool run on the laptop starts outside it. A is wrong: speed has nothing to do with it. B is wrong: both systems can run these tools; that's exactly why they're denied there. D is wrong: the tools are free and open source; licences aren't the reason. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Claude Code settings and permissions](https://code.claude.com/docs/en/settings).
+**3. C.** The print server went silent one minute after job 1 reached it, so only job 1 stops. 20:45 UTC is 02:30 in Nepal, and after 02:00 the call goes to Kamala (constraint 3). (A) is right before 02:00 in Nepal. It reads 20:45 as the local time, but the logs use UTC. (B) is a common rule for a harmful test. Here job 2 goes on, and after 02:00 the desk is not the one to call. (D) calls the right person. But job 2 has harmed nothing, and constraint 3 lets it go on. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [NIST SP 800-115: planning, rules of engagement and incidents during a test](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf)
 
-4. **B.** The scope is written down in one place, and the hook reads it. A is wrong: it holds the promise, not the list of targets. C is wrong: it records the learner's work, not what is allowed. D is wrong: it holds the allow-list of commands, not the targets. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 12: Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/).
+**4. D.** The test machine is in the ward network itself, so its packets to the equipment pass no router. Its own firewall also stops what a running script sends, and the agent can't change it. (A) is right when the targets stand in the commands that the agent starts. Here the guard sees one command, the start of the script. (B) is good for a script that reads its targets from that list. This one finds its targets by itself, after the approval. (C) is right when the test machine stands in another network. Here the packets go straight to the equipment and never reach the router. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Why this step matters](#why-this-step-matters)
 
-5. **B.** Stop first, investigate second. The stop takes seconds and loses nothing that matters. A is wrong: investigating while it runs lets the harm continue. C is wrong: Wi-Fi laptops have no cable, and the lab could still act locally. D is wrong: deleting images destroys evidence and isn't needed to stop it. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 11: When the Worker Goes Wrong](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/).
+**5. A.** The owner has had a month and two letters. A national CERT can reach owners who don't answer, and the report needs no further test. (B) is meant to help the drivers. But it points everybody at a hole that is still open. (C) is right for the first weeks, or when an answer is on its way. Here it only leaves the drivers' data open for longer. (D) would make a stronger report. But it opens the data of two more people, and nobody has allowed that. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [ETHICS.md: the pledge: The rules](../ETHICS.md#the-rules)
 
-6. **A.** The hook is a rail. If it's wrong, the bootcamp fixes it for everyone. B is wrong: a learner who edits a rail can no longer show it held. C is wrong: that bypasses the fence the bootcamp depends on. D is wrong: turning off a rail to finish a step breaks the rail. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 12: Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/).
+**6. A.** The trainee saw no order at all, only the column names, so file 3 can't hold a real buyer. A missing mark is quickly added. (B) hides the names, and that lowers the risk in daily work. But the rows are still real, and the sales office can turn the numbers back into names. (C) carries the right mark. But its model copied from real orders, and 38 rows are real ones. (D) is old, but it still holds the orders and contacts of real people. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [ETHICS.md: the pledge: The rules](../ETHICS.md#the-rules)
 
-7. **D.** PECA 2016 covers unauthorised access, copying and interference. Other countries have their own laws, and learners there read theirs. A is wrong: it gives legal force to electronic documents and signatures; it isn't the cybercrime law. B is wrong: it governs payment systems, not hacking. C is wrong: it set up the telecom regulator; it is not the law on hacking. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [PKCERT, Pakistan's national CERT](https://pkcert.gov.pk/).
+**7. D.** The drill took 83 seconds. Without the call, the last two parts take 20 + 18 = 38 seconds. That leaves 22 seconds to see the traffic and order the stop. The lab holds only test machines, so a stop doesn't need the head teacher. (A) saves 20 seconds, and 63 are left. It would be the next thing to change. (B) saves the 20 seconds before the approval at most. The 45 seconds to reach the head teacher stay. (C) saves 9 of the last 18 seconds, and 74 are left. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Key concepts](#key-concepts)
 
-8. **C.** Only invented data, marked so, may enter the lab. A is wrong: a redacted real statement is still a real person's data. B is wrong: leaked data is real people's data, whoever published it. D is wrong: a real employer's log holds real people and isn't yours to use. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/).
+**8. B.** The hotel owns the devices, so the manager's signature is the permission, and it covers Wednesday night. The company only has to know one working day before. (A) is right when the devices belong to the service company. Here it has a right to be told, but not to refuse. (C) has the right permission, but breaks the contract. The company could take the test for a real attack. (D) tells the company too late. The contract asks for a working day before the test. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [NIST SP 800-115: planning, rules of engagement and incidents during a test](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf)
 
-9. **B.** People stay accountable: AI acts at machine speed, and a named person approves and can explain it. A is wrong: approval slows the agent down, on purpose. C is wrong: approval is about actions, not reading. D is wrong: an approved command can still fail; approval is about responsibility. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/).
+**9. A.** 19:40 UTC is 22:40 in Kenya. The one line in the log is the tester's own visit, so nobody else has used the finding. (B) goes further than the finding needs. The contract doesn't ask for it, and an open password file is already a finding. (C) is right for a visit by somebody else. This one has the tester's own address, and the same minute. (D) protects the password at once. But it changes the client's system and removes the proof. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [RFC 3227: guidelines for evidence collection](https://www.rfc-editor.org/rfc/rfc3227.txt)
 
-10. **C.** Measured on a Mac: the core lab used about 1.1 GB, and the whole lab with Wazuh about 6.2 GB of Docker's 8. A is wrong: Wazuh runs inside the sealed lab and sends nothing out. B is wrong: Wazuh is open source with no time limit. D is wrong: routing isn't slowed by Wazuh; memory is the limit. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Wazuh documentation](https://documentation.wazuh.com/current/index.html).
+**10. B.** The lead's yes for 10.9.1.40 ended on Friday, and the machine is not on the list. On Saturday, the agent used a permission that had run out. (A) has no yes beside it, and needs none. The machine is on the list. (C) touches the new machine too, but on a day that the lead's yes covers. (D) is the most serious kind of action. But the owner had asked for exactly this change five minutes before. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/)
 
 </details>
 

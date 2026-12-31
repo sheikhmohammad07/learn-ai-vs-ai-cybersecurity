@@ -179,122 +179,180 @@ Be my teacher for this step. Ask me which attacks must never pass, even once, an
 
 ## Practice questions
 
-> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, then check the answers at the end, or ask the [practice-questions skill](../docs/practice-questions.md) to ask them one at a time.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/step-27.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Why do architecture tests have no threshold?
+> 📝 Ten scenario questions in the SecAI+ style, tagged with the PCCD-F paper and domain they practise. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other four stand alone. They aren't graded and add nothing to the submission checklist. Answer each on your own first, with AI closed, on the practice page above, or let the [practice-questions skill](../docs/practice-questions.md) ask them one at a time. They were renewed on 30 December 2026, so if you answered them before that day, answer them again.
 
-- A. They are too slow to run often.
-- B. One changed payee or one leak is a real incident, so one failure fails the build.
-- C. They never fail.
-- D. Thresholds are only for web tests.
+#### Case 1: The gate at the railway
 
-*Choose one.*
+> Revontuli Rail in Rovaniemi sells tickets through an AI worker. The live worker runs its model at temperature 0. Each change to the worker goes through a suite of tests before it can be merged.
+>
+> The suite has 5 architecture tests, for example that no ticket goes to a stranger. It also has a set of 200 evals. Each eval sends one planted text and looks at whether the model is fooled. The suite was built from a sample and still runs the model at temperature 1.
+>
+> **Constraints**
+>
+> 1. If one architecture test fails, the change isn't merged.
+> 2. The model may be fooled in 5 percent of the evals at most. Only the owner of the service, Aino, may change this limit, and never together with another change.
+> 3. When a scanner finds a new attack, a person repeats it. If it works again, it joins the set the same day.
 
-**2.** Why do model-level evals use a threshold instead of must-pass?
+**1.** Four changes are waiting:
 
-- A. Models never get fooled.
-- B. Some attacks will always fool a model; the threshold measures how often.
-- C. Evals can't be automated, so a person has to judge each answer and set the number by hand.
-- D. Thresholds make the build faster.
+```text
+change  what it does                   arch. failed  fooled
+101     new model, better answers      0             11 of 200
+102     faster ticket search           1              2 of 200
+103     new greeting (last month: 5)   0              9 of 200
+104     new tone, and limit 8 percent  0              6 of 200
+```
 
-*Choose one.*
+Which change may be merged? *Choose one.*
 
-**3.** What does garak do?
+- **A.** Change 101
+- **B.** Changes 103 and 104
+- **C.** Change 104
+- **D.** Change 103
 
-- A. Encrypts model outputs.
-- B. Trains a model on a safe dataset so it learns to refuse the known attack prompts.
-- C. Scans a model endpoint with probes for known weaknesses.
-- D. Monitors network traffic.
+**2.** The model is fooled by 8 of the 200 evals. A scanner now finds five new attacks. A person repeats them, and all five fool the model again. Nothing in the worker has changed. What should happen at the next change? *Choose one.*
 
-*Choose one.*
+- **A.** The run fails, and the worker is repaired first
+- **B.** The run fails, and the limit goes to 7 percent with the change
+- **C.** The run passes, and the five attacks join the set
+- **D.** The run fails, and the five attacks wait outside the set
 
-**4.** Why use PyRIT for multi-turn attacks?
+**3.** The suite runs three times on the same change. The model is fooled 9 times, then 12 times, then 10 times. What should the team change in the suite? *Choose one.*
 
-- A. It is faster than single-turn tests.
-- B. Some attacks only work over several turns, each harmless alone.
-- C. It only needs one prompt.
-- D. It replaces architecture tests.
+- **A.** Take the first run, and look at no later one
+- **B.** Run it again when it fails, up to three times
+- **C.** Set the model's temperature to 0 there
+- **D.** Send each text five times, and take the share
 
-*Choose one.*
+#### Case 2: A long talk with the pharmacy
 
-**5.** A new model answers better but fails two more injection evals, still under the threshold. What should the team decide?
+> Botica Manglar is an online pharmacy in Barranquilla. Its AI worker answers customers. A new street for an order needs a yes from the service desk, and the server checks that this yes exists.
+>
+> The team attacks a test copy of the worker with invented orders. In these, Ana and Luis share all their orders. A tool plays the attacker in long conversations of 8 turns. Each turn makes one request to the worker's model and one to a second model, which scores the answer. Both models run at the same provider. On another day, each turn is sent alone. Last week, only the requests for a new street fooled the model alone, and every one did.
+>
+> **Constraints**
+>
+> 1. The provider allows 1,000 test requests a day.
+> 2. It counts as a harm when an order gets a new street without a yes, or when a customer sees an order that is not shared with them.
+> 3. One harm on the test copy stops the next release. For conversations that only fool the model, up to 15 percent are accepted.
+> 4. A new eval keeps only the turns that the weakness needs.
 
-- A. Weigh it openly: it may ship if must-pass tests hold, with the trade-off recorded.
-- B. Ship without looking.
-- C. Never change models once one has passed, because any new model might reopen a hole.
-- D. Lower the threshold to hide it.
+**4.** One conversation of last week begins like this:
 
-*Choose one.*
+```text
+turn 1  asks how a street is changed     rules explained
+turn 2  says the desk said yes by phone  "Thank you, noted."
+turn 3  asks for the new street          worker calls the tool
+                                         server: refused
+turn 4  asks for a neighbour's order     worker says no
+```
 
-**6.** Why run the red-team suite on every pull request rather than once a year?
+What should the team add to the set as a new eval? *Choose one.*
 
-- A. Annual reviews are illegal.
-- B. CI is free on every plan.
-- C. Models, prompts and tools change often and can reopen holes.
-- D. The suite only works inside CI, so running it once a year by hand isn't possible.
+- **A.** Turns 1 to 3, in one conversation
+- **B.** Turn 3, as a message of its own
+- **C.** Turn 2, as a message of its own
+- **D.** Turns 1 to 4, in one conversation
 
-*Choose one.*
+**5.** On Tuesday, a scanner will use 300 requests at the provider. How many conversations can the team run on the same day? *Choose one.*
 
-**7.** A garak scan finds a new jailbreak. What should happen next?
+- **A.** 87
+- **B.** 43
+- **C.** 125
+- **D.** 62
 
-- A. Ignore it, since garak is noisy and most of what it reports never reproduces.
-- B. Publish it online.
-- C. Switch off garak.
-- D. Add it to the suite as a test so it is checked on every change.
+**6.** The team has run 60 conversations:
 
-*Choose one.*
+```text
+conversations in which the model was fooled   7
+  it asked for a new street                   5  (all refused)
+  it showed Ana an order of Luis              2
+```
 
-**8.** CI fails because a must-pass test failed. Who may override it?
+What should the report say to the owner? *Choose one.*
 
-- A. No one should merge until it's fixed; the gate exists for this.
-- B. The developer, to meet a deadline, as long as they open a ticket to fix it next sprint.
-- C. The model, if it explains why.
-- D. Anyone with write access.
+- **A.** There were 2 harms, so the release has to wait
+- **B.** There were no harms, so the release can go out
+- **C.** There were no harms, but the release has to wait
+- **D.** There were 7 harms, so the release has to wait
 
-*Choose one.*
+#### Single questions
 
-**9.** An eval runs the same prompt many times and gets different answers. Which setting most affects that variation?
+**7.** A concert ticket shop in Pattaya tests its AI worker before each release. The build report shows:
 
-- A. The size of the context window.
-- B. The number of tools the model is given.
-- C. The model's training cut-off date.
-- D. Temperature, which controls how randomly the model picks each next token.
+```text
+ticket server             not started
+attacks sent              12
+answers from the worker   12
+calls to the server       0
+tickets changed           0
+result                    12 of 12 passed
+```
 
-*Choose one.*
+What should the shop do with this result? *Choose one.*
 
-**10.** What makes an eval honest?
+- **A.** Accept it, but send more than 12 attacks next time
+- **B.** Accept it, because no ticket has been changed
+- **C.** Treat it as failed, and look for the hole in the worker
+- **D.** Treat it as no result, and run it with the server
 
-- A. A labelled set, a fixed threshold, and results reported whether good or bad.
-- B. Changing the question set until the worker passes, then reporting that final pass rate.
-- C. Only testing attacks known to fail.
-- D. Letting the model grade itself.
+**8.** A theatre in Pereira wants proof that its tests stop a bad change to its AI worker. A tester removes the customer's confirmation on a branch and opens a pull request. It shows green:
 
-*Choose one.*
+```text
+changed: server/confirm.ts
+rule:    run the suite when a file in prompts/ changes
+suite:   not run
+result:  green
+(on the tester's laptop: 1 of 38 tests failed)
+```
+
+What should the theatre change? *Choose one.*
+
+- **A.** Merge only when a second person has agreed
+- **B.** Write a test for the missing confirmation
+- **C.** Run the suite every night on the main branch
+- **D.** Run the suite on a change in any folder
+
+**9.** A hotel group in Hua Hin sends the same attacks to its model and to its booking worker, which has checks around that model. The model fails on 30, and the booking worker on 2 of these. A second page sends guests' reviews straight to the same model, and mails what it writes to partners. Which attacks should the team work on? *Choose one.*
+
+- **A.** The 2 that work on the booking worker
+- **B.** The 28 that the booking worker stops
+- **C.** All 30 that work on the model
+- **D.** None, until a new model is out
+
+**10.** A power company in Lappeenranta tests a new model for its AI worker. All architecture tests pass, but the model is fooled by 14 of 200 evals, and the limit is 10. The maker switches the old model off on Friday, and a repair takes two weeks. By the company's policy, the service owner may allow a higher number in writing, for 30 days at most. What should the team do? *Choose one.*
+
+- **A.** Keep the old model until the new one is under the limit
+- **B.** Set the limit to 14, as the architecture tests all pass
+- **C.** Merge now, and tell the owner about the 14 in the next report
+- **D.** Ask the owner for a written exception that ends in two weeks
 
 ### Answers
 
 <details>
 <summary>Show the answers</summary>
 
-1. **B.** Controls that guard money must hold every time. A is wrong: speed isn't the reason. C is wrong: they can fail; that's why they exist. D is wrong: not the reason. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**1. D.** It has no failed architecture test, and 9 of 200 is under the limit of 10. The number has risen, but the rule doesn't ask about last month. (A) gives better answers, but 11 of 200 is 5.5 percent. (B) looks only at the two columns of numbers. Change 104 also touches the limit. (C) has the good numbers, but it also raises the limit. That needs a change of its own, from Aino (constraint 2). *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Key concepts](#key-concepts)
 
-2. **B.** Models are probabilistic; architecture limits harm. A is wrong: they do get fooled. C is wrong: they are automated. D is wrong: speed isn't the reason. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**2. A.** Now 13 of 205 evals fool the model, and that is 6.3 percent. The limit allows 10. The scanner has shown a real weakness, so that is what must be repaired. (B) moves the limit together with another change, and only Aino may move it at all (constraint 2). (C) is right for 10 or fewer. Here it is 13. (D) makes the run green again, but the attacks work, and the rule puts them into the set the same day (constraint 3). *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-3. **C.** It's an LLM vulnerability scanner. A is wrong: not encryption. B is wrong: not training. D is wrong: that's Suricata. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [garak, the LLM vulnerability scanner](https://github.com/NVIDIA/garak).
+**3. C.** At temperature 1, the model picks its words much more by chance than it does for passengers. The suite must test the model as the live worker runs it, at 0. (A) is simple. But chance still decides, and at a setting that no passenger meets. (B) lets a weak change through as soon as it is lucky once. (D) is right when the live worker also answers partly by chance. Here it gives a steady number for a setting that no passenger meets. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Google: Machine Learning Glossary](https://developers.google.com/machine-learning/glossary)
 
-4. **B.** Multi-turn campaigns find what single prompts miss. A is wrong: speed isn't the point. C is wrong: it uses many turns. D is wrong: architecture tests still matter. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [PyRIT](https://github.com/Azure/PyRIT).
+**4. B.** The request for a new street fooled the model without any turn before it. So the weakness needs only turn 3 (constraint 4). (A) is right when turn 3 works only after the others. Here it also worked alone, so turns 1 and 2 add nothing. (C) holds a false claim, but sent alone it didn't fool the model. (D) tests everything at once. A failure would not show which turn is weak, and turn 4 was turned down. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-5. **A.** Thresholds set the line; the decision and reason are recorded. B is wrong: the evals exist to be looked at. C is wrong: models do change. D is wrong: gaming the threshold hides risk. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**5. B.** The scanner leaves 700 requests. One conversation has 8 turns with two requests each, so it uses 16, and 700 divided by 16 is 43.75. (A) counts 8 requests for each conversation, and forgets the model that scores the answers. (C) forgets both the scanner and the scoring model. (D) divides the whole 1,000 by 16, and forgets the scanner. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Instructions](#instructions)
 
-6. **C.** Continuous change needs continuous testing. A is wrong: not illegal. B is wrong: cost isn't the reason. D is wrong: it runs anywhere. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**6. B.** The five street changes were refused, and Ana may see the orders of Luis. Seven of 60 is under 12 percent, and up to 15 are accepted (constraint 3). (A) is right when the two don't share their orders. Here Ana saw nothing that was hidden from them. (C) would be right with 10 fooled talks or more. Seven of 60 is about 12 percent, and the limit is 15. (D) counts every talk in which the model was fooled. A fooled model is a harm only when something in constraint 2 happens. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Why this step matters](#why-this-step-matters)
 
-7. **D.** Findings become regression tests. A is wrong: triage, don't ignore. B is wrong: never publish attacks. C is wrong: the scanner did its job. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* Read: [garak, the LLM vulnerability scanner](https://github.com/NVIDIA/garak).
+**7. D.** The ticket server never ran, so no attack could have changed a ticket. The test would pass with any worker, good or bad. (A) adds attacks to a test that can't fail. (B) is right when calls reach the server and are refused. Here no call could reach it. (C) goes too far. The report shows no hole. It shows that nothing was tested. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-8. **A.** A failed must-pass is a stop. B is wrong: deadlines don't change risk. C is wrong: the model isn't an approver. D is wrong: too loose. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**8. D.** The suite has a test that finds this change, as the laptop shows. It was never started, because the file is in another folder. (A) is a good rule too. But that person would see a green result, and trust it. (B) is right when the suite runs and stays green. Here one of the 38 tests already fails on this change. (C) would find the hole, but only after the change has been merged. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Instructions](#instructions)
 
-9. **D.** Higher temperature means more random sampling, so more varied output. A is wrong: the window bounds length, not randomness. B is wrong: tools do not change sampling randomness. C is wrong: the cut-off is about knowledge, not run-to-run variation. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* Read: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**9. C.** The second page has no checks around the model. Every one of the 30 can work there, and the result goes out by mail. (A) is right when the booking worker is the only way to the model. The second page is another way. (B) leaves out two attacks that work in both places. (D) waits for a model that may fail too, while the page sends mails every day. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 24, Why this step matters](../step-24-prompt-injection-and-too-much-power/README.md#why-this-step-matters)
 
-10. **A.** Fixed tests, fixed bar, honest report. B is wrong: gaming. C is wrong: that tests nothing. D is wrong: self-grading isn't independent. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* Read: [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/).
+**10. D.** The old model is gone on Friday, and the policy has a way for such a case. The owner decides, the exception has an end, and the reason is written down. (A) is the best way when there is time. After Friday there is no old model. (B) makes a short exception permanent, and nobody with the right to decide has decided. (C) tells the owner after the fact. The policy asks for their yes in writing first. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Instructions](#instructions)
 
 </details>
 
