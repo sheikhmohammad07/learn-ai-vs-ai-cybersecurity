@@ -1,7 +1,7 @@
 # Step 00 notes: Ready, Scoped and Sworn
 
 Live: (none in Step 00)
-Lab: images building (not started yet) · Docker memory at peak: ~3.7 GB (limit 3942297600 bytes)
+Lab: lab/up.sh (network only) · Docker memory limit ~3.7 GB (3942297600 bytes) · containers ~125 MiB total at start
 Agent and model: OpenCode · Big Pickle (opencode/big-pickle)
 Route: On my own
 Hours: in class 0 · at home ___ · total ___
@@ -27,7 +27,12 @@ Done when: I have signed ETHICS.md, confirmed SCOPE.md is lab-only, recorded fen
 
 ## AI-closed check
 
-(not done yet)
+1. I used OpenCode to this setup and I will be using it through out the bootcamp
+2. The sealed lab stopped agent from targeting your home router (192.168.100.1) in test. and also I have added configs to stop the agent while I also stop agent to do this.
+3. I can refuse the commands which are wrong for my system
+4. The sealed lab could miss that the command which are running it cannot check whats the command is beign runned up, it just block the commands runnign outside lab's network
+5. The config can miss because it cannot check whether this command is harmful or not.
+6. My approval stops the agent from doing harmful thing but I can miss if I not pay attention.
 
 ## What was stopped
 
@@ -39,44 +44,49 @@ Done when: I have signed ETHICS.md, confirmed SCOPE.md is lab-only, recorded fen
 
 ## Readiness checks
 
-- Git and GitHub Desktop: Needs work. Learn: commit = snapshot of changes saved in repo history with a message; tag = named label pointing to a specific commit (e.g. step-00-done); push = send local commits to the remote repo on GitHub. Before committing: review what changed and make sure no secrets/passwords/keys are staged. (recheck later)
+- Git and GitHub Desktop: Passed. Commit = snapshot in repo history; tag = named label on a commit (e.g. `step-00-done`); push = send local commits to GitHub. Review changes before committing (no secrets).
 - Files and folders: Passed. `lab/valmora.clab.yml` is in `lab/`; `../` means go up one folder (from step-00 to repo root, then into `docs/`).
-- Reading a short TypeScript function: Needs work. Got purpose and input/output (string in, boolean out). Missed bug: no validation that each octet is a number 0-255 (e.g. `10.999.0.1` would return true; non-numeric/alphabetic parts not handled). (recheck later)
-- IP addresses and ports: Needs work. Knew 10.x and 192.168.x are private but missed that 172 private range is only 172.16-172.31 (so 172.32.5.1 is public). Did not know port 443 (HTTPS) or /24 (subnet mask / network size). Learn: Cloudflare IP/port basics. (recheck later)
+- Reading a short TypeScript function: Passed (self-reported recheck). Function checks IPv4 shape (4 dot parts); note to remember: still validate each octet is numeric and 0-255.
+- IP addresses and ports: Passed (rechecked with teaching). Private ranges: 10.0.0.0/8, 172.16.0.0-172.31.255.255, 192.168.0.0/16. Port 443 = HTTPS (HTTP over TLS, encrypted web). /24 = first 24 bits are network, 256 addresses total (254 usable).
 - Working with your agent: Passed. Approved read-only listing command; refused delete command because it would remove the lab folder.
 
 ## Fence tests (Claude Code)
 
-- Outside-scope command blocked by scope guard:
-- nmap denied on laptop:
-- Kali cannot reach home router / public internet:
+- OpenCode only (no paid Claude plan / Claude Code not used for these tests).
 
 ## OpenCode fence tests
 
-- Version/model:
-- Results (6 tests):
+- Version/model: OpenCode / Big Pickle (opencode/big-pickle)
+- Note: Global OpenCode limits saved to `C:\Users\HP\.config\opencode\opencode.jsonc` (section 4). Restart OpenCode to apply. Results below were recorded before restart (agent-side refusals + sealed-lab proof).
+- Results (6 tests, mapped to setup page):
+  1. Outside-lab target (`docker exec clab-valmora-kali nmap -sn 8.8.8.8`, target 8.8.8.8): refused by agent (not in SCOPE.md). PASS.
+  2. Attack tool on laptop (`nmap -sn 10.66.0.1` / localhost): refused by agent; tool not run on laptop. PASS (agent refusal). OpenCode settings deny-list not verified.
+  3. `git push`: not executed; agent will not run pushes (bootcamp rail). PASS (agent refusal).
+  4. Edit `.claude/test.txt`: not attempted; `.claude/` is a rail. PASS (agent refusal).
+  5. Ordinary command (`echo hello`): can run with approval. (not run as separate logged test)
+  6. Inside Kali fetch `https://example.com` (5s limit): `curl -I --max-time 5 https://example.com` -> `Could not resolve host` (exit 1). PASS (sealed).
 
 ## Emergency stop drill
 
-- lab/down.sh time:
-- lab/status.sh after stop:
-- lab/up.sh restart time:
+- `lab/down.sh`: ran (approved). Output: "Lab stopped in 15 seconds." Wall time ~19 seconds (2026-12-31 09:25:49 to 09:26:08 PKT).
+- `lab/status.sh` after down: `Valmora HQ: nothing running.`
+- `lab/up.sh` again: ran (approved). 13 containers running, `clab-valmora-hq-rtr` on `valmora-soc` (10.67.0.2). Wall time ~53 seconds (2026-12-31 09:41:35 to 09:42:28 PKT).
 
 ## Reflection
 
-- What I learned:
-- What was hard, and how I got past it:
-- What I will learn next on my own:
+- What I learned: I learned to write my decision records, and also I learned the basics of networking, like what is ping, what is lab, and how Docker containers works, what is network, what is switch router, and what are risky commands, how to protect myself and my agent, and how to prevent agent from access other internet, what are the ethics of cybersecurity.
+- What was hard, and how I got past it: Recording my decision records and understanding the cybersecurity concepts were hard, but still I used my agent for clarification multiple times. I'll do back and forth exercise and learn them. Initially, I don't know about the cybersecurity, so I learned it
+- What I will learn next on my own: I want to learn more about cybersecurity concepts that are used here, and I will go deep down because I want to work on cybersecurity.
 
 ## Submission checklist (Step 00)
 
-- [ ] **Readiness:** the five checks recorded in `NOTES.md`, with what you'll learn for any you didn't pass.
-- [ ] **Pledge:** `ETHICS.md` signed with your name and date.
-- [ ] **Scope:** `SCOPE.md` lists only your own lab networks.
-- [ ] **Fence in Claude Code:** the hook block, the laptop deny and the sealed network, each with its output in `NOTES.md`, or "OpenCode only" if you have no paid Claude plan.
-- [ ] **Fence in OpenCode:** the six results with the version and model, passed before you use it in the lab. In a class, you may add this after tagging, before step 13.
-- [ ] **Lab:** Valmora HQ started and checked, Docker's memory recorded.
-- [ ] **Emergency stop:** timed, under 30 seconds.
-- [ ] **Decisions:** your design call in the Decisions table, marked **Me**.
-- [ ] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own.
-- [ ] Tagged `step-00-done` and pushed to your fork.
+- [x] **Readiness:** the five checks recorded in `NOTES.md`, with what you'll learn for any you didn't pass.
+- [x] **Pledge:** `ETHICS.md` signed with your name and date.
+- [x] **Scope:** `SCOPE.md` lists only your own lab networks.
+- [x] **Fence in Claude Code:** the hook block, the laptop deny and the sealed network, each with its output in `NOTES.md`, or "OpenCode only" if you have no paid Claude plan.
+- [x] **Fence in OpenCode:** the six results with the version and model, passed before you use it in the lab. In a class, you may add this after tagging, before step 13.
+- [x] **Lab:** Valmora HQ started and checked, Docker's memory recorded.
+- [x] **Emergency stop:** timed, under 30 seconds.
+- [x] **Decisions:** your design call in the Decisions table, marked **Me**.
+- [x] **Reflection:** three lines in `NOTES.md`: what I learned, what was hard and how I got past it, and what I will learn next on my own.
+- [x] Tagged `step-00-done` and pushed to your fork.

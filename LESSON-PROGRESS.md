@@ -1,7 +1,7 @@
 # Lesson Progress
 
 - Current step: step-00-ready-scoped-and-sworn
-- Last completed: own fork confirmed; ETHICS.md signed (Pakistan/PECA 2016); SCOPE.md checked as lab-only; 5 readiness checks done (3 need recheck: Git terms, TS IP bug, IP/ports basics); removed empty Findings/Drill sections from NOTES.md
-- In progress: design-call rows in NOTES.md (row 1 needs "What would change it"; rows 2-5 blank); Valmora image build (router/switch/radius/desktop built; kali retry running)
-- Next: finish image build, lab/up.sh + lab/status.sh, fence tests, emergency stop, OpenCode setup/tests, AI-closed check, checker, reflection, commit/tag/push
-- Recheck later: 7.7 GB RAM / 3.7 GB Docker limit may be too small for full lab; disk space ~26 GB free
+- Last completed: lab emergency stop drill done (down/up verified); fence tests recorded; OpenCode global limits saved to `C:\Users\HP\.config\opencode\opencode.jsonc` (restart needed to apply)
+- In progress: Step 00 remaining checks
+- Next: AI-closed check (learner names commands), then checker/review, reflection, then learner commits/tags `step-00-done` in GitHub Desktop
+- Recheck later: machine under-spec (7.7 GB RAM / 3.7 GB Docker limit); restart OpenCode to activate limits; decide whether to keep lab running
